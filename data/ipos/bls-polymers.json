@@ -39,7 +39,7 @@
   "strengths": [
     {
       "title": "Enlisted with prominent government agencies with pre-approved product portfolio",
-      "detail": "We are engaged in the manufacturing of multiple grades of polymer compounds, serving a wide range of critical industries including telecommunications, power, railways, water…"
+      "detail": null
     },
     {
       "title": "Diversified industry applications with differentiated product portfolio",
@@ -59,7 +59,7 @@
     },
     {
       "title": "Industry Tailwinds",
-      "detail": "As per CRISIL Report, the Indian polymer compounding market has experienced consistent growth over the past few years, driven by increasing demand across various end-use…"
+      "detail": null
     }
   ],
   "risks": [],
@@ -87,18 +87,19 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T04:49:41Z",
+    "prefilledAt": "2026-12-11T07:48:25Z",
     "checks": {
-      "financials": "fewer than 2 periods",
+      "financials": "none found",
       "objects": "none found",
-      "issue": "no issue size",
+      "issue": "none found",
       "reservation": "none found",
       "strengths": null,
       "risks": "none found",
       "shareholderQuota": null
     },
-    "failedSince": "2026-12-11T04:49:41Z"
+    "failedSince": null,
+    "prefillVersion": 2
   },
   "notes": null,
-  "updated": "2026-12-11T07:44:10Z"
+  "updated": "2026-12-11T07:48:25Z"
 }

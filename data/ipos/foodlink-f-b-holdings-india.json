@@ -5,8 +5,8 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": "Equirus Capital Limited",
-  "registrarCode": "OTHER",
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
   "leadManagers": [
     "Equirus Capital Limited",
     "Equirus Capital Private Limited",
@@ -33,36 +33,36 @@
     "website": "https://www.foodlink.global"
   },
   "registrarContact": {
-    "phone": "+91 22 4332 0724",
-    "email": "foodlink.ipo@equirus.com",
-    "website": "https://www.equirus.com"
+    "phone": "+91 81081 14949",
+    "email": "foodlink.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
   },
   "reservation": null,
   "strengths": [],
   "risks": [
     {
       "title": "We have not yet identified any location for opening the Proposed Centralized Kitchen, the Proposed Banquets, and the…",
-      "detail": "As on the date of this Red Herring Prospectus, we have not yet identified the specific properties at which the Proposed Centralized Kitchen, the Proposed Banquets and the Proposed…"
+      "detail": null
     },
     {
       "title": "We have not yet placed orders in relation to the capital expenditure for setting up the Proposed Centralized Kitchen…",
-      "detail": "24 We intend to utilize a portion of the Net Proceeds towards (i) funding of capital expenditure towards setting up the Proposed Centralized Kitchen by our Company"
+      "detail": null
     },
     {
       "title": "Our Company and certain of our Subsidiaries have incurred losses in the past, and we may not be able to achieve or…",
-      "detail": "Our Company has reported losses on a standalone basis in Fiscal 2024 due to certain investments made for scaling the business, such as opening a new centralized kitchen in…"
+      "detail": null
     },
     {
       "title": "We have in the past shut down certain of our Casual Dining Restaurants & Cloud Kitchens. While we propose to utilize…",
-      "detail": "We propose to utilize a portion of the Net Proceeds amounting to ₹508.07 million for investment in our Material Subsidiary, Foodlink Global Restaurants & Catering Services LLC…"
+      "detail": null
     },
     {
       "title": "We have shut down 11 Casual Dining Restaurants and 10 Cloud Kitchens from April 1, 2023 until the date of this Red…",
-      "detail": "26 We have shut down (i) four Casual Dining Restaurants and two Cloud Kitchens during the six months ended September 30, 2026"
+      "detail": null
     },
     {
       "title": "We derive a significant portion of our revenue from our Events Catering business (44.15%, 52.89%, 54.26% and 59.42%…",
-      "detail": "The table below sets out the revenue from operations derived from our three businesses forthe six months ended September 30, 2026, Fiscal 2026, Fiscal 2025 and Fiscal 2024…"
+      "detail": null
     }
   ],
   "objects": [
@@ -102,18 +102,19 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T04:50:42Z",
+    "prefilledAt": "2026-12-11T07:50:45Z",
     "checks": {
-      "financials": "fewer than 2 periods",
+      "financials": "none found",
       "objects": null,
-      "issue": "no issue size",
+      "issue": "none found",
       "reservation": "none found",
       "strengths": "none found",
       "risks": null,
       "shareholderQuota": null
     },
-    "failedSince": "2026-12-11T04:50:42Z"
+    "failedSince": null,
+    "prefillVersion": 2
   },
   "notes": null,
-  "updated": "2026-12-11T07:35:57Z"
+  "updated": "2026-12-11T07:50:45Z"
 }

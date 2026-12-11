@@ -54,15 +54,15 @@
     },
     {
       "title": "Strong customer base along with robust raw materials sourcing capabilities",
-      "detail": "199 We have established a wide customer base of 185 customers in 14 states/union territories in India and internationally in the three-month period ended June 30, 2026, and the…"
+      "detail": null
     },
     {
       "title": "Renewable energy infrastructure enabling sustainable and cost-efficient manufacturing",
-      "detail": "We have made significant investments in renewable energy infrastructure, which contribute towards a portion of our electricity expenses in relation to our overall power…"
+      "detail": null
     },
     {
       "title": "Experienced promoters and management team, having domain knowledge",
-      "detail": "Our management team is led by experienced promoters, Vijendrakumar Bishamber Gupta, Manjuben Vijendrakumar Gupta and Rahul Vijendra Agrawal who represent first and second…"
+      "detail": null
     }
   ],
   "risks": [],
@@ -90,18 +90,19 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T04:50:59Z",
+    "prefilledAt": "2026-12-11T07:51:26Z",
     "checks": {
-      "financials": "fewer than 2 periods",
+      "financials": "none found",
       "objects": "none found",
-      "issue": "no issue size",
+      "issue": "none found",
       "reservation": null,
       "strengths": null,
       "risks": "none found",
       "shareholderQuota": null
     },
-    "failedSince": "2026-12-11T04:50:59Z"
+    "failedSince": null,
+    "prefillVersion": 2
   },
   "notes": null,
-  "updated": "2026-12-11T07:35:53Z"
+  "updated": "2026-12-11T07:51:26Z"
 }

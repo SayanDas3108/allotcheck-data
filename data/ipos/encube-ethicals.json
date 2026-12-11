@@ -5,8 +5,8 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": "JM Financial Limited",
-  "registrarCode": "OTHER",
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
   "leadManagers": [],
   "exchanges": [],
   "faceValue": 1.0,
@@ -29,23 +29,23 @@
     "website": "https://www.encubeethicals.com"
   },
   "registrarContact": {
-    "phone": "+91 22 6630 3030",
-    "email": "encube.ipo@jmfl.com",
-    "website": "https://www.jmfl.com"
+    "phone": "+91 810 811 4949",
+    "email": "encubeethicals.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
   },
   "reservation": null,
   "strengths": [
     {
       "title": "Large scale and regulated market approved manufacturing operations supported by robust compliance track-record",
-      "detail": "We operate a large topical and topical-adjacent manufacturing company with an aggregate installed capacity of 21,384 metric tonnes across two manufacturing facilities in Goa and…"
+      "detail": null
     },
     {
       "title": "Focus on R&D driving innovation pipeline depth and conversion to commercial products",
-      "detail": "Our research and development capabilities form a central component of our integrated business functions and are deployed as a shared resource across our Global Generics, Global…"
+      "detail": null
     },
     {
       "title": "Fastest growing US topical generics player with an integrated manufacturing and front-end presence",
-      "detail": "Our US topical volumes increased at a CAGR of 63.82% between MAT June 2024 and MAT June 2026, moving from the fifth to the second position by volume share globally (Source: F&S…"
+      "detail": null
     },
     {
       "title": "Long-standing relationships with marquee customers with consistent growth in wallet share",
@@ -53,17 +53,17 @@
     },
     {
       "title": "Synergistic and integrated business verticals delivering accelerating growth",
-      "detail": "We are well-positioned with market access across both business-to-business (“B2B”) and business-to-consumer (“B2C”) channels, spanning multiple regulated markets and product…"
+      "detail": null
     },
     {
       "title": "Professional leadership driving value creation and business transformation",
-      "detail": "Our Company has been built under the guidance of our Founder, Promoter, Chairman and Managing Director, Mr."
+      "detail": null
     }
   ],
   "risks": [
     {
       "title": "We derive a substantial portion of our revenue from operations from our Global Generics business vertical (59.44%…",
-      "detail": "We are a global pharmaceutical formulations company primarily operating under three business verticals being Global Generics (development, manufacture and commercialization of…"
+      "detail": null
     },
     {
       "title": "We manufacture a significant portion of our products for geographies outside India (79.59%, 70.76%, 74.00%, 68.59%…",
@@ -106,9 +106,9 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T04:50:29Z",
+    "prefilledAt": "2026-12-11T07:50:11Z",
     "checks": {
-      "financials": "fewer than 2 periods",
+      "financials": "none found",
       "objects": "none found",
       "issue": null,
       "reservation": "none found",
@@ -116,8 +116,9 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "failedSince": "2026-12-11T04:50:29Z"
+    "failedSince": null,
+    "prefillVersion": 2
   },
   "notes": null,
-  "updated": "2026-12-11T07:35:53Z"
+  "updated": "2026-12-11T07:50:11Z"
 }

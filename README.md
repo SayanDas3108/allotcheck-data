@@ -17,11 +17,18 @@ tries Cloudflare → GitHub Pages → its own cache.
 
 | Step | Source | Notes |
 |---|---|---|
-| 1 | SEBI "Red Herring Prospectus filed with RoC" | A record per IPO; the RHP is read once: registrar, lead managers, face value, fresh/OFS, objects, restated financials, contacts, reservation, strengths, risks, shareholder quota |
-| 2 | SEBI "Final Offer Documents" | Prospectus cover → official issue price ("at a price of ₹X per equity share … offer price") |
-| 3 | BSE issue pages (Playwright, headless) | Dates, band, lot, share count **before** the anchor notice (= full issue size), final subscription. If BSE refuses (401/403/429 or redirect), the step stops for that run and is logged in `status.json`; live data then stays on the phone |
-| 4 | BSE bhavcopy (public CSV) | Listing-day open/high/low → `history.json` |
-| 5 | Build | `checks.py` gates every section: numbers parse, years in order, totals add up, short heading + 1–2 sentences. A failing section is left out and becomes a GitHub Issue labelled `needs-review`, closed automatically once it passes |
+| 1 | SEBI "Red Herring Prospectus filed with RoC" | A record per IPO; the RHP (or, without one, the Prospectus) is read once: registrar (cover block only, never a lead manager), lead managers, face value, fresh/OFS, objects, restated financials, contacts, reservation, strengths, risks, shareholder quota, close date |
+| 2 | SEBI "Final Offer Documents" | Prospectus cover → official issue price ("at a price of ₹X per equity share … offer price"; not the employee-discount or pre-IPO price) |
+| 3 | BSE issue pages (Playwright, headless) | **BSE answers HTTP 403 to GitHub's runners**, so this step stops and is logged each run; live data stays on the phone |
+| 3b | Basis of Allotment | The registrar's post-issue advert (SEBI ICDR format) → category-wise applications received, valid counts and minimum-bid ratio where the table is complete, shares reserved, minimum bid, final subscription. Found via the BSE issue page link, else on the **company's own website as declared on its RHP/Prospectus cover**. Published only when the table adds up and the document names the company |
+| 4 | BSE bhavcopy (public CSV download; works from GitHub) | Listing-day open/high/low → `history.json` (with the Basis of Allotment subscription and the Prospectus price) |
+| 4b | Backfill (`--backfill N`) | SEBI Final Offer Documents for the last N days (browser walk of the list) → Prospectus → company's Basis of Allotment → BSE bhavcopy. History rows only; every skipped IPO is logged with its reason in `data/backfill.json` |
+| 5 | Build | `checks.py` gates every section. One GitHub Issue (`needs-review`) per IPO lists the core sections (financials, objects of the issue, issue size) whose heading is in the document but whose content wasn't read; sections the document doesn't have yet (e.g. amounts still "[●]") open nothing. Closed automatically when fixed |
+
+Hosts fetched: `www.sebi.gov.in`, `www.bseindia.com` (pages refused; bhavcopy download only), and each company's own
+domain from its SEBI-filed cover (only that domain, robots.txt obeyed). Approved but refused from servers, so unused:
+`nsearchives.nseindia.com` (NSE archive: HTTP/2 protocol error / timeout to GitHub and to a PC). Registrar sites
+(KFintech `ipo.kfintech.com` behind a bot-defence script, MUFG Intime and Bigshare refuse non-browser clients) are not used.
 
 Rules: polite client (honest User-Agent, robots.txt, ≥ 3 s between requests to a host, disk cache), official sources
 only, no private APIs, no getting round bot protection, never a guessed number.

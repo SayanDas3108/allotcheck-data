@@ -34,6 +34,7 @@ PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "ob
                   "registrarContact", "reservation", "strengths", "risks")
 MAX_RHP_PER_RUN = 6
 MAX_PROSPECTUS_PER_RUN = 10
+BACKFILL_BUDGET_S = 4 * 3600   # the job's timeout is 340 min
 
 
 def now_iso():
@@ -52,6 +53,7 @@ class Run:
         prev = store.read_status()
         self.pending = dict(prev.get("pendingListings") or {})
         self.status = {"run": {"started": now_iso(), "finished": None, "ok": False}, "sources": {}, "log": []}
+        self.backfill = None
 
     def log(self, msg):
         print(msg)
@@ -177,9 +179,17 @@ class Run:
                 hist = bse.parse_feed(b.get(bse.HISTORICAL_URL), historical=True)
                 self.source("bse", True, f"list: {len(live)} live, {len(hist)} recently closed")
                 for row in live + hist:
-                    self._bse_issue(b, row)
+                    try:
+                        self._bse_issue(b, row)
+                    except Blocked:
+                        raise
+                    except Exception as e:  # noqa: BLE001 - one bad page must not end the run
+                        self.log(f"BSE skipped {row['name']}: {type(e).__name__}: {e}")
                 if backfill_days:
-                    self._backfill(b, backfill_days)
+                    try:
+                        self._backfill(b, backfill_days)
+                    finally:
+                        self._write_backfill()
         except Blocked as e:
             self.source("bse", False, f"{e}. BSE pages not read on this run; live data stays on the phone.")
             self.log(f"BSE refused the browser: {e}")
@@ -232,28 +242,57 @@ class Run:
             "subscriptionUrl": bse.demand_url(rec["bse"]["ipoNo"]),
         }
 
-    def _backfill(self, b, days):
-        """BSE's historical list month by month (its date-range form and pager), for the last [days] days."""
-        page, end = b._page, date.today()
-        cur, seen = end - timedelta(days=days), 0
-        while cur < end:
+    def _backfill(self, b, days, budget_s=BACKFILL_BUDGET_S):
+        """BSE's historical list month by month (its date-range form and pager), for the last [days] days.
+
+        Rows of a month are collected first (every list page), then each issue is visited, so the pager is never
+        lost. A row that fails is skipped and logged with its reason (data/backfill.json); a refusal (Blocked) stops
+        the walk. Stops at the time budget; rows already read are marked "seen", so the next backfill continues."""
+        import time
+        t0, page, end = time.time(), b._page, date.today()
+        cur, seen, skipped, visited = end - timedelta(days=days), 0, [], set()
+        out_of_time = False
+        while cur < end and not out_of_time:
             nxt = min(cur + timedelta(days=30), end)
             b.get(bse.HISTORICAL_URL)
             page.fill("#datepicker_2", cur.strftime("%d/%m/%Y"))
             page.fill("#datepicker_1", nxt.strftime("%d/%m/%Y"))
             page.locator("#btnSubmit").first.click()
-            page.wait_for_timeout(4000)
+            page.wait_for_timeout(int(b.min_interval * 1000))
+            rows = []
             for _ in range(25):
-                for row in bse.parse_feed(page.content(), historical=True):
-                    self._bse_issue(b, row)
-                    seen += 1
+                rows += bse.parse_feed(page.content(), historical=True)
                 nb = page.locator('button[aria-label="Go to next page"]')
                 if nb.count() == 0 or nb.first.is_disabled():
                     break
                 nb.first.click()
-                page.wait_for_timeout(4000)
+                page.wait_for_timeout(int(b.min_interval * 1000))
+            for row in rows:
+                if nkey(row["name"]) in visited:
+                    continue
+                visited.add(nkey(row["name"]))
+                if time.time() - t0 > budget_s:
+                    out_of_time = True
+                    skipped.append({"name": row["name"], "close": row.get("close"), "reason": "time budget reached; next backfill continues"})
+                    continue
+                try:
+                    self._bse_issue(b, row)
+                    seen += 1
+                except Blocked:
+                    raise
+                except Exception as e:  # noqa: BLE001 - one bad page must not end the walk
+                    skipped.append({"name": row["name"], "close": row.get("close"), "reason": f"{type(e).__name__}: {e}"[:200]})
+                    self.log(f"Backfill skipped {row['name']}: {type(e).__name__}: {e}")
             cur = nxt
-        self.log(f"Backfill: {seen} historical IPO rows visited")
+        self.backfill = {"days": days, "at": now_iso(), "visited": seen, "skipped": skipped, "complete": not out_of_time}
+        self.log(f"Backfill: {seen} historical IPOs visited, {len(skipped)} skipped" + ("" if not out_of_time else " (time budget reached)"))
+
+    def _write_backfill(self):
+        if self.backfill is None:
+            return
+        with open(os.path.join(self.store.root, "data", "backfill.json"), "w", encoding="utf-8") as f:
+            json.dump(self.backfill, f, ensure_ascii=False, indent=1)
+        self.status["backfill"] = {k: (len(v) if k == "skipped" else v) for k, v in self.backfill.items()}
 
     # ---------- 4. bhavcopy -> history ----------
     def listings(self):

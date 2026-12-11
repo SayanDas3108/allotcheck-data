@@ -7,6 +7,9 @@ on:
       n:
         description: "How many recent closed IPOs"
         default: "10"
+      what:
+        description: "bse or nse"
+        default: "bse"
 permissions:
   contents: read
 jobs:
@@ -20,7 +23,10 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
-      - run: python tools/probe_counts.py "${{ inputs.n }}"
+      - if: inputs.what == 'bse'
+        run: python tools/probe_counts.py "${{ inputs.n }}"
+      - if: inputs.what == 'nse'
+        run: python tools/probe_nse.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

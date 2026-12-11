@@ -311,6 +311,8 @@ class Run:
             rv = rec.setdefault("review", {})
             info = rec.get("bse") or {}
             cands = []
+            if done.get("url"):                  # re-read the saved document (no new search)
+                cands.append((done["url"], str(done.get("source", "")).split("), ", 1)[-1] or "the company's website"))
             if info.get("allotmentNoticeUrl") and info.get("boaTried") != info["allotmentNoticeUrl"]:
                 cands.append((info["allotmentNoticeUrl"], "BSE notice"))
                 info["boaTried"] = info["allotmentNoticeUrl"]

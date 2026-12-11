@@ -1,20 +1,26 @@
-"""One-off: does NSE's archive serve this runner? Two known public files, then stop."""
+"""One-off: does NSE's archive serve this runner? Opens two known public files the way a browser tab would."""
 import os
 import sys
-from datetime import date
-
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from allotdata import nse  # noqa: E402
-from allotdata.http import Blocked  # noqa: E402
 
 os.makedirs("probe", exist_ok=True)
-with nse.NseArchive(".cache") as a:
-    for name, url in (("adv", nse.adv_url("INE101P01016", date(2026, 11, 25))), ("bhav", nse.bhavcopy_url(date(2026, 12, 10)))):
+from playwright.sync_api import sync_playwright  # noqa: E402
+
+URLS = ["https://nsearchives.nseindia.com/corporate/ADV_INE101P01016_25NOV2026.pdf",
+        "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261210_F_0000.csv.zip"]
+with sync_playwright() as p:
+    b = p.chromium.launch(headless=True)
+    page = b.new_context(accept_downloads=True).new_page()
+    for i, u in enumerate(URLS):
         try:
-            body = a.get(url)
-            print(name, url, "->", "404" if body is None else f"{len(body)} bytes")
-            if body:
-                open(f"probe/{name}", "wb").write(body)
-        except Blocked as e:
-            print(name, url, "-> REFUSED:", e)
+            with page.expect_download(timeout=45000) as d:
+                try:
+                    page.goto(u, timeout=45000)
+                except Exception as e:  # noqa: BLE001 - a download aborts the navigation
+                    print("goto:", str(e).splitlines()[0][:160])
+            d.value.save_as(f"probe/f{i}")
+            print(u, "->", os.path.getsize(f"probe/f{i}"), "bytes")
+        except Exception as e:  # noqa: BLE001
+            print(u, "-> REFUSED/none:", str(e).splitlines()[0][:160])
             break
+        page.wait_for_timeout(3000)
+    b.close()

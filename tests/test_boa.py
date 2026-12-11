@@ -36,7 +36,7 @@ class BoaTest(unittest.TestCase):
 
     def test_matangi_layout_technical_rejections_anchor_row_title_case_total(self):
         rows = {r["category"]: r for r in boa.parse(fixture("boa_matangi_2026-12.txt"))}
-        self.assertEqual(rows["Retail"], {"category": "Retail", "applied": 28_62_967, "valid": 27_71_156, "ratio": "3 : 284"})
+        self.assertEqual(rows["Retail"], {"category": "Retail", "applied": 28_62_967, "valid": 27_71_156, "ratio": "3 : 284", "reserved": 25_46_946})
         self.assertEqual(rows["sNII"]["applied"], 1_12_619)
         self.assertEqual(rows["bNII"]["applied"], 74_044)            # "More than `10 lakhs" is not a count
         self.assertEqual(rows["QIB"]["applied"], 108)

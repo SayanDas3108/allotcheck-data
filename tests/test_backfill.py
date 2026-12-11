@@ -138,7 +138,7 @@ class CoverAndCompanySiteTest(unittest.TestCase):
         with open(os.path.join(os.path.dirname(__file__), "fixtures", "boa_integris_2026-12.txt"), encoding="utf-8") as f:
             t = f.read()
         rows = {r["category"]: r for r in boa.parse(t)}
-        self.assertEqual(rows["Retail"], {"category": "Retail", "applied": 1_23_572, "valid": 1_20_348, "ratio": "273 : 433"})
+        self.assertEqual(rows["Retail"], {"category": "Retail", "applied": 1_23_572, "valid": 1_20_348, "ratio": "273 : 433", "reserved": 23_52_225})
         self.assertEqual(rows["Total"]["applied"], 1_34_366)
         self.assertEqual(boa.subscription(t)["overall"], 1.5901)
 

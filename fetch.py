@@ -305,8 +305,9 @@ class Run:
         day, for up to BOA_SEARCH_DAYS days after pricing). Published only when the table adds up."""
         read = searched = 0
         for rec in self.store.all():
-            if read >= MAX_BOA_PER_RUN or rec.get("applications"):
-                continue
+            done = rec.get("applications") or {}
+            if read >= MAX_BOA_PER_RUN or (done and (done.get("lot") or not str(done.get("source", "")).startswith("Basis"))):
+                continue                     # read already (a BoA without "lot" is read again: older parser)
             rv = rec.setdefault("review", {})
             info = rec.get("bse") or {}
             cands = []

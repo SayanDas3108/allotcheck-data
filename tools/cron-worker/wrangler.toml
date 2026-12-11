@@ -1,0 +1,12 @@
+name = "allotcheck-cron"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+REPO = "SayanDas3108/allotcheck-data"
+
+# Every hour at :40; the worker only dispatches when fetch (> 6.5 h) or health (> 3.5 h) is overdue.
+[triggers]
+crons = ["40 * * * *"]
+
+# Secret (not in this file): GH_TOKEN, a fine-grained GitHub token, see README.md here.

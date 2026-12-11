@@ -97,8 +97,9 @@ class PoliteClient:
                 self._last[host] = time.time()
         return bytes(buf)
 
-    def get(self, url: str, ttl: float = 6 * 3600, binary: bool = False):
-        """Returns the body (str or bytes). Raises Blocked or requests.HTTPError."""
+    def get(self, url: str, ttl: float = 6 * 3600, binary: bool = False, cache: bool = True):
+        """Returns the body (str or bytes). Raises Blocked or requests.HTTPError. cache=False: don't keep the file
+        (large one-off PDFs in the backfill)."""
         path = self._cache_path(url)
         meta = path + ".json"
         if os.path.exists(meta) and time.time() - _read_json(meta)["t"] < ttl:
@@ -108,6 +109,8 @@ class PoliteClient:
         if not self._allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
         content = self._download(url)
+        if not cache:
+            return content if binary else content.decode("utf-8", "replace")
         with open(path, "wb") as f:
             f.write(content)
         with open(meta, "w") as f:

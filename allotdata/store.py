@@ -27,7 +27,7 @@ ALLOWED_KEYS = {
     "slug", "name", "aliases", "status", "segment", "logo", "registrar", "registrarCode", "leadManagers",
     "exchanges", "faceValue", "issue", "objects", "financials", "kpis", "promoter", "rhpUrl", "sources",
     "updated", "review", "notes", "company", "registrarContact", "reservation", "strengths", "risks",
-    "applications", "bse", "shareholderQuota", "issuePrice", "prospectusUrl", "boaSubscription",
+    "applications", "bse", "shareholderQuota", "issuePrice", "prospectusUrl", "boaSubscription", "closeDate",
 }
 APP_CATEGORIES = {"QIB", "NII", "bNII", "sNII", "Retail", "Employee", "Shareholder", "Total"}
 # Application counts must link to an official document: an exchange, SEBI, or the registrar's own site.
@@ -121,6 +121,10 @@ def validate(rec: dict) -> dict:
     out["issue"]["totalShares"] = _num(iss.get("totalShares"), "issue.totalShares", 1, 1e11)
     out["applications"] = _applications(rec.get("applications"), [h for h in [company_host(rec)] if h])
     out["boaSubscription"] = _boa_subscription(rec.get("boaSubscription"))
+    cd = _str(rec.get("closeDate"), "closeDate", 10)
+    if cd and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", cd):
+        raise Invalid("closeDate: YYYY-MM-DD")
+    out["closeDate"] = cd
     out["issuePrice"] = _num(rec.get("issuePrice"), "issuePrice", 0, 1e6)
     out["prospectusUrl"] = _official(rec.get("prospectusUrl"), "prospectusUrl")
     out["bse"] = _bse(rec.get("bse"))
@@ -234,7 +238,13 @@ def validate_listing(r: dict, i: int = 0) -> dict:
         if out[f] is None or (f != "overall" and out[f] <= 0):
             raise Invalid(f"listings[{i}].{f} is required")
     src = r.get("sources") or {}
-    out["sources"] = {k: _official(u, f"listings[{i}].sources.{k}") for k, u in src.items() if k in ("listing", "subscription", "issuePrice")}
+    # A Basis of Allotment on the company's own site counts for "subscription" when that site is the one its
+    # SEBI-filed Prospectus declares (kept as sources.site).
+    site = _str(src.get("site"), f"listings[{i}].sources.site", 120)
+    out["sources"] = {k: _official(u, f"listings[{i}].sources.{k}", [site] if (k == "subscription" and site) else ())
+                      for k, u in src.items() if k in ("listing", "subscription", "issuePrice")}
+    if site:
+        out["sources"]["site"] = site
     return out
 
 

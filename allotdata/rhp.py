@@ -517,6 +517,7 @@ def extract_pages(pages):
     if not result["financials"]["periods"]:
         result["warnings"].append("Summary financial table not found. Enter the figures by hand.")
     result["company"] = parse_company_contact(cover)
+    result["closeDate"] = parse_close_date(cover)
     result["registrarContact"] = parse_registrar_contact(cover, result["registrar"])
     result["reservation"] = parse_reservation(pages)
     result["warnings"].append("Pre-filled by a script: check every value against the RHP before publishing.")
@@ -573,3 +574,20 @@ def sections_in(pages):
     else:
         present.append("issue")
     return present, absent
+
+
+_MONTHS = "JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER"
+
+
+def parse_close_date(cover: str):
+    """'BID/ OFFER CLOSES ON(1) MONDAY, DECEMBER 07, 2026' (cells split over lines) -> '2026-12-07', else None."""
+    from datetime import datetime
+    flat = re.sub(r"\s+", " ", cover)
+    m = re.search(r"(?:BID|OFFER|ISSUE)\s*/?\s*(?:OFFER|ISSUE)?\s*(?:PERIOD\s*)?CLOSE[SD]?\s+ON\s*(?:\(\d\)|[*^#@]+)?\s*:?\s*"
+                  r"(?:[A-Z]+DAY,?\s*)?(" + _MONTHS + r")\s+(\d{1,2}),?\s*(\d{4})", flat, re.I)
+    if not m:
+        return None
+    try:
+        return datetime.strptime(f"{m.group(1).title()} {int(m.group(2))} {m.group(3)}", "%B %d %Y").date().isoformat()
+    except ValueError:
+        return None

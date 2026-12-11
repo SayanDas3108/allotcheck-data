@@ -48,13 +48,61 @@ def parse_listing(html: str):
     return out
 
 
+def browse_final_listing(days, min_interval=3.0, max_pages=40, log=print):
+    """Rows of "Final Offer Documents filed with RoC" back to [days] ago. The list pages with a JavaScript "Next"
+    link, so it is opened in a headless browser and Next is clicked like a person would, ≥ min_interval s apart.
+    Raises Blocked on 401/403/429."""
+    import os
+    import time
+    from datetime import date, timedelta
+
+    from playwright.sync_api import sync_playwright
+
+    from .http import Blocked
+    cutoff = (date.today() - timedelta(days=days)).isoformat()
+    out, seen = [], set()
+    with sync_playwright() as p:
+        kw = {"channel": os.environ["ALLOTDATA_BROWSER_CHANNEL"]} if os.environ.get("ALLOTDATA_BROWSER_CHANNEL") else {}
+        b = p.chromium.launch(headless=True, **kw)
+        try:
+            page = b.new_page()
+            r = page.goto(FINAL_URL, wait_until="domcontentloaded", timeout=60000)
+            if r and r.status in (401, 403, 429):
+                raise Blocked(f"HTTP {r.status} from www.sebi.gov.in")
+            for n in range(max_pages):
+                rows = parse_listing(page.content())
+                for row in rows:
+                    if row["url"] not in seen:
+                        seen.add(row["url"])
+                        out.append(row)
+                if not rows or min(x["date"] for x in rows) < cutoff:
+                    break
+                nxt = page.locator("a[title='Next']")
+                if nxt.count() == 0:
+                    break
+                first = rows[0]["url"]
+                time.sleep(min_interval)
+                nxt.first.click()
+                for _ in range(40):            # wait until the table shows the next page
+                    page.wait_for_timeout(500)
+                    now = parse_listing(page.content())
+                    if now and now[0]["url"] != first:
+                        break
+                else:
+                    log(f"SEBI list: page {n + 2} did not load; stopping the walk")
+                    break
+        finally:
+            b.close()
+    return [x for x in out if x["date"] >= cutoff]
+
+
 def parse_filing_pdf(html: str):
     """Filing page -> the PDF URL inside its viewer iframe (…/web/?file=<pdf>)."""
     m = re.search(r"file=(https://www\.sebi\.gov\.in/[^\"'&]+\.pdf)", html)
     return m.group(1) if m else None
 
 
-_PRICE = re.compile(r"at a price of\s*₹\s*([\d,]+(?:\.\d+)?)[*^#@]*\s*per equity share", re.I)
+_PRICE = re.compile(r"at a price of\s*₹\s*([\d,]+(?:\.\d+)?)(?:/-|[*^#@])*\s*per equity share", re.I)
 _TIMES = re.compile(r"(?:offer|issue) price is\s*([\d.]+)\s*times the face value", re.I)
 _FACE = re.compile(r"face value of (?:each equity share is |₹\s*)?₹?\s*([\d.]+)\s*each", re.I)
 
@@ -65,15 +113,18 @@ def parse_issue_price(cover: str):
     t = re.sub(r"\s+", " ", cover or "")
     # The cover can also quote a pre-IPO placement price: take the one labelled as the offer / issue price.
     m = next((x for x in _PRICE.finditer(t)
-              if re.search(r"(offer|issue) price", t[x.end():x.end() + 160], re.I)
-              and not re.search(r"pre-?ipo|placement", t[max(0, x.start() - 60):x.start()], re.I)), None)
+              if re.search(r"(offer|issue) price|[“\"(]\s*the (offer|issue)\s*[”\")]", t[x.end():x.end() + 160], re.I)
+              and not re.search(r"pre-?ipo|placement|employee|shareholder reservation", t[max(0, x.start() - 60):x.start()], re.I)
+              and not re.search(r"discount", t[x.end():x.end() + 120], re.I)), None)
     if not m:
         return None
     price = float(m.group(1).replace(",", ""))
-    tm, fm = _TIMES.search(t), _FACE.search(t)
-    if tm and fm:
+    # Cross-check: "price is N times the face value" must agree with one of the face values printed (the cover can
+    # also mention other instruments' face values, e.g. ₹100 preference shares).
+    tm, faces = _TIMES.search(t), [m.group(1) for m in _FACE.finditer(t)]
+    if tm and faces:
         try:
-            if abs(float(tm.group(1)) * float(fm.group(1)) - price) > 0.01 * price:
+            if not any(abs(float(tm.group(1)) * float(f) - price) <= 0.01 * price for f in faces):
                 return None
         except ValueError:
             pass

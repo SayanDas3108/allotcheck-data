@@ -32,7 +32,7 @@ from allotdata.normalize import nkey  # noqa: E402
 from allotdata.store import Invalid, Store, validate_listing  # noqa: E402
 
 PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "objects", "financials", "company",
-                  "registrarContact", "reservation", "strengths", "risks")
+                  "registrarContact", "reservation", "strengths", "risks", "closeDate")
 MAX_RHP_PER_RUN = 6
 PREFILL_VERSION = 3   # bump when an RHP parser is fixed: records read by an older version are read again
 MAX_PROSPECTUS_PER_RUN = 10
@@ -192,11 +192,7 @@ class Run:
                         raise
                     except Exception as e:  # noqa: BLE001 - one bad page must not end the run
                         self.log(f"BSE skipped {row['name']}: {type(e).__name__}: {e}")
-                if backfill_days:
-                    try:
-                        self._backfill(b, backfill_days)
-                    finally:
-                        self._write_backfill()
+                # (The old BSE-page backfill isn't run: BSE refuses servers. See sebi_backfill.)
         except Blocked as e:
             self.source("bse", False, f"{e}. BSE pages not read on this run; live data stays on the phone.")
             self.log(f"BSE refused the browser: {e}")
@@ -356,6 +352,140 @@ class Run:
             self._save(rec)
         self.source("basisOfAllotment", True, f"{read} documents read, {searched} company sites searched")
 
+    # ---------- 4a. history from the Basis of Allotment + BSE bhavcopy (no BSE pages needed) ----------
+    def _boa_listing(self, name, price, close, sub, sources):
+        """A history row: issue price (Prospectus), final subscription (Basis of Allotment), listing day (BSE
+        bhavcopy, first trading day after the close on which the scrip appears). -> (row, None) or (None, reason)."""
+        hit = bhav.find_listing(self.client, name, date.fromisoformat(close) + timedelta(days=1), days=12)
+        if not hit:
+            return None, "not in BSE's bhavcopy within 12 days of closing (NSE-only listing, or not listed yet)"
+        try:
+            return validate_listing({
+                "name": name, "segment": "MAINBOARD", "listedOn": hit["date"], "issuePrice": price,
+                "listingOpen": hit["listingOpen"], "dayHigh": hit["dayHigh"], "dayLow": hit["dayLow"],
+                "overall": sub["overall"], "qib": sub.get("qib"), "nii": sub.get("nii"), "retail": sub.get("retail"),
+                "sources": {"listing": hit["source"], **sources},
+            }), None
+        except Invalid as e:
+            return None, f"listing rejected: {e}"
+
+    def boa_listings(self):
+        """Current records whose Basis of Allotment is read: add their listing day to history once listed."""
+        have = self.store.listings()
+        names = {nkey(r["name"]) for r in have}
+        added = 0
+        for rec in self.store.all():
+            sub, price, close = rec.get("boaSubscription"), rec.get("issuePrice"), rec.get("closeDate")
+            if not (sub and price and close) or nkey(rec["name"]) in names or close > (date.today() - timedelta(days=2)).isoformat():
+                continue
+            app = rec.get("applications") or {}
+            row, why = self._boa_listing(rec["name"], price, close, sub, {
+                "subscription": app.get("url"), "issuePrice": rec.get("prospectusUrl"), "site": store_mod.company_host(rec)})
+            if row:
+                have.append(row)
+                names.add(nkey(row["name"]))
+                added += 1
+                self.log(f"History: {rec['name']} listed {row['listedOn']} at ₹{row['listingOpen']:g}")
+            elif close < (date.today() - timedelta(days=14)).isoformat():
+                self.log(f"History: {rec['name']}: {why}")
+        self.store.save_listings(have)
+        return added
+
+    # ---------- 4b. 730-day backfill without BSE pages ----------
+    def sebi_backfill(self, days, budget_s=BACKFILL_BUDGET_S):
+        """History for the last [days]: SEBI's Final Offer Documents list (mainboard) -> Prospectus (issue price,
+        close date, company website) -> the company's Basis of Allotment (final subscription; must add up) -> BSE
+        bhavcopy (listing day). Nothing is estimated: an IPO missing any piece is skipped with its reason
+        (data/backfill.json). Only history rows are written; old IPOs don't become records in ipos.json."""
+        import time
+        t0 = time.time()
+        path = os.path.join(self.store.root, "data", "backfill.json")
+        try:
+            with open(path, encoding="utf-8") as f:
+                prev = json.load(f)
+        except (OSError, ValueError):
+            prev = {}
+        tried = {s["name"]: s for s in prev.get("skipped") or [] if isinstance(s, dict) and s.get("name")}
+        try:
+            rows = sebi.browse_final_listing(days, log=self.log)
+        except Blocked as e:
+            self.log(f"SEBI list refused the browser: {e}")
+            self.backfill = {"days": days, "at": now_iso(), "visited": 0, "added": 0, "skipped": [], "complete": False, "error": str(e)}
+            return
+        have = self.store.listings()
+        names = {nkey(r["name"]) for r in have}
+        skipped, visited, added, out_of_time = [], 0, 0, False
+
+        def skip(row, reason, final=True):
+            n = (tried.get(row["company"]) or {}).get("tries", 0) + 1
+            skipped.append({"name": row["company"], "prospectusDate": row["date"], "reason": reason, "final": final, "tries": n})
+
+        for row in rows:
+            if row["kind"] != "Prospectus" or nkey(row["company"]) in names:
+                continue
+            old = tried.get(row["company"])
+            if old and (old.get("final") or old.get("tries", 0) >= 3):
+                skipped.append(old)
+                continue
+            if time.time() - t0 > budget_s:
+                out_of_time = True
+                skip(row, "time budget reached; the next backfill continues", final=False)
+                continue
+            visited += 1
+            try:
+                pdf_url = sebi.parse_filing_pdf(self.client.get(row["url"], ttl=365 * 86400))
+                if not pdf_url:
+                    skip(row, "no PDF on the SEBI filing page")
+                    continue
+                pages = _pages(self.client.get(pdf_url, ttl=365 * 86400, binary=True, cache=False), 8)
+                cover = "\n".join(pages[:4])
+                price, close = sebi.parse_issue_price(cover), rhp.parse_close_date(cover)
+                site = (rhp.parse_company_contact(cover) or {}).get("website")
+                if not price:
+                    skip(row, "issue price not read from the Prospectus cover")
+                    continue
+                if not close:
+                    skip(row, "close date not read from the Prospectus cover")
+                    continue
+                if close > (date.today() - timedelta(days=3)).isoformat():
+                    skip(row, "closed less than 3 days ago", final=False)
+                    continue
+                domain = store_mod.company_host({"company": {"website": site}}) if site else None
+                if not domain:
+                    skip(row, "no company website on the Prospectus cover")
+                    continue
+                sub = boa_url = None
+                for url in company.find_boa(self.client, site, domain, self.log):
+                    text = "\n".join(_pages(self.client.get(url, ttl=365 * 86400, binary=True)))
+                    if company.mentions(text, row["company"]) and boa.subscription(text):
+                        sub, boa_url = boa.subscription(text), url
+                        break
+                if not sub:
+                    skip(row, f"no Basis of Allotment that adds up on {domain}", final=False)
+                    continue
+                listing, why = self._boa_listing(row["company"], price, close, sub,
+                                                 {"subscription": boa_url, "issuePrice": pdf_url, "site": domain})
+                if not listing:
+                    skip(row, why, final=not why.startswith("not in BSE"))
+                    continue
+                have.append(listing)
+                names.add(nkey(listing["name"]))
+                added += 1
+                self.log(f"Backfill: {row['company']} listed {listing['listedOn']}")
+            except Blocked as e:
+                if "bseindia" in str(e):
+                    self.log(f"Backfill stopped: {e}")
+                    skip(row, f"refused: {e}", final=False)
+                    break
+                skip(row, f"refused: {e}", final=False)
+            except Exception as e:  # noqa: BLE001 - one bad document must not end the walk
+                skip(row, f"{type(e).__name__}: {e}"[:200], final=False)
+        self.store.save_listings(have)
+        self.backfill = {"days": days, "at": now_iso(), "source": "SEBI + company Basis of Allotment + BSE bhavcopy",
+                         "prospectuses": sum(1 for r in rows if r["kind"] == "Prospectus"), "visited": visited,
+                         "added": added, "skipped": skipped, "complete": not out_of_time}
+        self.log(f"Backfill: {added} IPOs added to history, {len(skipped)} skipped")
+
     # ---------- 4. bhavcopy -> history ----------
     def listings(self):
         added, have = 0, self.store.listings()
@@ -411,6 +541,20 @@ def main():
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"basis_of_allotment failed: {type(e).__name__}: {e}")
+    try:
+        n = run.boa_listings()
+        run.source("history", True, f"{n} listings added from Basis of Allotment + BSE bhavcopy")
+    except Exception as e:  # noqa: BLE001
+        failed = True
+        run.log(f"boa_listings failed: {type(e).__name__}: {e}")
+    if a.backfill:
+        try:
+            run.sebi_backfill(a.backfill)
+        except Exception as e:  # noqa: BLE001
+            failed = True
+            run.log(f"sebi_backfill failed: {type(e).__name__}: {e}")
+        finally:
+            run._write_backfill()
     try:
         run.listings()
     except Exception as e:  # noqa: BLE001

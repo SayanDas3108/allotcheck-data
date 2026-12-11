@@ -58,8 +58,20 @@ def find_boa(client, website, domain, log=print):
             continue
     out = []
     for u in found:
-        if u not in out:
+        if u in out:
+            continue
+        if urlparse(u).path.lower().endswith(".pdf"):
             out.append(u)
+            continue
+        # A web page about the Basis of Allotment: take the PDF(s) it links to on the same site.
+        try:
+            pdfs = [v for t, v in _links(client.get(u, ttl=86400), u, domain) if urlparse(v).path.lower().endswith(".pdf")]
+        except Blocked:
+            raise
+        except Exception:  # noqa: BLE001
+            continue
+        pdfs.sort(key=lambda v: not _BOA.search(v))
+        out += [v for v in pdfs[:2] if v not in out]
     return out[:3]
 
 

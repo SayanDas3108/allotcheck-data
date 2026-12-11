@@ -108,3 +108,50 @@ class BackfillTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CoverAndCompanySiteTest(unittest.TestCase):
+    """Prospectus covers (Dec 2026) and the company-site Basis of Allotment search."""
+
+    def test_issue_price_cover_variants(self):
+        from allotdata import sebi
+        guj = ("FOR CASH AT A PRICE OF ₹ 152 PER EQUITY SHARE (INCLUDING A SHARE PREMIUM OF ₹ 142 PER EQUITY SHARE) "
+               "(“OFFER PRICE”) ... face value of ₹ 100 each ... face value of ₹10 each ... OFFER PRICE IS 15.20 TIMES THE FACE VALUE")
+        self.assertEqual(sebi.parse_issue_price(guj), 152.0)                 # another instrument's ₹100 face value
+        mono = "FOR CASH AT A PRICE OF ₹ 65/- PER EQUITY SHARE (INCLUDING A SHARE PREMIUM OF ₹ 55/- PER EQUITY SHARE), AGGREGATING TO ₹ 17,550 LAKHS (“THE ISSUE”)"
+        self.assertEqual(sebi.parse_issue_price(mono), 65.0)
+        swara = ("allocated to Eligible Employees Bidding in the Employee Reservation Portion at a price of ₹101 per Equity Share "
+                 "(including a securities premium of ₹99 per Equity Share) after considering a discount of ₹10 per Equity Share on the Offer Price. "
+                 "AT A PRICE OF ₹111^ PER EQUITY SHARE (INCLUDING A SHARE PREMIUM OF ₹109^ PER EQUITY SHARE) ( “OFFER PRICE”) "
+                 "face value of ₹ 2 each OFFER PRICE IS 55.50 TIMES THE FACE VALUE")
+        self.assertEqual(sebi.parse_issue_price(swara), 111.0)               # not the employee price
+
+    def test_close_date_rhp_and_prospectus(self):
+        from allotdata.rhp import parse_close_date
+        self.assertEqual(parse_close_date("BID/ OFFER \nCLOSES ON(1) \nMONDAY, \nDECEMBER 07, \n2026"), "2026-12-07")
+        self.assertEqual(parse_close_date("BID/OFFER CLOSED ON^ Tuesday, December 8, 2026 ^ The UPI"), "2026-12-08")
+        self.assertEqual(parse_close_date("BID / OFFER CLOSED ON# Thursday, October 29, 2026"), "2026-10-29")
+        self.assertIsNone(parse_close_date("BID/OFFER CLOSES ON [●]"))
+
+    def test_integris_basis_of_allotment(self):
+        from allotdata import boa
+        with open(os.path.join(os.path.dirname(__file__), "fixtures", "boa_integris_2026-12.txt"), encoding="utf-8") as f:
+            t = f.read()
+        rows = {r["category"]: r for r in boa.parse(t)}
+        self.assertEqual(rows["Retail"], {"category": "Retail", "applied": 1_23_572, "valid": 1_20_348, "ratio": "273 : 433"})
+        self.assertEqual(rows["Total"]["applied"], 1_34_366)
+        self.assertEqual(boa.subscription(t)["overall"], 1.5901)
+
+    def test_find_boa_follows_a_page_to_its_pdf_and_stays_on_the_site(self):
+        from allotdata import company
+        pages = {
+            "https://acme.com": '<a href="/investor-relations/">Investors</a><a href="https://other.com/boa.pdf">Basis of Allotment</a>',
+            "https://acme.com/investor-relations/": '<a href="/ir/boa-ad-acme/">Basis of Allotment</a>',
+            "https://acme.com/ir/boa-ad-acme/": '<a href="/wp-content/uploads/Acme_BOA-Ad.pdf">Download</a>',
+        }
+
+        class Client:
+            def get(self, url, ttl=0, binary=False):
+                return pages[url]
+        self.assertEqual(company.find_boa(Client(), "https://acme.com", "acme.com"),
+                         ["https://acme.com/wp-content/uploads/Acme_BOA-Ad.pdf"])

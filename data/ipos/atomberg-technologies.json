@@ -1,0 +1,203 @@
+{
+  "slug": "atomberg-technologies",
+  "name": "Atomberg Technologies Limited",
+  "aliases": [],
+  "status": "published",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "ICICI Securities Limited",
+    "Avendus Capital Private Limited",
+    "IIFL Capital Services Limited"
+  ],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
+  "faceValue": 10.0,
+  "issue": {
+    "freshCr": 425.0,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": 106650971.0
+  },
+  "applications": null,
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "company": {
+    "address": "3rd Floor, Tower B, 247 Embassy Park, LBS Marg, Vikhroli West, Mumbai, 400 083, Maharashtra, India",
+    "phone": "+91 022 6590 7575",
+    "email": "investors@atomberg.com",
+    "website": "https://www.atomberg.com"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "atomberg.ipo@in.mpms.mufg.com",
+    "website": "https://in.mpms.mufg.com"
+  },
+  "reservation": {
+    "qibPct": 75.0,
+    "niiPct": 15.0,
+    "retailPct": 10.0,
+    "anchorOfQibPct": 60.0,
+    "employeeCr": 4.0
+  },
+  "strengths": [
+    {
+      "title": "R&D-led, platform-driven approach driving innovation and multi-category scalability",
+      "detail": "We adopt an R&D-led, product-first approach to solving consumer needs, with innovation anchored in engineering and in- house technology development."
+    },
+    {
+      "title": "Mutually reinforcing ecosystem of our Proprietary Components and Consumer Appliance Businesses",
+      "detail": null
+    },
+    {
+      "title": "Positioning as a premium consumer brand with strong pricing power",
+      "detail": null
+    },
+    {
+      "title": "Integrated manufacturing capabilities supported by a co-developed vendor ecosystem",
+      "detail": null
+    },
+    {
+      "title": "Scaled pan-India omni-channel distribution backed by a strong service network",
+      "detail": null
+    },
+    {
+      "title": "We are a founder-led company with experienced management and strong institutional backing",
+      "detail": null
+    }
+  ],
+  "risks": [
+    {
+      "title": "Our revenue is substantially dependent on sales of appliances in our Home Appliances segment",
+      "detail": "A significant portion of our revenue from operations is derived from the sale of appliances in our Home Appliances segment as per Ind AS 108 (Operating Segments), which currently…"
+    },
+    {
+      "title": "We have never been profitable since our incorporation and have incurred losses during each of the past three…",
+      "detail": "We have incurred a loss in each Financial Year since our incorporation in 2012, including in the Financial Years 2026, 2025 and 2024 and in the six month period ended September…"
+    },
+    {
+      "title": "Our products rely on proprietary technology and energy-efficient designs",
+      "detail": "Our business is anchored in our proprietary, intellectual property-led technology stack spanning motors, power electronics, control systems, embedded software, connectivity and…"
+    },
+    {
+      "title": "We are expanding our Kitchen Appliances segment with products such as motorized food preparation devices and water…",
+      "detail": "We have expanded beyond our core Home Appliances segment into adjacent product categories, including our Kitchen Appliances segment comprising products such as motorized food…"
+    },
+    {
+      "title": "Our manufacturing and R&D operations are concentrated in a single set of facilities in and around Pune, Maharashtra",
+      "detail": "Our manufacturing and R&D operations are concentrated in a single set of facilities located in and around Pune, Maharashtra, including our Chakan Facility for our Consumer…"
+    },
+    {
+      "title": "We rely on multiple third-party suppliers for key components and subassemblies used in our products",
+      "detail": "We rely on a network of 464 third-party suppliers (as of September 30, 2026) for the procurement of key components, subassemblies and raw materials used in our products, including…"
+    }
+  ],
+  "objects": [
+    {
+      "text": "Repayment / prepayment, in full or in part, of certain borrowings availed by our Company",
+      "amountCr": 90.0
+    },
+    {
+      "text": "Brand awareness and performance marketing activities",
+      "amountCr": 130.0
+    },
+    {
+      "text": "Investment in research and development",
+      "amountCr": 100.0
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": [
+      {
+        "label": "H1 FY27",
+        "end": null,
+        "revenue": 963.61,
+        "pat": 15.9,
+        "assets": 1320.53,
+        "netWorth": 264.74,
+        "borrowings": 358.06
+      },
+      {
+        "label": "H1 FY26",
+        "end": null,
+        "revenue": 651.86,
+        "pat": -69.97,
+        "assets": 998.01,
+        "netWorth": 30.48,
+        "borrowings": 257.78
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 1293.77,
+        "pat": -148.88,
+        "assets": 1194.64,
+        "netWorth": 186.15,
+        "borrowings": 257.53
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 959.51,
+        "pat": -117.41,
+        "assets": 951.12,
+        "netWorth": 94.71,
+        "borrowings": 176.31
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 796.98,
+        "pat": -199.08,
+        "assets": 844.97,
+        "netWorth": 201.37,
+        "borrowings": 159.6
+      }
+    ]
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796617177892.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796617177892.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T04:49:26Z",
+    "checks": {
+      "financials": "period end dates missing",
+      "objects": null,
+      "issue": null,
+      "reservation": null,
+      "strengths": "cross-reference left in text",
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "failedSince": "2026-12-11T04:49:26Z"
+  },
+  "notes": "issue.totalShares 10,66,50,971 = BSE 'Issue Size – No. of Shares' read on 10 Dec 2026 before the anchor allocation (matches RHP fresh issue + OFS).",
+  "updated": "2026-12-11T04:56:16Z"
+}

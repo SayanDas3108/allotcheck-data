@@ -1,0 +1,54 @@
+{
+  "slug": "integris-medtech",
+  "name": "Integris Medtech Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": null,
+  "registrarCode": null,
+  "leadManagers": [],
+  "exchanges": [],
+  "faceValue": null,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "issuePrice": 473.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796811919748.pdf",
+  "bse": null,
+  "shareholderQuota": null,
+  "company": null,
+  "registrarContact": null,
+  "reservation": null,
+  "strengths": [],
+  "risks": [],
+  "objects": [],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": null,
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/integris-medtech-limited-rhp_98912.html"
+  },
+  "review": {},
+  "notes": null,
+  "updated": "2026-12-11T04:51:36Z"
+}

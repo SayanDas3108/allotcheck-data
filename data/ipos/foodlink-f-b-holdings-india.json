@@ -1,0 +1,119 @@
+{
+  "slug": "foodlink-f-b-holdings-india",
+  "name": "Foodlink F&B Holdings India Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "Equirus Capital Limited",
+  "registrarCode": "OTHER",
+  "leadManagers": [
+    "Equirus Capital Limited",
+    "Equirus Capital Private Limited",
+    "JM Financial Limited"
+  ],
+  "exchanges": [],
+  "faceValue": 2.0,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "issuePrice": 191.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796366471304.pdf",
+  "bse": null,
+  "shareholderQuota": null,
+  "company": {
+    "address": "301, Safal Pride, Opp. Saras Baug, Sion Trombay Road, Deonar, Mumbai– 400088, Maharashtra, India",
+    "phone": null,
+    "email": "secretarial@foodlink.in",
+    "website": "https://www.foodlink.global"
+  },
+  "registrarContact": {
+    "phone": "+91 22 4332 0724",
+    "email": "foodlink.ipo@equirus.com",
+    "website": "https://www.equirus.com"
+  },
+  "reservation": null,
+  "strengths": [],
+  "risks": [
+    {
+      "title": "We have not yet identified any location for opening the Proposed Centralized Kitchen, the Proposed Banquets, and the…",
+      "detail": "As on the date of this Red Herring Prospectus, we have not yet identified the specific properties at which the Proposed Centralized Kitchen, the Proposed Banquets and the Proposed…"
+    },
+    {
+      "title": "We have not yet placed orders in relation to the capital expenditure for setting up the Proposed Centralized Kitchen…",
+      "detail": "24 We intend to utilize a portion of the Net Proceeds towards (i) funding of capital expenditure towards setting up the Proposed Centralized Kitchen by our Company"
+    },
+    {
+      "title": "Our Company and certain of our Subsidiaries have incurred losses in the past, and we may not be able to achieve or…",
+      "detail": "Our Company has reported losses on a standalone basis in Fiscal 2024 due to certain investments made for scaling the business, such as opening a new centralized kitchen in…"
+    },
+    {
+      "title": "We have in the past shut down certain of our Casual Dining Restaurants & Cloud Kitchens. While we propose to utilize…",
+      "detail": "We propose to utilize a portion of the Net Proceeds amounting to ₹508.07 million for investment in our Material Subsidiary, Foodlink Global Restaurants & Catering Services LLC…"
+    },
+    {
+      "title": "We have shut down 11 Casual Dining Restaurants and 10 Cloud Kitchens from April 1, 2023 until the date of this Red…",
+      "detail": "26 We have shut down (i) four Casual Dining Restaurants and two Cloud Kitchens during the six months ended September 30, 2026"
+    },
+    {
+      "title": "We derive a significant portion of our revenue from our Events Catering business (44.15%, 52.89%, 54.26% and 59.42%…",
+      "detail": "The table below sets out the revenue from operations derived from our three businesses forthe six months ended September 30, 2026, Fiscal 2026, Fiscal 2025 and Fiscal 2024…"
+    }
+  ],
+  "objects": [
+    {
+      "text": "Funding of capital expenditure towards setting up one Proposed Centralized Kitchen by our Company",
+      "amountCr": 21.4
+    },
+    {
+      "text": "Funding of capital expenditure towards setting up two Proposed Banquets by our Company",
+      "amountCr": 41.5
+    },
+    {
+      "text": "Investment in FGRCS, our Material Subsidiary, for funding of capital expenditure towards setting up four Proposed Casual Dining Restaurants",
+      "amountCr": 50.81
+    }
+  ],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795156924590.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/foodlink-fandb-holdings-india-limited-rhp_105865.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795156924590.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T04:50:42Z",
+    "checks": {
+      "financials": "fewer than 2 periods",
+      "objects": null,
+      "issue": "no issue size",
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "failedSince": "2026-12-11T04:50:42Z"
+  },
+  "notes": null,
+  "updated": "2026-12-11T04:53:24Z"
+}

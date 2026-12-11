@@ -1,0 +1,123 @@
+{
+  "slug": "encube-ethicals",
+  "name": "Encube Ethicals Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "JM Financial Limited",
+  "registrarCode": "OTHER",
+  "leadManagers": [],
+  "exchanges": [],
+  "faceValue": 1.0,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": 1830.0,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "issuePrice": 657.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796710017720.pdf",
+  "bse": null,
+  "shareholderQuota": null,
+  "company": {
+    "address": "803, B Wing, HDIL Kaledonia, Sahar Road, Andheri East, Mumbai City, Mumbai 400 069, Maharashtra, India",
+    "phone": "+91 22 6228 8000",
+    "email": "compliance.cs@encubeethicals.com",
+    "website": "https://www.encubeethicals.com"
+  },
+  "registrarContact": {
+    "phone": "+91 22 6630 3030",
+    "email": "encube.ipo@jmfl.com",
+    "website": "https://www.jmfl.com"
+  },
+  "reservation": null,
+  "strengths": [
+    {
+      "title": "Large scale and regulated market approved manufacturing operations supported by robust compliance track-record",
+      "detail": "We operate a large topical and topical-adjacent manufacturing company with an aggregate installed capacity of 21,384 metric tonnes across two manufacturing facilities in Goa and…"
+    },
+    {
+      "title": "Focus on R&D driving innovation pipeline depth and conversion to commercial products",
+      "detail": "Our research and development capabilities form a central component of our integrated business functions and are deployed as a shared resource across our Global Generics, Global…"
+    },
+    {
+      "title": "Fastest growing US topical generics player with an integrated manufacturing and front-end presence",
+      "detail": "Our US topical volumes increased at a CAGR of 63.82% between MAT June 2024 and MAT June 2026, moving from the fifth to the second position by volume share globally (Source: F&S…"
+    },
+    {
+      "title": "Long-standing relationships with marquee customers with consistent growth in wallet share",
+      "detail": "We serve as a comprehensive development and manufacturing partner for some of the global pharmaceutical companies across various geographies."
+    },
+    {
+      "title": "Synergistic and integrated business verticals delivering accelerating growth",
+      "detail": "We are well-positioned with market access across both business-to-business (“B2B”) and business-to-consumer (“B2C”) channels, spanning multiple regulated markets and product…"
+    },
+    {
+      "title": "Professional leadership driving value creation and business transformation",
+      "detail": "Our Company has been built under the guidance of our Founder, Promoter, Chairman and Managing Director, Mr."
+    }
+  ],
+  "risks": [
+    {
+      "title": "We derive a substantial portion of our revenue from operations from our Global Generics business vertical (59.44%…",
+      "detail": "We are a global pharmaceutical formulations company primarily operating under three business verticals being Global Generics (development, manufacture and commercialization of…"
+    },
+    {
+      "title": "We manufacture a significant portion of our products for geographies outside India (79.59%, 70.76%, 74.00%, 68.59%…",
+      "detail": "Our Global Generics and Global CDMO business verticals are dependent on the demand and sale of our products outside India."
+    },
+    {
+      "title": "We are subject to strict technical specifications and quality requirements, and our manufacturing facilities are…",
+      "detail": "As of the date of this Red Herring Prospectus, we operate two manufacturing facilities."
+    },
+    {
+      "title": "Any quality control concerns in relation to products manufactured by us could result in the cancellation of purchase…",
+      "detail": "Our manufacturing processes and products are subject to stringent quality standards and specifications, typically specified by our customers through their respective agreements."
+    },
+    {
+      "title": "We depend on certain key customers for a significant portion of our revenue from operations (our top 10 customers…",
+      "detail": "We derive a significant portion of our revenue from certain key customers."
+    }
+  ],
+  "objects": [],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796012913005.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/encube-ethicals-limited-rhp_103861.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796012913005.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T04:50:29Z",
+    "checks": {
+      "financials": "fewer than 2 periods",
+      "objects": "none found",
+      "issue": null,
+      "reservation": "none found",
+      "strengths": null,
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "failedSince": "2026-12-11T04:50:29Z"
+  },
+  "notes": null,
+  "updated": "2026-12-11T04:51:36Z"
+}

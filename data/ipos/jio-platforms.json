@@ -1,0 +1,43 @@
+{
+  "slug": "jio-platforms",
+  "name": "Jio Platforms Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": null,
+  "registrarCode": null,
+  "leadManagers": [],
+  "exchanges": [],
+  "faceValue": null,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null
+  },
+  "objects": [],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792045029108.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/jio-platforms-limited-rhp_105274.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792045029108.pdf"
+  },
+  "review": {},
+  "notes": null,
+  "updated": "2026-12-10T13:40:28Z"
+}

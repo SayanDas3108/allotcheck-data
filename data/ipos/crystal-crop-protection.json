@@ -1,0 +1,125 @@
+{
+  "slug": "crystal-crop-protection",
+  "name": "Crystal Crop Protection Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "IIFL Capital Services Limited",
+  "registrarCode": "OTHER",
+  "leadManagers": [
+    "IIFL Capital Services Limited",
+    "DAM Capital Advisors Limited",
+    "Advisors Limited"
+  ],
+  "exchanges": [],
+  "faceValue": 10.0,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "issuePrice": 272.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795431548597.pdf",
+  "bse": null,
+  "shareholderQuota": null,
+  "company": {
+    "address": "206, 2nd Floor, Span Trade Centre Opp. Kochrab, Gandhi Ashram, Near Paldi Char Rasta, Ashram Road, Ellisbridge, Ahmedabad 380 006, Gujarat, India",
+    "phone": "+91 11 4900 7100",
+    "email": "investor@crystalcrop.com",
+    "website": "https://www.crystalcropprotection.com"
+  },
+  "registrarContact": {
+    "phone": "+91 22 4646 4728",
+    "email": "crystalcrop.ipo@iiflcap.com",
+    "website": "https://www.iiflcapital.com"
+  },
+  "reservation": {
+    "qibPct": 50.0,
+    "niiPct": 15.0,
+    "retailPct": 35.0,
+    "anchorOfQibPct": null,
+    "employeeCr": null
+  },
+  "strengths": [
+    {
+      "title": "Strong R&D capabilities backed by advanced technology infrastructure and collaborations",
+      "detail": null
+    },
+    {
+      "title": "A deep connect with Indian farmers resulting in strong brand equity",
+      "detail": null
+    },
+    {
+      "title": "Operational excellence with focus on our multi-pronged go-to-market strategy",
+      "detail": null
+    },
+    {
+      "title": "Vertically integrated manufacturing operations backed by robust R&D capabilities and strong supply chain",
+      "detail": null
+    },
+    {
+      "title": "Strategic acquisitions and successful integration of growth opportunities",
+      "detail": null
+    },
+    {
+      "title": "Diversification across business verticals, geographies, product categories and crops",
+      "detail": null
+    }
+  ],
+  "risks": [],
+  "objects": [
+    {
+      "text": "Percentage of Net Proceeds (%)(1) (i)  Repayment/pre-payment, in full or part, of certain borrowings availed by our Company",
+      "amountCr": 247.94
+    },
+    {
+      "text": "(ii)  Investment in our Material Subsidiary namely Saffire Crop Science Private Limited for repayment/ pre-payment, in full or in part, of all or a portion of certain of its outstanding borrowings",
+      "amountCr": 22.06
+    },
+    {
+      "text": "(iii)  Funding inorganic growth through unidentified acquisitions and strategic initiatives and general corporate purposes(1)",
+      "amountCr": null
+    }
+  ],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794549558966.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/crystal-crop-protection-limited-rhp_105734.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794549558966.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T04:50:08Z",
+    "checks": {
+      "financials": "fewer than 2 periods",
+      "objects": null,
+      "issue": "no issue size",
+      "reservation": null,
+      "strengths": null,
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "failedSince": "2026-12-11T04:50:08Z"
+  },
+  "notes": null,
+  "updated": "2026-12-11T04:56:16Z"
+}

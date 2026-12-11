@@ -1,0 +1,107 @@
+{
+  "slug": "gujarat-victory-forgings",
+  "name": "Gujarat Victory Forgings Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "KFin Technologies Limited",
+  "registrarCode": "KFIN",
+  "leadManagers": [
+    "Monarch Networth Capital Limited",
+    "Nirbhay Capital Services Private Limited"
+  ],
+  "exchanges": [],
+  "faceValue": 100.0,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "company": {
+    "address": "Block No. 1147, Old RS No. 1558, Village Manjusar, Lamdapura, Savli, Vadodara- 391 775, Gujarat, India.",
+    "phone": "+91 6358289578",
+    "email": "compliance@gvfpl.com",
+    "website": "https://www.gvfpl.com"
+  },
+  "registrarContact": {
+    "phone": "+91 40 6716 2222/180 0309 4001",
+    "email": "gvfl.ipo@kfintech.com",
+    "website": "https://www.kfintech.com"
+  },
+  "reservation": {
+    "qibPct": 50.0,
+    "niiPct": 15.0,
+    "retailPct": 35.0,
+    "anchorOfQibPct": 60.0,
+    "employeeCr": null
+  },
+  "strengths": [
+    {
+      "title": "Proven track record of sustained profitability and consistent financial results in a high entry barrier industry",
+      "detail": "Our Company has showcased a consistent track record of growth and profitability."
+    },
+    {
+      "title": "De-risked business model with diverse industry applications, product portfolio and operational flexibility",
+      "detail": "Our business model is diversified by a mix of products, end use industries and customer base."
+    },
+    {
+      "title": "Strong customer base along with robust raw materials sourcing capabilities",
+      "detail": "199 We have established a wide customer base of 185 customers in 14 states/union territories in India and internationally in the three-month period ended June 30, 2026, and the…"
+    },
+    {
+      "title": "Renewable energy infrastructure enabling sustainable and cost-efficient manufacturing",
+      "detail": "We have made significant investments in renewable energy infrastructure, which contribute towards a portion of our electricity expenses in relation to our overall power…"
+    },
+    {
+      "title": "Experienced promoters and management team, having domain knowledge",
+      "detail": "Our management team is led by experienced promoters, Vijendrakumar Bishamber Gupta, Manjuben Vijendrakumar Gupta and Rahul Vijendra Agrawal who represent first and second…"
+    }
+  ],
+  "risks": [],
+  "objects": [],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796200663505.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/gujarat-victory-forgings-limited-rhp_80600.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796200663505.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T04:50:59Z",
+    "checks": {
+      "financials": "fewer than 2 periods",
+      "objects": "none found",
+      "issue": "no issue size",
+      "reservation": null,
+      "strengths": null,
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "failedSince": "2026-12-11T04:50:59Z"
+  },
+  "notes": null,
+  "updated": "2026-12-11T04:50:59Z"
+}

@@ -1,0 +1,325 @@
+"""The scheduled fetch (GitHub Actions, every 6 h). Public data only; nothing about users exists here.
+
+    python fetch.py                 # SEBI + RHP pre-fill + BSE (Playwright) + bhavcopy listings + build
+    python fetch.py --no-bse        # skip the browser part
+    python fetch.py --backfill 730  # also walk BSE's historical list for the last N days (slow)
+
+Steps, each logged into public/status.json:
+1. SEBI "RHP filed with RoC" list -> a record per IPO; its RHP is read once (registrar, lead managers, issue, objects,
+   financials, contacts, reservation, strengths, risks, shareholder quota).
+2. SEBI "Final Offer Documents" -> the Prospectus; its cover gives the official issue price.
+3. BSE issue pages in a headless browser: dates, band, lot, anchor notice, and the share count *before* the anchor
+   notice (= the full issue size, kept as the source of truth). Final subscription for closed issues.
+4. BSE bhavcopy: listing-day open / high / low for closed issues -> history.
+5. Build public/ (ipos.json, history.json, status.json). Sections that fail checks.py stay hidden and are listed in
+   data/review.json for the workflow to open "needs-review" issues.
+If a site refuses us (401/403/429) we stop using it for this run and log it. No retries around bot protection.
+"""
+import argparse
+import json
+import os
+import sys
+import traceback
+from datetime import date, datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+
+from allotdata import bhav, bse, checks, quota, rhp, sebi  # noqa: E402
+from allotdata.http import Blocked, PoliteClient  # noqa: E402
+from allotdata.normalize import nkey  # noqa: E402
+from allotdata.store import Invalid, Store, validate_listing  # noqa: E402
+
+PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "objects", "financials", "company",
+                  "registrarContact", "reservation", "strengths", "risks")
+MAX_RHP_PER_RUN = 6
+MAX_PROSPECTUS_PER_RUN = 10
+
+
+def now_iso():
+    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _pages(pdf, n=None):
+    import fitz  # PyMuPDF
+    doc = fitz.open(stream=pdf, filetype="pdf")
+    return [doc[i].get_text() for i in range(doc.page_count if n is None else min(n, doc.page_count))]
+
+
+class Run:
+    def __init__(self, store, client):
+        self.store, self.client = store, client
+        prev = store.read_status()
+        self.pending = dict(prev.get("pendingListings") or {})
+        self.status = {"run": {"started": now_iso(), "finished": None, "ok": False}, "sources": {}, "log": []}
+
+    def log(self, msg):
+        print(msg)
+        self.status["log"] = (self.status["log"] + [msg])[-80:]
+
+    def source(self, name, ok, note=None):
+        self.status["sources"][name] = {"ok": ok, "at": now_iso(), "note": note}
+
+    # ---------- 1. SEBI RHP list + RHP pre-fill ----------
+    def sebi_rhps(self):
+        try:
+            rows = sebi.parse_listing(self.client.get(sebi.LISTING_URL, ttl=3 * 3600))
+        except Blocked as e:
+            self.source("sebi", False, str(e))
+            return
+        new = 0
+        for row in rows:
+            if row["kind"] != "RHP":
+                continue
+            rec = self.store.find(row["company"])
+            if rec is None:
+                rec = {"name": row["company"], "status": "draft", "sources": {"sebi": row["url"]}}
+                new += 1
+            if not rec.get("rhpUrl"):
+                try:
+                    pdf = sebi.parse_filing_pdf(self.client.get(row["url"], ttl=30 * 86400))
+                except Blocked as e:
+                    self.log(f"SEBI filing page refused: {e}")
+                    break
+                if pdf:
+                    rec["rhpUrl"] = pdf
+                    rec.setdefault("sources", {})["rhp"] = pdf
+            self._save(rec)
+        self.source("sebi", True, f"{len(rows)} filings read, {new} new IPOs")
+
+    def _save(self, rec):
+        try:
+            return self.store.save(rec)
+        except Invalid as e:
+            self.log(f"{rec.get('name')}: not saved ({e})")
+            return None
+
+    def prefill(self):
+        """Reads each RHP once; re-reads one whose sections failed after a day (parsers may have improved)."""
+        done = 0
+        for rec in self.store.all():
+            if done >= MAX_RHP_PER_RUN or not rec.get("rhpUrl"):
+                continue
+            rv = rec.get("review") or {}
+            failing = rv.get("failedSince")
+            stale = bool(failing) and (datetime.now(timezone.utc) - datetime.fromisoformat(failing.replace("Z", "+00:00"))).days >= 1
+            if rv.get("prefilledAt") and not stale:
+                continue
+            try:
+                pdf = self.client.get(rec["rhpUrl"], ttl=365 * 86400, binary=True)
+                got = rhp.extract_bytes(pdf)
+                pages = _pages(pdf)
+            except Blocked as e:
+                self.log(f"RHP refused for {rec['name']}: {e}")
+                break
+            except Exception as e:  # noqa: BLE001 - a bad PDF must not stop the run
+                self.log(f"RHP unreadable for {rec['name']}: {type(e).__name__}: {e}")
+                rec.setdefault("review", {})["prefilledAt"] = now_iso()
+                self._save(rec)
+                continue
+            for k in PREFILL_FIELDS:
+                if got.get(k) not in (None, [], {}, {"periods": []}):
+                    rec[k] = got[k]
+            iss = rec.get("issue") or {}
+            for k, v in (got.get("issue") or {}).items():
+                if v is not None:
+                    iss[k] = v
+            rec["issue"] = iss
+            rec["strengths"] = [checks.tidy_point(p) for p in rec.get("strengths") or []][:8]
+            rec["risks"] = [checks.tidy_point(p) for p in rec.get("risks") or []][:8]
+            q = quota.parse(pages)
+            if q:
+                rec["shareholderQuota"] = q
+            res = checks.run(rec)
+            rv = rec.setdefault("review", {})
+            rv["prefilled"], rv["prefilledAt"], rv["checks"] = "rhp", now_iso(), res
+            bad = any(r and r != "none found" for r in res.values())
+            rv["failedSince"] = (rv.get("failedSince") or now_iso()) if bad else None
+            if self._save(rec):
+                done += 1
+                self.log(f"RHP read: {rec['name']}")
+
+    # ---------- 2. SEBI final prospectus -> issue price ----------
+    def prospectus_prices(self):
+        try:
+            rows = sebi.parse_listing(self.client.get(sebi.FINAL_URL, ttl=3 * 3600))
+        except Blocked as e:
+            self.source("sebiProspectus", False, str(e))
+            return
+        got = 0
+        for row in rows:
+            if got >= MAX_PROSPECTUS_PER_RUN or row["kind"] != "Prospectus":
+                continue
+            rec = self.store.find(row["company"])
+            if rec is None or rec.get("issuePrice"):
+                continue
+            try:
+                pdf_url = sebi.parse_filing_pdf(self.client.get(row["url"], ttl=30 * 86400))
+                if not pdf_url:
+                    continue
+                pages = _pages(self.client.get(pdf_url, ttl=365 * 86400, binary=True), 5)
+            except Blocked as e:
+                self.log(f"SEBI prospectus refused: {e}")
+                break
+            price = sebi.parse_issue_price("\n".join(pages))
+            if price:
+                rec["issuePrice"], rec["prospectusUrl"] = price, pdf_url
+                if self._save(rec):
+                    got += 1
+                    self.log(f"Issue price {rec['name']}: ₹{price:g}")
+        self.source("sebiProspectus", True, f"{got} issue prices read")
+
+    # ---------- 3. BSE (headless browser) ----------
+    def bse_pages(self, backfill_days=0):
+        try:
+            with bse.BseBrowser() as b:
+                live = bse.parse_feed(b.get(bse.LIVE_URL))
+                hist = bse.parse_feed(b.get(bse.HISTORICAL_URL), historical=True)
+                self.source("bse", True, f"list: {len(live)} live, {len(hist)} recently closed")
+                for row in live + hist:
+                    self._bse_issue(b, row)
+                if backfill_days:
+                    self._backfill(b, backfill_days)
+        except Blocked as e:
+            self.source("bse", False, f"{e}. BSE pages not read on this run; live data stays on the phone.")
+            self.log(f"BSE refused the browser: {e}")
+        except Exception as e:  # noqa: BLE001
+            self.source("bse", False, f"{type(e).__name__}: {e}")
+            self.log(traceback.format_exc(limit=3))
+
+    def _bse_issue(self, b, row):
+        rec = self.store.find(row["name"])
+        recent = row.get("close") and row["close"] >= (date.today() - timedelta(days=21)).isoformat()
+        if rec is None and not (recent or row.get("historical")):
+            return
+        if rec is None:
+            rec = {"name": row["name"], "status": "draft", "segment": row["segment"]}
+        old = dict(rec.get("bse") or {})
+        info = dict(old)
+        info.update({k: row[k] for k in ("open", "close", "priceLow", "priceHigh", "ipoNo") if row.get(k)})
+        info["detailUrl"] = row.get("detailUrl") or info.get("detailUrl")
+        if row.get("detailUrl") and not (row.get("historical") and old.get("seen")):
+            d = bse.parse_detail(b.get(row["detailUrl"]))
+            for k in ("lotSize", "minBidQty", "issueShares", "anchorNoticeUrl", "allotmentNoticeUrl", "symbol", "ipoNo"):
+                if d.get(k):
+                    info[k] = d[k]
+            # Full issue size = the count BSE shows before the anchor notice. Afterwards BSE's count drops the anchor
+            # shares, so an earlier, larger figure is kept.
+            if not d["anchorDone"] and d.get("issueShares"):
+                info["preAnchorShares"] = max(d["issueShares"], info.get("preAnchorShares") or 0)
+            elif d["anchorDone"] and not old.get("anchorDone") and old.get("issueShares") and d.get("issueShares") \
+                    and old["issueShares"] > d["issueShares"] and not info.get("preAnchorShares"):
+                info["preAnchorShares"] = old["issueShares"]
+            info["anchorDone"] = bool(d["anchorDone"] or old.get("anchorDone"))
+        info["seen"] = now_iso()
+        rec["bse"] = info
+        rec["segment"] = rec.get("segment") or row["segment"]
+        rec = self._save(rec)
+        if rec and row.get("close") and row["close"] < date.today().isoformat() and info.get("ipoNo"):
+            self._final_subscription(b, rec)
+
+    def _final_subscription(self, b, rec):
+        key = rec["slug"]
+        if key in self.pending or any(nkey(h["name"]) == nkey(rec["name"]) for h in self.store.listings()):
+            return
+        sub = bse.parse_demand(b.get(bse.demand_url(rec["bse"]["ipoNo"])))
+        if not sub or sub.get("total") is None:
+            return
+        by = {r["category"]: r["times"] for r in sub["rows"]}
+        self.pending[key] = {
+            "name": rec["name"], "segment": rec.get("segment", "MAINBOARD"), "close": rec["bse"].get("close"),
+            "overall": sub["total"], "qib": by.get("QIB"), "nii": by.get("NII"), "retail": by.get("Retail"),
+            "subscriptionUrl": bse.demand_url(rec["bse"]["ipoNo"]),
+        }
+
+    def _backfill(self, b, days):
+        """BSE's historical list month by month (its date-range form and pager), for the last [days] days."""
+        page, end = b._page, date.today()
+        cur, seen = end - timedelta(days=days), 0
+        while cur < end:
+            nxt = min(cur + timedelta(days=30), end)
+            b.get(bse.HISTORICAL_URL)
+            page.fill("#datepicker_2", cur.strftime("%d/%m/%Y"))
+            page.fill("#datepicker_1", nxt.strftime("%d/%m/%Y"))
+            page.locator("#btnSubmit").first.click()
+            page.wait_for_timeout(4000)
+            for _ in range(25):
+                for row in bse.parse_feed(page.content(), historical=True):
+                    self._bse_issue(b, row)
+                    seen += 1
+                nb = page.locator('button[aria-label="Go to next page"]')
+                if nb.count() == 0 or nb.first.is_disabled():
+                    break
+                nb.first.click()
+                page.wait_for_timeout(4000)
+            cur = nxt
+        self.log(f"Backfill: {seen} historical IPO rows visited")
+
+    # ---------- 4. bhavcopy -> history ----------
+    def listings(self):
+        added, have = 0, self.store.listings()
+        ok = True
+        for key, p in list(self.pending.items()):
+            rec = self.store.find(p["name"]) or {}
+            price = rec.get("issuePrice")
+            if not price or p.get("overall") is None or not p.get("close"):
+                continue
+            try:
+                hit = bhav.find_listing(self.client, p["name"], date.fromisoformat(p["close"]) + timedelta(days=1))
+            except Blocked as e:
+                ok = False
+                self.log(f"bhavcopy refused: {e}")
+                break
+            if not hit:
+                if date.fromisoformat(p["close"]) < date.today() - timedelta(days=20):
+                    self.pending.pop(key)   # not listed on BSE (e.g. an NSE-only SME): stop looking
+                continue
+            try:
+                have.append(validate_listing({
+                    "name": p["name"], "segment": p["segment"], "listedOn": hit["date"], "issuePrice": price,
+                    "listingOpen": hit["listingOpen"], "dayHigh": hit["dayHigh"], "dayLow": hit["dayLow"],
+                    "overall": p["overall"], "qib": p.get("qib"), "nii": p.get("nii"), "retail": p.get("retail"),
+                    "sources": {"listing": hit["source"], "subscription": p.get("subscriptionUrl"), "issuePrice": rec.get("prospectusUrl")},
+                }))
+                added += 1
+                self.pending.pop(key)
+            except Invalid as e:
+                self.log(f"listing rejected for {p['name']}: {e}")
+        self.store.save_listings(have)
+        self.source("bhavcopy", ok, f"{added} listings added, {len(self.pending)} waiting")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--no-bse", action="store_true")
+    ap.add_argument("--backfill", type=int, default=0)
+    a = ap.parse_args()
+    store = Store(HERE)
+    run = Run(store, PoliteClient(os.path.join(HERE, ".cache")))
+    failed = False
+    for step in (run.sebi_rhps, run.prefill, run.prospectus_prices):
+        try:
+            step()
+        except Exception as e:  # noqa: BLE001 - log and carry on with the other steps
+            failed = True
+            run.log(f"{step.__name__} failed: {type(e).__name__}: {e}")
+    if not a.no_bse:
+        run.bse_pages(a.backfill)
+    try:
+        run.listings()
+    except Exception as e:  # noqa: BLE001
+        failed = True
+        run.log(f"listings failed: {type(e).__name__}: {e}")
+    with open(os.path.join(HERE, "data", "review.json"), "w", encoding="utf-8") as f:
+        json.dump(store.review_items(), f, ensure_ascii=False, indent=1)
+    run.status["run"]["finished"] = now_iso()
+    run.status["run"]["ok"] = not failed
+    run.status["pendingListings"] = run.pending
+    store.write_status(run.status)
+    public = {k: v for k, v in run.status.items() if k != "pendingListings"}
+    print(json.dumps(store.build(public)))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

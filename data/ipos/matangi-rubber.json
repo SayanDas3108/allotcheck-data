@@ -1,0 +1,55 @@
+{
+  "slug": "matangi-rubber",
+  "name": "Matangi Rubber Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": null,
+  "registrarCode": null,
+  "leadManagers": [],
+  "exchanges": [],
+  "faceValue": null,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "issuePrice": 172.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796714004462.pdf",
+  "bse": null,
+  "shareholderQuota": null,
+  "company": null,
+  "registrarContact": null,
+  "reservation": null,
+  "strengths": [],
+  "risks": [],
+  "objects": [],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795409658818.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/matangi-rubber-limited-rhp_105931.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795409658818.pdf"
+  },
+  "review": {},
+  "notes": null,
+  "updated": "2026-12-11T04:52:54Z"
+}

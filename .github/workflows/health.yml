@@ -1,0 +1,22 @@
+name: health
+# Fails if the published JSON is older than 12 h or the last fetch failed (GitHub e-mails the repo owner).
+on:
+  schedule:
+    - cron: "45 */3 * * *"
+  workflow_dispatch:
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check repo copy, GitHub Pages and Cloudflare Pages
+        env:
+          CF_URL: ${{ vars.CF_PAGES_URL }}
+        run: |
+          OWNER="${GITHUB_REPOSITORY_OWNER,,}"
+          URLS="public/status.json https://$OWNER.github.io/allotcheck-data/status.json"
+          if [ -n "$CF_URL" ]; then URLS="$URLS ${CF_URL%/}/status.json"; fi
+          python tools/health.py $URLS

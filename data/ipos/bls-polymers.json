@@ -1,0 +1,104 @@
+{
+  "slug": "bls-polymers",
+  "name": "BLS Polymers Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "KFin Technologies Limited",
+  "registrarCode": "KFIN",
+  "leadManagers": [
+    "Unistone Capital Private Limited"
+  ],
+  "exchanges": [],
+  "faceValue": 10.0,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "company": {
+    "address": "604, Indra Prakash, 21, Barakhamba Road, New Delhi – 110 001, Delhi, India",
+    "phone": "+91 114 352 6312",
+    "email": "corporate@blspolymers.com",
+    "website": "https://www.blspolymers.com"
+  },
+  "registrarContact": {
+    "phone": "+91 406 716 2222/ 1800 309 4001",
+    "email": "blsploymers.ipo@kfintech.com",
+    "website": "https://www.kfintech.com"
+  },
+  "reservation": null,
+  "strengths": [
+    {
+      "title": "Enlisted with prominent government agencies with pre-approved product portfolio",
+      "detail": "We are engaged in the manufacturing of multiple grades of polymer compounds, serving a wide range of critical industries including telecommunications, power, railways, water…"
+    },
+    {
+      "title": "Diversified industry applications with differentiated product portfolio",
+      "detail": "Our business model is diversified by a mix of products, end use industries and customer base."
+    },
+    {
+      "title": "Long-standing relationships with our customers",
+      "detail": "We have, through our 3 decades of business operations, established long-standing relationships with several customers engaged in various industries."
+    },
+    {
+      "title": "PAN-India market presence",
+      "detail": "We are a manufacturer of various grades of polymer compounds primarily used in manufacturing of wire and cables and coating of industrial pipelines."
+    },
+    {
+      "title": "Integrated product development capabilities",
+      "detail": "We have invested in an in-house product development team for developing new polymer compositions to suit our customer needs and market demand."
+    },
+    {
+      "title": "Industry Tailwinds",
+      "detail": "As per CRISIL Report, the Indian polymer compounding market has experienced consistent growth over the past few years, driven by increasing demand across various end-use…"
+    }
+  ],
+  "risks": [],
+  "objects": [],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792388466880.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/bls-polymers-limited-rhp_105327.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792388466880.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T04:49:41Z",
+    "checks": {
+      "financials": "fewer than 2 periods",
+      "objects": "none found",
+      "issue": "no issue size",
+      "reservation": "none found",
+      "strengths": null,
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "failedSince": "2026-12-11T04:49:41Z"
+  },
+  "notes": null,
+  "updated": "2026-12-11T04:49:41Z"
+}

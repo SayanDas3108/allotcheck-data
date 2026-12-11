@@ -1,0 +1,54 @@
+{
+  "slug": "sfc-environmental-technologies",
+  "name": "SFC Environmental Technologies Ltd.",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": null,
+  "registrarCode": null,
+  "leadManagers": [],
+  "exchanges": [],
+  "faceValue": null,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "issuePrice": 330.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793595624852.pdf",
+  "bse": null,
+  "shareholderQuota": null,
+  "company": null,
+  "registrarContact": null,
+  "reservation": null,
+  "strengths": [],
+  "risks": [],
+  "objects": [],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": null,
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/sfc-environmental-technologies-ltd-rhp_105380.html"
+  },
+  "review": {},
+  "notes": null,
+  "updated": "2026-12-11T04:54:25Z"
+}

@@ -1,0 +1,54 @@
+{
+  "slug": "paras-healthcare",
+  "name": "Paras Healthcare Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": null,
+  "registrarCode": null,
+  "leadManagers": [],
+  "exchanges": [],
+  "faceValue": null,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "issuePrice": 693.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793186546562.pdf",
+  "bse": null,
+  "shareholderQuota": null,
+  "company": null,
+  "registrarContact": null,
+  "reservation": null,
+  "strengths": [],
+  "risks": [],
+  "objects": [],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": null,
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/paras-healthcare-limited-rhp_105284.html"
+  },
+  "review": {},
+  "notes": null,
+  "updated": "2026-12-11T04:54:57Z"
+}

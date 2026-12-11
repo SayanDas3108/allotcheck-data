@@ -1,0 +1,61 @@
+name: fetch
+# Every 6 h (and by hand): SEBI + RHP pre-fill + BSE pages + bhavcopy -> public/. Commits on every run, which also
+# keeps GitHub from pausing the schedule. Cloudflare Pages deploys each commit; GitHub Pages is deployed here as backup.
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "Also walk BSE's historical list for the last N days (0 = no)"
+        default: "0"
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+concurrency:
+  group: fetch
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        with:
+          path: .cache
+          key: http-cache-${{ github.run_id }}
+          restore-keys: http-cache-
+      - run: python -m unittest discover -s tests -t .
+      - id: fetch
+        continue-on-error: true
+        run: python fetch.py --backfill "${{ inputs.backfill_days || 0 }}"
+      - name: Commit data
+        run: |
+          git config user.name "allotcheck-data bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data public
+          git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing changed"
+          git pull --rebase && git push
+      - name: needs-review issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/issues.py data/review.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Fail loudly if the fetch failed
+        if: steps.fetch.outcome != 'success'
+        run: |
+          echo "::error::fetch.py failed; see the log and public/status.json"
+          exit 1

@@ -27,7 +27,7 @@ ALLOWED_KEYS = {
     "slug", "name", "aliases", "status", "segment", "logo", "registrar", "registrarCode", "leadManagers",
     "exchanges", "faceValue", "issue", "objects", "financials", "kpis", "promoter", "rhpUrl", "sources",
     "updated", "review", "notes", "company", "registrarContact", "reservation", "strengths", "risks",
-    "applications", "bse", "shareholderQuota", "issuePrice", "prospectusUrl",
+    "applications", "bse", "shareholderQuota", "issuePrice", "prospectusUrl", "boaSubscription",
 }
 APP_CATEGORIES = {"QIB", "NII", "bNII", "sNII", "Retail", "Employee", "Shareholder", "Total"}
 # Application counts must link to an official document: an exchange, SEBI, or the registrar's own site.
@@ -119,7 +119,8 @@ def validate(rec: dict) -> dict:
     # Every share in the issue, anchor portion included: the source of truth for the full issue size. BSE's own
     # "Issue Size – No. of Shares" drops the anchor shares once the anchor notice is out.
     out["issue"]["totalShares"] = _num(iss.get("totalShares"), "issue.totalShares", 1, 1e11)
-    out["applications"] = _applications(rec.get("applications"))
+    out["applications"] = _applications(rec.get("applications"), [h for h in [company_host(rec)] if h])
+    out["boaSubscription"] = _boa_subscription(rec.get("boaSubscription"))
     out["issuePrice"] = _num(rec.get("issuePrice"), "issuePrice", 0, 1e6)
     out["prospectusUrl"] = _official(rec.get("prospectusUrl"), "prospectusUrl")
     out["bse"] = _bse(rec.get("bse"))
@@ -157,22 +158,38 @@ def validate(rec: dict) -> dict:
     out["rhpUrl"] = _https(rec.get("rhpUrl"), "rhpUrl")
     src = rec.get("sources") or {}
     out["sources"] = {k2: _https(v, f"sources.{k2}") for k2, v in src.items() if k2 in ("sebi", "rhp")}
-    out["review"] = {k2: v for k2, v in (rec.get("review") or {}).items() if k2 in ("prefilled", "prefilledAt", "prefillVersion", "checks", "failedSince")}
+    out["review"] = {k2: v for k2, v in (rec.get("review") or {}).items() if k2 in ("prefilled", "prefilledAt", "prefillVersion", "checks", "failedSince", "boaSearchedAt", "boaSearches", "absent", "present")}
     out["notes"] = _str(rec.get("notes"), "notes", 2000)
     out["updated"] = rec.get("updated")
     return out
 
 
-def _official(url, field):
+def _official(url, field, extra=()):
+    """An exchange, SEBI or registrar link; [extra] adds the company's own site as declared in its RHP/Prospectus."""
     url = _https(url, field)
     if url:
         host = re.sub(r"^https://([^/:]+).*$", r"\1", url).lower()
-        if not any(host == h or host.endswith("." + h) for h in OFFICIAL_HOSTS):
-            raise Invalid(f"{field}: must be an exchange, SEBI or registrar link")
+        if not any(host == h or host.endswith("." + h) for h in tuple(OFFICIAL_HOSTS) + tuple(extra)):
+            raise Invalid(f"{field}: must be an exchange, SEBI, registrar or the company's own (RHP-declared) link")
     return url
 
 
-def _applications(v):
+def company_host(rec):
+    """The company's own domain from the website on its SEBI-filed RHP/Prospectus cover ("www." dropped)."""
+    site = ((rec or {}).get("company") or {}).get("website") or ""
+    m = re.match(r"^https?://(?:www\.)?([^/:]+)", site.strip(), re.I)
+    return m.group(1).lower() if m else None
+
+
+def _boa_subscription(v):
+    """Final subscription (times) as printed in the Basis of Allotment: overall and per category."""
+    if not v:
+        return None
+    out = {k: _num(v.get(k), f"boaSubscription.{k}", 0, 1e5) for k in ("overall", "qib", "nii", "snii", "bnii", "retail", "employee")}
+    return out if out.get("overall") is not None else None
+
+
+def _applications(v, extra=()):
     """Official application counts (exchange bid data / Basis of Allotment). Every number needs a named source."""
     if not v:
         return None
@@ -195,7 +212,7 @@ def _applications(v):
     source = _str(v.get("source"), "applications.source", 200)
     if not source:
         raise Invalid("applications.source: name the official document the counts come from")
-    return {"source": source, "url": _official(v.get("url"), "applications.url"),
+    return {"source": source, "url": _official(v.get("url"), "applications.url", extra),
             "asOf": _str(v.get("asOf"), "applications.asOf", 40), "rows": rows}
 
 
@@ -361,7 +378,7 @@ class Store:
         included only if its check passes (checks.py); failing sections are left out, never guessed."""
         from . import checks as _checks
 
-        pub = [r for r in self.all() if r.get("rhpUrl") or r.get("bse")]
+        pub = [r for r in self.all() if r.get("rhpUrl") or r.get("prospectusUrl") or r.get("bse")]
         out_ipos = []
         for r in pub:
             r = validate(r)
@@ -430,8 +447,17 @@ class Store:
             except Invalid as e:
                 out.append({"slug": r.get("slug"), "name": r.get("name"), "section": "record", "reason": str(e)})
                 continue
-            read = bool((v.get("review") or {}).get("prefilledAt"))   # RHP read: a missing core section is worth a look
+            rv = v.get("review") or {}
+            read = bool(rv.get("prefilledAt"))              # document read
+            absent = set(rv.get("absent") or [])            # sections the document itself doesn't have (yet)
             for section, reason in _checks.run(v).items():
-                if reason and (reason != "none found" or (read and section in ("financials", "objects", "issue"))):
-                    out.append({"slug": v["slug"], "name": v["name"], "section": section, "reason": reason})
+                if not reason or section in absent:
+                    continue
+                if reason == "none found":
+                    # Only a real parse failure: the document was read and has the section's heading.
+                    # Optional extras (strengths, risks, reservation) don't open issues; core sections do.
+                    if not (read and section in ("financials", "objects", "issue") and section in (rv.get("present") or [])):
+                        continue
+                    reason = "heading found in the document, content not read"
+                out.append({"slug": v["slug"], "name": v["name"], "section": section, "reason": reason})
         return out

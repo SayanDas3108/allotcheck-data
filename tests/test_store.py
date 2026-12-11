@@ -247,3 +247,24 @@ class HealthTest(unittest.TestCase):
         self.assertEqual(health.problems({"generated": "2026-12-11T06:00:00Z", "run": {"ok": True}}, now), [])
         self.assertTrue(health.problems({"generated": "2026-12-10T23:00:00Z", "run": {"ok": True}}, now))
         self.assertTrue(health.problems({"generated": "2026-12-11T11:00:00Z", "run": {"ok": False}}, now))
+
+
+class ReviewNoiseTest(unittest.TestCase):
+    """needs-review: only real parse failures of core sections, never "not in the document"."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        self.store = Store(self.dir)
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def items(self, review):
+        self.store.save({"name": "Acme Widgets Limited", "status": "draft", "rhpUrl": "https://www.sebi.gov.in/a.pdf", "review": review})
+        return {(i["section"], i["reason"]) for i in self.store.review_items()}
+
+    def test_not_read_yet_or_absent_sections_open_nothing(self):
+        self.assertEqual(self.items({}), set())
+        got = self.items({"prefilledAt": "2026-12-11T00:00:00Z", "present": ["financials"], "absent": ["objects", "issue"]})
+        self.assertIn(("financials", "heading found in the document, content not read"), got)
+        self.assertFalse({s for s, _ in got} & {"objects", "issue", "strengths", "risks", "reservation"})

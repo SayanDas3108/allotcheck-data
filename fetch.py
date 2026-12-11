@@ -25,7 +25,8 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import bhav, boa, bse, checks, quota, rhp, sebi  # noqa: E402
+from allotdata import bhav, boa, bse, checks, company, quota, rhp, sebi  # noqa: E402
+from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, PoliteClient  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
 from allotdata.store import Invalid, Store, validate_listing  # noqa: E402
@@ -33,9 +34,10 @@ from allotdata.store import Invalid, Store, validate_listing  # noqa: E402
 PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "objects", "financials", "company",
                   "registrarContact", "reservation", "strengths", "risks")
 MAX_RHP_PER_RUN = 6
-PREFILL_VERSION = 2   # bump when an RHP parser is fixed: records read by an older version are read again
+PREFILL_VERSION = 3   # bump when an RHP parser is fixed: records read by an older version are read again
 MAX_PROSPECTUS_PER_RUN = 10
 MAX_BOA_PER_RUN = 12
+BOA_SEARCH_DAYS = 30
 BACKFILL_BUDGET_S = 4 * 3600   # the job's timeout is 340 min
 
 
@@ -102,7 +104,8 @@ class Run:
         """Reads each RHP once; re-reads one whose sections failed after a day (parsers may have improved)."""
         done = 0
         for rec in self.store.all():
-            if done >= MAX_RHP_PER_RUN or not rec.get("rhpUrl"):
+            src = rec.get("rhpUrl") or rec.get("prospectusUrl")    # the Prospectus has the same cover and sections
+            if done >= MAX_RHP_PER_RUN or not src:
                 continue
             rv = rec.get("review") or {}
             failing = rv.get("failedSince")
@@ -110,7 +113,7 @@ class Run:
             if rv.get("prefilledAt") and not stale and rv.get("prefillVersion") == PREFILL_VERSION:
                 continue
             try:
-                pdf = self.client.get(rec["rhpUrl"], ttl=365 * 86400, binary=True)
+                pdf = self.client.get(src, ttl=365 * 86400, binary=True)
                 got = rhp.extract_bytes(pdf)
                 pages = _pages(pdf)
             except Blocked as e:
@@ -136,13 +139,14 @@ class Run:
                 rec["shareholderQuota"] = q
             res = checks.run(rec)
             rv = rec.setdefault("review", {})
-            rv["prefilled"], rv["prefilledAt"], rv["checks"] = "rhp", now_iso(), res
+            rv["prefilled"], rv["prefilledAt"], rv["checks"] = ("rhp" if rec.get("rhpUrl") else "prospectus"), now_iso(), res
             rv["prefillVersion"] = PREFILL_VERSION
+            rv["present"], rv["absent"] = rhp.sections_in(pages)
             bad = any(r and r != "none found" for r in res.values())
             rv["failedSince"] = (rv.get("failedSince") or now_iso()) if bad else None
             if self._save(rec):
                 done += 1
-                self.log(f"RHP read: {rec['name']}")
+                self.log(f"{'RHP' if rec.get('rhpUrl') else 'Prospectus'} read: {rec['name']}")
 
     # ---------- 2. SEBI final prospectus -> issue price ----------
     def prospectus_prices(self):
@@ -299,33 +303,58 @@ class Run:
 
     # ---------- 3b. Basis of Allotment -> official application counts ----------
     def basis_of_allotment(self):
-        """The registrar's Basis of Allotment, linked from the BSE issue page: category-wise applications received
-        (before rejections) and, where the table is unambiguous, valid applications. Each PDF is read once."""
-        read = 0
+        """Official application counts from the registrar's Basis of Allotment (SEBI ICDR advert): category-wise
+        applications received (before rejections), clean valid counts and the minimum-bid ratio. Where it is found:
+        the BSE issue page's link, else the company's own website as declared on its RHP/Prospectus (searched once a
+        day, for up to BOA_SEARCH_DAYS days after pricing). Published only when the table adds up."""
+        read = searched = 0
         for rec in self.store.all():
+            if read >= MAX_BOA_PER_RUN or rec.get("applications"):
+                continue
+            rv = rec.setdefault("review", {})
             info = rec.get("bse") or {}
-            url = info.get("allotmentNoticeUrl")
-            if read >= MAX_BOA_PER_RUN or not url or rec.get("applications") or info.get("boaTried") == url:
+            cands = []
+            if info.get("allotmentNoticeUrl") and info.get("boaTried") != info["allotmentNoticeUrl"]:
+                cands.append((info["allotmentNoticeUrl"], "BSE notice"))
+                info["boaTried"] = info["allotmentNoticeUrl"]
+            domain = store_mod.company_host(rec)
+            due = not rv.get("boaSearchedAt") or rv["boaSearchedAt"][:10] < now_iso()[:10]
+            if domain and (rec.get("issuePrice") or rec.get("prospectusUrl")) and due \
+                    and (rv.get("boaSearches") or 0) < BOA_SEARCH_DAYS:
+                rv["boaSearchedAt"], rv["boaSearches"] = now_iso(), (rv.get("boaSearches") or 0) + 1
+                searched += 1
+                try:
+                    cands += [(u, "the company's website") for u in company.find_boa(self.client, rec["company"]["website"], domain, self.log)]
+                except Blocked as e:
+                    self.log(f"{domain} refused us: {e}")
+            if not cands:
+                self._save(rec)
                 continue
             read += 1
-            info["boaTried"] = url
-            try:
-                pdf = self.client.get(url, ttl=365 * 86400, binary=True)
-                rows = boa.parse("\n".join(_pages(pdf)))
-            except Blocked as e:
-                self.log(f"Basis of Allotment refused for {rec['name']}: {e}")
-                break
-            except Exception as e:  # noqa: BLE001
-                rows = None
-                self.log(f"Basis of Allotment unreadable for {rec['name']}: {type(e).__name__}: {e}")
-            if rows:
-                rec["applications"] = {"source": "Basis of Allotment (registrar to the issue), BSE notice", "url": url,
-                                       "asOf": now_iso()[:10], "rows": rows}
-                self.log(f"Application counts from the Basis of Allotment: {rec['name']}")
-            else:
-                self.log(f"Basis of Allotment had no readable counts: {rec['name']}")
+            for url, where in cands:
+                try:
+                    text = "\n".join(_pages(self.client.get(url, ttl=365 * 86400, binary=True)))
+                except Blocked as e:
+                    self.log(f"Basis of Allotment refused for {rec['name']}: {e}")
+                    continue
+                except Exception as e:  # noqa: BLE001
+                    self.log(f"Basis of Allotment unreadable for {rec['name']}: {type(e).__name__}: {e}")
+                    continue
+                if not company.mentions(text, rec["name"]):
+                    self.log(f"Basis of Allotment at {url} does not name {rec['name']}: ignored")
+                    continue
+                rows = boa.parse(text)
+                if rows:
+                    rec["applications"] = {"source": f"Basis of Allotment (registrar to the issue), {where}", "url": url,
+                                           "asOf": now_iso()[:10], "rows": rows}
+                    sub = boa.subscription(text)
+                    if sub:
+                        rec["boaSubscription"] = sub
+                    self.log(f"Application counts from the Basis of Allotment ({where}): {rec['name']}")
+                    break
+                self.log(f"Basis of Allotment had no table that adds up: {rec['name']} ({url})")
             self._save(rec)
-        self.source("basisOfAllotment", True, f"{read} read")
+        self.source("basisOfAllotment", True, f"{read} documents read, {searched} company sites searched")
 
     # ---------- 4. bhavcopy -> history ----------
     def listings(self):

@@ -549,3 +549,27 @@ def extract_bytes(pdf: bytes):
     if result["strengths"] or result["risks"]:
         result["warnings"].append("Strengths and risks are rough drafts taken from the RHP: rewrite each one in short, plain words.")
     return result
+
+
+_HEADINGS = {
+    "financials": r"summary\s+(?:of\s+)?(?:restated\s+)?(?:consolidated\s+|standalone\s+)?financial\s+(?:information|statements?)"
+                  r"|restated\s+(?:consolidated\s+|standalone\s+)?(?:summary\s+)?statement\s+of\s+(?:assets|profit)",
+    "objects": r"objects\s+of\s+the\s+(?:offer|issue)",
+    "strengths": r"(?:competitive\s+)?strengths",
+    "risks": r"risk\s+factors",
+    "reservation": r"(?:offer|issue)\s+structure|basis\s+for\s+(?:offer|issue)\s+price",
+}
+
+
+def sections_in(pages):
+    """-> (present, absent): sections whose heading is / is not in the document. "issue" counts as absent while the
+    cover still shows "[●]" for the amounts (the RHP is filed before pricing); it is present once amounts are printed."""
+    text = "\n".join(pages)
+    present = [k for k, rx in _HEADINGS.items() if re.search(rx, text, re.I)]
+    absent = [k for k in _HEADINGS if k not in present]
+    cover = "\n".join(pages[:4])
+    if re.search(r"AGGREGATING\s+UP\s+TO\s*₹?\s*\[?●", cover, re.I) or not re.search(r"fresh\s+issue|offer\s+for\s+sale", cover, re.I):
+        absent.append("issue")
+    else:
+        present.append("issue")
+    return present, absent

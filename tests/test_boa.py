@@ -8,8 +8,8 @@ from allotdata.store import _applications
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def fixture():
-    with open(os.path.join(HERE, "fixtures", "boa_iks_2024-12.txt"), encoding="utf-8") as f:
+def fixture(name="boa_iks_2024-12.txt"):
+    with open(os.path.join(HERE, "fixtures", name), encoding="utf-8") as f:
         return f.read()
 
 
@@ -28,6 +28,21 @@ class BoaTest(unittest.TestCase):
         self.assertEqual(rows["Retail"]["valid"], 20_74_983)
         self.assertEqual(rows["sNII"]["valid"], 1_15_367)
         self.assertNotIn("valid", rows["bNII"])       # its TOTAL sits after the bid-price table: not trusted
+
+    def test_minimum_application_ratio_from_complete_tables(self):
+        rows = {r["category"]: r for r in boa.parse(fixture())}
+        self.assertEqual(rows["Retail"]["ratio"], "6 : 73")
+        self.assertEqual(rows["sNII"]["ratio"], "17 : 322")
+
+    def test_matangi_layout_technical_rejections_anchor_row_title_case_total(self):
+        rows = {r["category"]: r for r in boa.parse(fixture("boa_matangi_2026-12.txt"))}
+        self.assertEqual(rows["Retail"], {"category": "Retail", "applied": 28_62_967, "valid": 27_71_156, "ratio": "3 : 284"})
+        self.assertEqual(rows["sNII"]["applied"], 1_12_619)
+        self.assertEqual(rows["bNII"]["applied"], 74_044)            # "More than `10 lakhs" is not a count
+        self.assertEqual(rows["QIB"]["applied"], 108)
+        self.assertEqual(rows["Total"]["applied"], 30_49_743)        # includes the 5 anchor applications
+        self.assertNotIn("Anchor", rows)
+        self.assertNotIn("ratio", rows["sNII"])                       # "on sample basis" table, no total row
 
     def test_rows_pass_the_store_validation(self):
         out = _applications({"source": "Basis of Allotment (registrar to the issue), BSE notice",

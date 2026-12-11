@@ -5,8 +5,8 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": "Beeline Capital Advisors Private Limited",
-  "registrarCode": "OTHER",
+  "registrar": "KFin Technologies Limited",
+  "registrarCode": "KFIN",
   "leadManagers": [],
   "exchanges": [],
   "faceValue": 10.0,
@@ -30,8 +30,8 @@
   },
   "registrarContact": {
     "phone": "+91 40 67162222",
-    "email": "mb@beelinemb.com",
-    "website": "https://www.beelinemb.com"
+    "email": "mehta.ipo@kfintech.com",
+    "website": "https://www.kfintech.com"
   },
   "reservation": null,
   "strengths": [
@@ -81,7 +81,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T07:39:23Z",
+    "prefilledAt": "2026-12-11T07:54:32Z",
     "checks": {
       "financials": "none found",
       "objects": "none found",
@@ -91,8 +91,9 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "failedSince": null
+    "failedSince": null,
+    "prefillVersion": 2
   },
   "notes": null,
-  "updated": "2026-12-11T07:47:19Z"
+  "updated": "2026-12-11T07:54:32Z"
 }

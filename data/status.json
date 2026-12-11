@@ -1,43 +1,43 @@
 {
  "run": {
-  "started": "2026-12-11T07:47:19Z",
-  "finished": "2026-12-11T07:51:27Z",
+  "started": "2026-12-11T07:54:22Z",
+  "finished": "2026-12-11T07:54:37Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-11T07:47:19Z",
+   "at": "2026-12-11T07:54:23Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-11T07:51:26Z",
+   "at": "2026-12-11T07:54:37Z",
    "note": "0 issue prices read"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-11T07:51:27Z",
+   "at": "2026-12-11T07:54:37Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-11T07:51:27Z",
+   "at": "2026-12-11T07:54:37Z",
    "note": "0 read"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-11T07:51:27Z",
+   "at": "2026-12-11T07:54:37Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
-  "RHP read: Atomberg Technologies Limited",
-  "RHP read: BLS Polymers Limited",
-  "RHP read: Crystal Crop Protection Limited",
-  "RHP read: Encube Ethicals Limited",
-  "RHP read: Foodlink F&B Holdings India Limited",
-  "RHP read: Gujarat Victory Forgings Limited",
+  "RHP read: Jio Platforms Limited",
+  "RHP read: Mahanadi Coalfields Limited",
+  "RHP read: Matangi Rubber Limited",
+  "RHP read: Mehta Hitech Industries Limited",
+  "RHP read: Monomark Engineering (India) Limited",
+  "RHP read: Social Worth Technologies Limited",
   "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
  "pendingListings": {}

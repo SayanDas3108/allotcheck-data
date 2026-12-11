@@ -74,7 +74,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T07:36:58Z",
+    "prefilledAt": "2026-12-11T07:54:25Z",
     "checks": {
       "financials": "none found",
       "objects": "none found",
@@ -84,8 +84,9 @@
       "risks": "none found",
       "shareholderQuota": "parent company or eligibility date missing"
     },
-    "failedSince": "2026-12-11T07:36:58Z"
+    "failedSince": "2026-12-11T07:36:58Z",
+    "prefillVersion": 2
   },
   "notes": null,
-  "updated": "2026-12-11T07:36:58Z"
+  "updated": "2026-12-11T07:54:25Z"
 }

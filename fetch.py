@@ -25,7 +25,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import bhav, bse, checks, quota, rhp, sebi  # noqa: E402
+from allotdata import bhav, boa, bse, checks, quota, rhp, sebi  # noqa: E402
 from allotdata.http import Blocked, PoliteClient  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
 from allotdata.store import Invalid, Store, validate_listing  # noqa: E402
@@ -34,6 +34,7 @@ PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "ob
                   "registrarContact", "reservation", "strengths", "risks")
 MAX_RHP_PER_RUN = 6
 MAX_PROSPECTUS_PER_RUN = 10
+MAX_BOA_PER_RUN = 12
 BACKFILL_BUDGET_S = 4 * 3600   # the job's timeout is 340 min
 
 
@@ -294,6 +295,36 @@ class Run:
             json.dump(self.backfill, f, ensure_ascii=False, indent=1)
         self.status["backfill"] = {k: (len(v) if k == "skipped" else v) for k, v in self.backfill.items()}
 
+    # ---------- 3b. Basis of Allotment -> official application counts ----------
+    def basis_of_allotment(self):
+        """The registrar's Basis of Allotment, linked from the BSE issue page: category-wise applications received
+        (before rejections) and, where the table is unambiguous, valid applications. Each PDF is read once."""
+        read = 0
+        for rec in self.store.all():
+            info = rec.get("bse") or {}
+            url = info.get("allotmentNoticeUrl")
+            if read >= MAX_BOA_PER_RUN or not url or rec.get("applications") or info.get("boaTried") == url:
+                continue
+            read += 1
+            info["boaTried"] = url
+            try:
+                pdf = self.client.get(url, ttl=365 * 86400, binary=True)
+                rows = boa.parse("\n".join(_pages(pdf)))
+            except Blocked as e:
+                self.log(f"Basis of Allotment refused for {rec['name']}: {e}")
+                break
+            except Exception as e:  # noqa: BLE001
+                rows = None
+                self.log(f"Basis of Allotment unreadable for {rec['name']}: {type(e).__name__}: {e}")
+            if rows:
+                rec["applications"] = {"source": "Basis of Allotment (registrar to the issue), BSE notice", "url": url,
+                                       "asOf": now_iso()[:10], "rows": rows}
+                self.log(f"Application counts from the Basis of Allotment: {rec['name']}")
+            else:
+                self.log(f"Basis of Allotment had no readable counts: {rec['name']}")
+            self._save(rec)
+        self.source("basisOfAllotment", True, f"{read} read")
+
     # ---------- 4. bhavcopy -> history ----------
     def listings(self):
         added, have = 0, self.store.listings()
@@ -344,6 +375,11 @@ def main():
             run.log(f"{step.__name__} failed: {type(e).__name__}: {e}")
     if not a.no_bse:
         run.bse_pages(a.backfill)
+    try:
+        run.basis_of_allotment()
+    except Exception as e:  # noqa: BLE001
+        failed = True
+        run.log(f"basis_of_allotment failed: {type(e).__name__}: {e}")
     try:
         run.listings()
     except Exception as e:  # noqa: BLE001

@@ -239,7 +239,7 @@ def _bse(v):
     out["anchorDone"] = bool(v.get("anchorDone"))
     out["ipoNo"] = _str(v.get("ipoNo"), "bse.ipoNo", 12)
     out["symbol"] = _str(v.get("symbol"), "bse.symbol", 20)
-    for k in ("detailUrl", "anchorNoticeUrl", "allotmentNoticeUrl"):
+    for k in ("detailUrl", "anchorNoticeUrl", "allotmentNoticeUrl", "boaTried"):
         out[k] = _official(v.get(k), f"bse.{k}")
     out["seen"] = _str(v.get("seen"), "bse.seen", 30)
     return out

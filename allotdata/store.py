@@ -157,7 +157,7 @@ def validate(rec: dict) -> dict:
     out["rhpUrl"] = _https(rec.get("rhpUrl"), "rhpUrl")
     src = rec.get("sources") or {}
     out["sources"] = {k2: _https(v, f"sources.{k2}") for k2, v in src.items() if k2 in ("sebi", "rhp")}
-    out["review"] = {k2: v for k2, v in (rec.get("review") or {}).items() if k2 in ("prefilled", "prefilledAt", "checks", "failedSince")}
+    out["review"] = {k2: v for k2, v in (rec.get("review") or {}).items() if k2 in ("prefilled", "prefilledAt", "prefillVersion", "checks", "failedSince")}
     out["notes"] = _str(rec.get("notes"), "notes", 2000)
     out["updated"] = rec.get("updated")
     return out

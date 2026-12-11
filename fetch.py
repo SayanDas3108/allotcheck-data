@@ -33,6 +33,7 @@ from allotdata.store import Invalid, Store, validate_listing  # noqa: E402
 PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "objects", "financials", "company",
                   "registrarContact", "reservation", "strengths", "risks")
 MAX_RHP_PER_RUN = 6
+PREFILL_VERSION = 2   # bump when an RHP parser is fixed: records read by an older version are read again
 MAX_PROSPECTUS_PER_RUN = 10
 MAX_BOA_PER_RUN = 12
 BACKFILL_BUDGET_S = 4 * 3600   # the job's timeout is 340 min
@@ -106,7 +107,7 @@ class Run:
             rv = rec.get("review") or {}
             failing = rv.get("failedSince")
             stale = bool(failing) and (datetime.now(timezone.utc) - datetime.fromisoformat(failing.replace("Z", "+00:00"))).days >= 1
-            if rv.get("prefilledAt") and not stale:
+            if rv.get("prefilledAt") and not stale and rv.get("prefillVersion") == PREFILL_VERSION:
                 continue
             try:
                 pdf = self.client.get(rec["rhpUrl"], ttl=365 * 86400, binary=True)
@@ -117,7 +118,7 @@ class Run:
                 break
             except Exception as e:  # noqa: BLE001 - a bad PDF must not stop the run
                 self.log(f"RHP unreadable for {rec['name']}: {type(e).__name__}: {e}")
-                rec.setdefault("review", {})["prefilledAt"] = now_iso()
+                rec.setdefault("review", {}).update(prefilledAt=now_iso(), prefillVersion=PREFILL_VERSION)
                 self._save(rec)
                 continue
             for k in PREFILL_FIELDS:
@@ -136,6 +137,7 @@ class Run:
             res = checks.run(rec)
             rv = rec.setdefault("review", {})
             rv["prefilled"], rv["prefilledAt"], rv["checks"] = "rhp", now_iso(), res
+            rv["prefillVersion"] = PREFILL_VERSION
             bad = any(r and r != "none found" for r in res.values())
             rv["failedSince"] = (rv.get("failedSince") or now_iso()) if bad else None
             if self._save(rec):

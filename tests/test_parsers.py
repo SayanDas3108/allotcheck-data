@@ -305,3 +305,26 @@ class SebiPriceAndChecksTest(unittest.TestCase):
         q = quota.parse(["SHAREHOLDERS’ RESERVATION PORTION ... eligible shareholders of Parent Industries Limited "
                          "as on the date of the Red Herring Prospectus ... Dated: January 5, 2027"])
         self.assertEqual(q and q.get("recordDate"), "2027-01-05")
+
+
+class RegistrarCoverTest(unittest.TestCase):
+    """Real cover blocks (Dec 2026 RHPs) where header cells pushed the name down: must not fall back to a lead manager."""
+    ENCUBE = ("E-mail: encube.ipo@kotak.com \nREGISTRAR TO THE OFFER \nNAME AND LOGO OF THE \nREGISTRAR \nCONTACT PERSON \n"
+              "TELEPHONE AND E-MAIL \nMUFG Intime India Private \nLimited (Formerly Link Intime \nIndia Private Limited) \n"
+              "Shanti Gopalkrishnan \n \nTelephone: +91 810 811 4949 \nBID/ OFFER PROGRAMME \n")
+    FOODLINK = ("il: foodlink.ipo@jmfl.com \nREGISTRAR TO THE OFFER \nLogo of the Registrar \nName of Registrar \nContact Person \n"
+                "Email and Telephone \nMUFG Intime India Private Limited \n(Formerly Link Intime India Private \nLimited) \n"
+                "Shanti Gopalkrishanan \nBID/ OFFER PROGRAMME \n")
+
+    def test_known_registrar_after_header_cells(self):
+        from allotdata.rhp import parse_registrar
+        self.assertEqual(parse_registrar(self.ENCUBE, ["JM Financial Limited", "Kotak Mahindra Capital Company Limited"]),
+                         ("MUFG Intime India Private Limited", "MUFG"))
+        self.assertEqual(parse_registrar(self.FOODLINK, ["Equirus Capital Private Limited"]), ("MUFG Intime India Private Limited", "MUFG"))
+
+    def test_a_lead_manager_is_never_the_registrar(self):
+        from allotdata.rhp import parse_registrar
+        txt = "REGISTRAR TO THE OFFER \nEquirus Capital Private Limited \nBID/ OFFER PROGRAMME"
+        self.assertEqual(parse_registrar(txt, ["Equirus Capital Private Limited"]), (None, None))
+        self.assertEqual(parse_registrar("REGISTRAR TO THE ISSUE\nAcme Registry Services Private Limited\nBID/ ISSUE"),
+                         ("Acme Registry Services Private Limited", "OTHER"))

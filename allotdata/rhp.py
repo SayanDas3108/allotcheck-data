@@ -207,13 +207,39 @@ def parse_restated_summary(pages):
     return {"unitFactor": factor, "periods": _periods(labels, values, factor), "pages": [pl + 1] + ([bs + 1] if bs is not None else [])}
 
 
-def parse_registrar(text: str):
-    m = re.search(r"REGISTRAR TO THE (?:OFFER|ISSUE)\s*\n(?:.*\n){0,3}?\s*([A-Z][A-Za-z&.,() ]+?(?:Private Limited|Limited))", text)
-    if not m:
-        return None, None
-    name = re.sub(r"\s+", " ", m.group(1)).strip()
-    code = next((c for rx, c in REGISTRAR_CODES if re.search(rx, name, re.I)), "OTHER")
-    return name, code
+REGISTRAR_NAMES = {
+    "KFIN": "KFin Technologies Limited",
+    "MUFG": "MUFG Intime India Private Limited",
+    "BIGSHARE": "Bigshare Services Private Limited",
+    "CAMEO": "Cameo Corporate Services Limited",
+    "SKYLINE": "Skyline Financial Services Private Limited",
+    "MAASHITLA": "Maashitla Securities Private Limited",
+    "PURVA": "Purva Sharegistry (India) Private Limited",
+}
+_NOT_A_REGISTRAR = re.compile(r"capital|financial|securities|advisor|bank|merchant|markets|wealth|broking", re.I)
+
+
+def parse_registrar(text: str, lead_managers=()):
+    """The registrar named in the cover block "REGISTRAR TO THE OFFER" (up to the bid programme).
+
+    Cover tables put header cells ("NAME AND LOGO OF THE REGISTRAR", "CONTACT PERSON", ...) and line breaks inside
+    the name, so the block is flattened first. A known registrar wins (earliest in the block); an unknown name is
+    accepted only if it is not a lead manager and does not look like one. Otherwise None (the field stays hidden)."""
+    for m in re.finditer(r"REGISTRAR TO THE (?:OFFER|ISSUE)", text):
+        win = re.sub(r"\s+", " ", text[m.end():m.end() + 900])
+        stop = re.search(r"BID\s*/\s*(?:OFFER|ISSUE)|ISSUE PROGRAMME|OFFER PROGRAMME", win, re.I)
+        win = win[:stop.start()] if stop else win
+        hits = [(h.start(), c) for rx, c in REGISTRAR_CODES for h in [re.search(rx, win, re.I)] if h]
+        if hits:
+            code = min(hits)[1]
+            return REGISTRAR_NAMES[code], code
+        lms = {re.sub(r"\W+", "", n).lower() for n in lead_managers}
+        for name in re.findall(r"((?:[A-Z][A-Za-z&.,()]*\s){1,8}?(?:Private Limited|Limited))", win):
+            name = name.strip()
+            name = re.sub(r"^(?:(?:NAME|AND|LOGO|OF|THE|REGISTRAR|CONTACT|PERSON|TELEPHONE|E-MAIL|EMAIL)\s)+", "", name)
+            if name and not _NOT_A_REGISTRAR.search(name) and re.sub(r"\W+", "", name).lower() not in lms:
+                return name, "OTHER"
+    return None, None
 
 
 def parse_lead_managers(cover: str):
@@ -470,8 +496,8 @@ def extract_pages(pages):
     result = {"registrar": None, "registrarCode": None, "leadManagers": parse_lead_managers(cover),
               "faceValue": parse_face_value(cover), "issue": parse_issue(cover), "objects": parse_objects(pages),
               "financials": {"periods": []}, "warnings": []}
-    for t in pages[:60]:
-        name, code = parse_registrar(t)
+    for t in pages[:8]:
+        name, code = parse_registrar(t, result["leadManagers"])
         if name:
             result["registrar"], result["registrarCode"] = name, code
             break

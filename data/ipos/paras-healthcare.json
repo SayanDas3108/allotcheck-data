@@ -18,6 +18,7 @@
     "totalShares": null
   },
   "applications": null,
+  "boaSubscription": null,
   "issuePrice": 693.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793186546562.pdf",
   "bse": null,
@@ -50,5 +51,5 @@
   },
   "review": {},
   "notes": null,
-  "updated": "2026-12-11T07:54:23Z"
+  "updated": "2026-12-11T09:30:54Z"
 }

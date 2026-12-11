@@ -3,91 +3,55 @@
   "slug": "bls-polymers",
   "name": "BLS Polymers Limited",
   "section": "financials",
-  "reason": "none found"
+  "reason": "heading found in the document, content not read"
  },
  {
   "slug": "bls-polymers",
   "name": "BLS Polymers Limited",
   "section": "objects",
-  "reason": "none found"
+  "reason": "heading found in the document, content not read"
  },
  {
   "slug": "bls-polymers",
   "name": "BLS Polymers Limited",
   "section": "issue",
-  "reason": "none found"
+  "reason": "heading found in the document, content not read"
  },
  {
   "slug": "crystal-crop-protection",
   "name": "Crystal Crop Protection Limited",
   "section": "financials",
-  "reason": "none found"
- },
- {
-  "slug": "crystal-crop-protection",
-  "name": "Crystal Crop Protection Limited",
-  "section": "issue",
-  "reason": "none found"
+  "reason": "heading found in the document, content not read"
  },
  {
   "slug": "encube-ethicals",
   "name": "Encube Ethicals Limited",
   "section": "financials",
-  "reason": "none found"
+  "reason": "heading found in the document, content not read"
  },
  {
   "slug": "encube-ethicals",
   "name": "Encube Ethicals Limited",
   "section": "objects",
-  "reason": "none found"
+  "reason": "heading found in the document, content not read"
  },
  {
   "slug": "foodlink-f-b-holdings-india",
   "name": "Foodlink F&B Holdings India Limited",
   "section": "financials",
-  "reason": "none found"
- },
- {
-  "slug": "foodlink-f-b-holdings-india",
-  "name": "Foodlink F&B Holdings India Limited",
-  "section": "issue",
-  "reason": "none found"
+  "reason": "heading found in the document, content not read"
  },
  {
   "slug": "gujarat-victory-forgings",
   "name": "Gujarat Victory Forgings Limited",
   "section": "financials",
-  "reason": "none found"
+  "reason": "heading found in the document, content not read"
  },
  {
   "slug": "gujarat-victory-forgings",
   "name": "Gujarat Victory Forgings Limited",
   "section": "objects",
-  "reason": "none found"
- },
- {
-  "slug": "gujarat-victory-forgings",
-  "name": "Gujarat Victory Forgings Limited",
-  "section": "issue",
-  "reason": "none found"
- },
- {
-  "slug": "jio-platforms",
-  "name": "Jio Platforms Limited",
-  "section": "financials",
-  "reason": "none found"
- },
- {
-  "slug": "jio-platforms",
-  "name": "Jio Platforms Limited",
-  "section": "objects",
-  "reason": "none found"
- },
- {
-  "slug": "jio-platforms",
-  "name": "Jio Platforms Limited",
-  "section": "issue",
-  "reason": "none found"
+  "reason": "heading found in the document, content not read"
  },
  {
   "slug": "jio-platforms",
@@ -98,97 +62,13 @@
  {
   "slug": "mahanadi-coalfields",
   "name": "Mahanadi Coalfields Limited",
-  "section": "financials",
-  "reason": "none found"
- },
- {
-  "slug": "mahanadi-coalfields",
-  "name": "Mahanadi Coalfields Limited",
-  "section": "objects",
-  "reason": "none found"
- },
- {
-  "slug": "mahanadi-coalfields",
-  "name": "Mahanadi Coalfields Limited",
-  "section": "issue",
-  "reason": "none found"
- },
- {
-  "slug": "mahanadi-coalfields",
-  "name": "Mahanadi Coalfields Limited",
   "section": "shareholderQuota",
   "reason": "parent company or eligibility date missing"
- },
- {
-  "slug": "matangi-rubber",
-  "name": "Matangi Rubber Limited",
-  "section": "financials",
-  "reason": "none found"
- },
- {
-  "slug": "matangi-rubber",
-  "name": "Matangi Rubber Limited",
-  "section": "issue",
-  "reason": "none found"
- },
- {
-  "slug": "mehta-hitech-industries",
-  "name": "Mehta Hitech Industries Limited",
-  "section": "financials",
-  "reason": "none found"
- },
- {
-  "slug": "mehta-hitech-industries",
-  "name": "Mehta Hitech Industries Limited",
-  "section": "objects",
-  "reason": "none found"
- },
- {
-  "slug": "mehta-hitech-industries",
-  "name": "Mehta Hitech Industries Limited",
-  "section": "issue",
-  "reason": "none found"
- },
- {
-  "slug": "monomark-engineering-india",
-  "name": "Monomark Engineering (India) Limited",
-  "section": "financials",
-  "reason": "none found"
- },
- {
-  "slug": "monomark-engineering-india",
-  "name": "Monomark Engineering (India) Limited",
-  "section": "objects",
-  "reason": "none found"
- },
- {
-  "slug": "monomark-engineering-india",
-  "name": "Monomark Engineering (India) Limited",
-  "section": "issue",
-  "reason": "none found"
  },
  {
   "slug": "monomark-engineering-india",
   "name": "Monomark Engineering (India) Limited",
   "section": "strengths",
   "reason": "fewer than 2 points"
- },
- {
-  "slug": "social-worth-technologies",
-  "name": "Social Worth Technologies Limited",
-  "section": "financials",
-  "reason": "none found"
- },
- {
-  "slug": "social-worth-technologies",
-  "name": "Social Worth Technologies Limited",
-  "section": "objects",
-  "reason": "none found"
- },
- {
-  "slug": "social-worth-technologies",
-  "name": "Social Worth Technologies Limited",
-  "section": "issue",
-  "reason": "none found"
  }
 ]

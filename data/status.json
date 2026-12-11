@@ -1,44 +1,46 @@
 {
  "run": {
-  "started": "2026-12-11T07:54:22Z",
-  "finished": "2026-12-11T07:54:37Z",
+  "started": "2026-12-11T09:29:27Z",
+  "finished": "2026-12-11T09:30:54Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-11T07:54:23Z",
+   "at": "2026-12-11T09:29:27Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-11T07:54:37Z",
+   "at": "2026-12-11T09:29:48Z",
    "note": "0 issue prices read"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-11T07:54:37Z",
+   "at": "2026-12-11T09:29:49Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-11T07:54:37Z",
-   "note": "0 read"
+   "at": "2026-12-11T09:30:54Z",
+   "note": "1 documents read, 6 company sites searched"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-11T07:54:37Z",
+   "at": "2026-12-11T09:30:54Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
-  "RHP read: Jio Platforms Limited",
-  "RHP read: Mahanadi Coalfields Limited",
-  "RHP read: Matangi Rubber Limited",
-  "RHP read: Mehta Hitech Industries Limited",
-  "RHP read: Monomark Engineering (India) Limited",
-  "RHP read: Social Worth Technologies Limited",
-  "BSE refused the browser: HTTP 403 from www.bseindia.com"
+  "RHP read: Atomberg Technologies Limited",
+  "RHP read: BLS Polymers Limited",
+  "RHP read: Crystal Crop Protection Limited",
+  "RHP read: Encube Ethicals Limited",
+  "RHP read: Foodlink F&B Holdings India Limited",
+  "RHP read: Gujarat Victory Forgings Limited",
+  "BSE refused the browser: HTTP 403 from www.bseindia.com",
+  "mahanadicoal.in refused us: HTTP 403 from www.mahanadicoal.in",
+  "Application counts from the Basis of Allotment (the company's website): Matangi Rubber Limited"
  ],
  "pendingListings": {}
 }

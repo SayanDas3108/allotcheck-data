@@ -22,6 +22,7 @@
     "totalShares": null
   },
   "applications": null,
+  "boaSubscription": null,
   "issuePrice": 272.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795431548597.pdf",
   "bse": null,
@@ -108,7 +109,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T07:49:28Z",
+    "prefilledAt": "2026-12-11T09:29:38Z",
     "checks": {
       "financials": "none found",
       "objects": null,
@@ -119,8 +120,20 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 2
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ],
+    "boaSearchedAt": "2026-12-11T09:30:09Z",
+    "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-11T07:54:23Z"
+  "updated": "2026-12-11T09:30:18Z"
 }

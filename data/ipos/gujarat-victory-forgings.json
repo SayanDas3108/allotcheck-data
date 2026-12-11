@@ -21,6 +21,7 @@
     "totalShares": null
   },
   "applications": null,
+  "boaSubscription": null,
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
@@ -90,7 +91,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T07:51:26Z",
+    "prefilledAt": "2026-12-11T09:29:48Z",
     "checks": {
       "financials": "none found",
       "objects": "none found",
@@ -101,8 +102,18 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 2
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ]
   },
   "notes": null,
-  "updated": "2026-12-11T07:54:23Z"
+  "updated": "2026-12-11T09:30:28Z"
 }

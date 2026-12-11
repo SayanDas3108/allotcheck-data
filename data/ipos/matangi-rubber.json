@@ -19,7 +19,57 @@
     "anchorShares": null,
     "totalShares": null
   },
-  "applications": null,
+  "applications": {
+    "source": "Basis of Allotment (registrar to the issue), the company's website",
+    "url": "https://matangirubber.com/wp-content/uploads/2026/12/Basis-of-Allotment-.pdf",
+    "asOf": "2026-12-11",
+    "rows": [
+      {
+        "category": "Retail",
+        "applied": 2862967,
+        "valid": 2771156,
+        "uniquePans": null,
+        "ratio": "3 : 284"
+      },
+      {
+        "category": "sNII",
+        "applied": 112619,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null
+      },
+      {
+        "category": "bNII",
+        "applied": 74044,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null
+      },
+      {
+        "category": "QIB",
+        "applied": 108,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null
+      },
+      {
+        "category": "Total",
+        "applied": 3049743,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null
+      }
+    ]
+  },
+  "boaSubscription": {
+    "overall": 216.06,
+    "qib": 165.53,
+    "nii": 529.67,
+    "snii": 389.68,
+    "bnii": 599.67,
+    "retail": 116.26,
+    "employee": null
+  },
   "issuePrice": 172.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796714004462.pdf",
   "bse": null,
@@ -103,8 +153,10 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 2
+    "prefillVersion": 2,
+    "boaSearchedAt": "2026-12-11T09:30:32Z",
+    "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-11T07:54:30Z"
+  "updated": "2026-12-11T09:30:54Z"
 }

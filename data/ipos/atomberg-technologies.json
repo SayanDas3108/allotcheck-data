@@ -25,6 +25,7 @@
     "totalShares": 106650971.0
   },
   "applications": null,
+  "boaSubscription": null,
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
@@ -186,7 +187,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T07:48:02Z",
+    "prefilledAt": "2026-12-11T09:29:31Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -197,8 +198,18 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 2
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ]
   },
   "notes": "issue.totalShares 10,66,50,971 = BSE 'Issue Size – No. of Shares' read on 10 Dec 2026 before the anchor allocation (matches RHP fresh issue + OFS).",
-  "updated": "2026-12-11T07:54:23Z"
+  "updated": "2026-12-11T09:29:49Z"
 }

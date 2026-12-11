@@ -20,6 +20,7 @@
     "totalShares": null
   },
   "applications": null,
+  "boaSubscription": null,
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
@@ -81,5 +82,5 @@
     "prefillVersion": 2
   },
   "notes": null,
-  "updated": "2026-12-11T07:54:34Z"
+  "updated": "2026-12-11T09:30:54Z"
 }

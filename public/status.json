@@ -1,76 +1,61 @@
 {
  "run": {
-  "started": "2026-12-11T09:47:00Z",
-  "finished": "2026-12-11T12:29:34Z",
+  "started": "2026-12-11T12:30:59Z",
+  "finished": "2026-12-11T12:32:06Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-11T09:47:01Z",
-   "note": "24 filings read, 0 new IPOs"
+   "at": "2026-12-11T12:31:13Z",
+   "note": "24 filings read, 3 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-11T09:48:07Z",
+   "at": "2026-12-11T12:31:59Z",
    "note": "4 issue prices read"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-11T09:48:07Z",
+   "at": "2026-12-11T12:32:00Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-11T09:49:04Z",
-   "note": "1 documents read, 4 company sites searched"
+   "at": "2026-12-11T12:32:06Z",
+   "note": "2 documents read, 4 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-11T09:49:41Z",
+   "at": "2026-12-11T12:32:06Z",
    "note": "1 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-11T12:29:34Z",
+   "at": "2026-12-11T12:32:06Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
+  "RHP read: APPL Containers Limited",
   "Prospectus read: Integris Medtech Limited",
   "RHP read: Jio Platforms Limited",
   "RHP read: Mahanadi Coalfields Limited",
   "RHP read: Matangi Rubber Limited",
   "RHP read: Mehta Hitech Industries Limited",
-  "RHP read: Monomark Engineering (India) Limited",
   "Issue price Gujarat Victory Forgings Limited: ₹152",
   "Issue price Swara Baby Products Limited: ₹111",
   "Issue price Monomark Engineering (India) Limited: ₹65",
   "Issue price Jio Platforms Limited: ₹1119",
   "BSE refused the browser: HTTP 403 from www.bseindia.com",
   "Application counts from the Basis of Allotment (the company's website): Integris Medtech Limited",
-  "History: Matangi Rubber Limited listed 2026-12-08 at ₹173",
-  "company site unreadable (adroitindustries.com): SSLError",
-  "company site unreadable (manikaplastech.com): SSLError",
-  "company site unreadable (bcclweb.in): SSLError",
-  "company site unreadable (regaalresources.com): SSLError",
-  "company site unreadable (travelfoodservices.com): SSLError",
-  "Backfill: 0 IPOs added to history, 183 skipped"
+  "Application counts from the Basis of Allotment (the company's website): Matangi Rubber Limited",
+  "History: Matangi Rubber Limited listed 2026-12-08 at ₹173"
  ],
- "backfill": {
-  "days": 730,
-  "at": "2026-12-11T12:29:34Z",
-  "source": "SEBI + company Basis of Allotment + BSE bhavcopy",
-  "prospectuses": 184,
-  "visited": 183,
-  "added": 0,
-  "skipped": 183,
-  "complete": true
- },
- "generated": "2026-12-11T12:29:34Z",
+ "generated": "2026-12-11T12:32:06Z",
  "counts": {
-  "ipos": 19,
+  "ipos": 22,
   "listings": 1,
-  "needsReview": 24
+  "needsReview": 23
  }
 }

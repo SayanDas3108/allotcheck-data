@@ -20,6 +20,7 @@
   "applications": {
     "source": "Basis of Allotment (registrar to the issue), the company's website",
     "url": "https://integrismedtech.com/wp-content/uploads/2026/12/Integris-Medtech-Limited_BOA-Ad.pdf",
+    "lot": 31,
     "asOf": "2026-12-11",
     "rows": [
       {
@@ -27,35 +28,40 @@
         "applied": 123572,
         "valid": 120348,
         "uniquePans": null,
-        "ratio": "273 : 433"
+        "ratio": "273 : 433",
+        "reserved": 2352225
       },
       {
         "category": "sNII",
         "applied": 8188,
         "valid": null,
         "uniquePans": null,
-        "ratio": null
+        "ratio": null,
+        "reserved": 1176112
       },
       {
         "category": "bNII",
         "applied": 2532,
         "valid": null,
         "uniquePans": null,
-        "ratio": null
+        "ratio": null,
+        "reserved": 2352226
       },
       {
         "category": "QIB",
         "applied": 32,
         "valid": null,
         "uniquePans": null,
-        "ratio": null
+        "ratio": null,
+        "reserved": 7056677
       },
       {
         "category": "Total",
         "applied": 134366,
         "valid": null,
         "uniquePans": null,
-        "ratio": null
+        "ratio": null,
+        "reserved": 23522255
       }
     ]
   },
@@ -131,7 +137,7 @@
   },
   "review": {
     "prefilled": "prospectus",
-    "prefilledAt": "2026-12-11T09:47:50Z",
+    "prefilledAt": "2026-12-11T12:31:44Z",
     "checks": {
       "financials": "none found",
       "objects": "none found",
@@ -152,9 +158,9 @@
     ],
     "absent": [],
     "failedSince": null,
-    "boaSearchedAt": "2026-12-11T09:48:20Z",
+    "boaSearchedAt": "2026-12-11T12:32:00Z",
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-11T09:48:32Z"
+  "updated": "2026-12-11T12:32:00Z"
 }

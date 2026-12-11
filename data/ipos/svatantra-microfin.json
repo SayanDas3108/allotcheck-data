@@ -1,0 +1,57 @@
+{
+  "slug": "svatantra-microfin",
+  "name": "Svatantra Microfin Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": null,
+  "registrarCode": null,
+  "leadManagers": [],
+  "exchanges": [],
+  "faceValue": null,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "boaSubscription": null,
+  "closeDate": null,
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "company": null,
+  "registrarContact": null,
+  "reservation": null,
+  "strengths": [],
+  "risks": [],
+  "objects": [],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980663611.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/svatantra-microfin-limited-rhp_106218.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980663611.pdf"
+  },
+  "review": {},
+  "notes": null,
+  "updated": "2026-12-11T12:32:06Z"
+}

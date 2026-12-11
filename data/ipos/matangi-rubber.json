@@ -22,6 +22,7 @@
   "applications": {
     "source": "Basis of Allotment (registrar to the issue), the company's website",
     "url": "https://matangirubber.com/wp-content/uploads/2026/12/Basis-of-Allotment-.pdf",
+    "lot": 87,
     "asOf": "2026-12-11",
     "rows": [
       {
@@ -29,35 +30,40 @@
         "applied": 2862967,
         "valid": 2771156,
         "uniquePans": null,
-        "ratio": "3 : 284"
+        "ratio": "3 : 284",
+        "reserved": 2546946
       },
       {
         "category": "sNII",
         "applied": 112619,
         "valid": null,
         "uniquePans": null,
-        "ratio": null
+        "ratio": null,
+        "reserved": 363850
       },
       {
         "category": "bNII",
         "applied": 74044,
         "valid": null,
         "uniquePans": null,
-        "ratio": null
+        "ratio": null,
+        "reserved": 727700
       },
       {
         "category": "QIB",
         "applied": 108,
         "valid": null,
         "uniquePans": null,
-        "ratio": null
+        "ratio": null,
+        "reserved": 1455395
       },
       {
         "category": "Total",
         "applied": 3049743,
         "valid": null,
         "uniquePans": null,
-        "ratio": null
+        "ratio": null,
+        "reserved": 7276981
       }
     ]
   },
@@ -143,7 +149,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T09:48:01Z",
+    "prefilledAt": "2026-12-11T12:31:54Z",
     "checks": {
       "financials": "none found",
       "objects": null,
@@ -169,5 +175,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-11T09:48:01Z"
+  "updated": "2026-12-11T12:32:00Z"
 }

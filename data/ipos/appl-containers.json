@@ -1,0 +1,106 @@
+{
+  "slug": "appl-containers",
+  "name": "APPL Containers Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "Bigshare Services Private Limited",
+  "registrarCode": "BIGSHARE",
+  "leadManagers": [
+    "Cumulative Capital Private Limited",
+    "Shannon Advisors Private Limited"
+  ],
+  "exchanges": [],
+  "faceValue": 10.0,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
+  },
+  "applications": null,
+  "boaSubscription": null,
+  "closeDate": "2026-12-21",
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "company": {
+    "address": "Survey No.131-B,132,132P1, Near Khodiyar Mandir, Bhavnagar-Rajkot Highway, Shampara (Khodiyar), Shampara, Vartej, Bhavnagar - 364060, Gujarat, India",
+    "phone": null,
+    "email": "info@applcontainers.com",
+    "website": "https://www.applcontainers.com"
+  },
+  "registrarContact": {
+    "phone": "+91 22 6263 8200",
+    "email": "ipo@bigshareonline.com",
+    "website": "https://www.bigshareonline.com"
+  },
+  "reservation": null,
+  "strengths": [],
+  "risks": [],
+  "objects": [
+    {
+      "text": "Funding of incremental working capital requirements of the Company",
+      "amountCr": 55.0
+    },
+    {
+      "text": "Pre-payment or re-payment, in full or in part, of all or a portion of certain outstanding borrowings availed by our Company",
+      "amountCr": 16.0
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": []
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980920845.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/appl-containers-limited-rhp_106220.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980920845.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T12:31:39Z",
+    "checks": {
+      "financials": "none found",
+      "objects": null,
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ],
+    "failedSince": null
+  },
+  "notes": null,
+  "updated": "2026-12-11T12:32:00Z"
+}

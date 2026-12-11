@@ -5,16 +5,51 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "KFin Technologies Limited",
+  "registrarCode": "KFIN",
+  "leadManagers": [
+    "Kotak Mahindra Capital Company Limited",
+    "Morgan Stanley India Company Private Limited",
+    "BofA Securities India Limited",
+    "Axis Capital Limited",
+    "Citigroup Global Markets India Private Limited",
+    "CLSA India Private Limited",
+    "DAM Capital Advisors Limited",
+    "HDFC Bank Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 10.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
-    "totalCr": null
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null
   },
+  "applications": null,
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": {
+    "parent": null,
+    "recordDate": "2026-10-14",
+    "sizeCr": 2500.0,
+    "maxBidRupees": 200000.0
+  },
+  "company": {
+    "address": "Office-101, Saffron, Nr. Centre Point, Panchwati 5 Rasta, Ambawadi, Ahmedabad 380 006, Gujarat, India",
+    "phone": "+91 22 7967 0000",
+    "email": "jpl.investorrelations@jio.com",
+    "website": "https://www.jio.com"
+  },
+  "registrarContact": {
+    "phone": null,
+    "email": "jioplatforms.ipo@kfintech.com",
+    "website": "https://www.kfintech.com"
+  },
+  "reservation": null,
+  "strengths": [],
+  "risks": [],
   "objects": [],
   "financials": {
     "unit": "INR_CR",
@@ -37,7 +72,20 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/jio-platforms-limited-rhp_105274.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792045029108.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T07:36:58Z",
+    "checks": {
+      "financials": "none found",
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": "none found",
+      "shareholderQuota": "parent company or eligibility date missing"
+    },
+    "failedSince": "2026-12-11T07:36:58Z"
+  },
   "notes": null,
-  "updated": "2026-12-10T13:40:28Z"
+  "updated": "2026-12-11T07:36:58Z"
 }

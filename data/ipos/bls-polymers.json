@@ -20,8 +20,8 @@
     "totalShares": null
   },
   "applications": null,
-  "issuePrice": null,
-  "prospectusUrl": null,
+  "issuePrice": 150.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793334662133.pdf",
   "bse": null,
   "shareholderQuota": null,
   "company": {
@@ -100,5 +100,5 @@
     "failedSince": "2026-12-11T04:49:41Z"
   },
   "notes": null,
-  "updated": "2026-12-11T04:49:41Z"
+  "updated": "2026-12-11T07:44:10Z"
 }

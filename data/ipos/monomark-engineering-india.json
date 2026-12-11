@@ -5,9 +5,11 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "Bigshare Services Private Limited",
+  "registrarCode": "BIGSHARE",
+  "leadManagers": [
+    "Holani Consultants Private Limited"
+  ],
   "exchanges": [],
   "faceValue": null,
   "issue": {
@@ -22,10 +24,24 @@
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "165-167, New RIICO Ind. Area, Chanderiya, Distt. Chittorgarh, Rajasthan, India – 312001",
+    "phone": null,
+    "email": "s.taneja@monomark.co.in",
+    "website": "https://www.monomark.co.in"
+  },
+  "registrarContact": {
+    "phone": "+91 22-6263 8200",
+    "email": "ipo@bigshareonline.com",
+    "website": "https://www.bigshareonline.com"
+  },
   "reservation": null,
-  "strengths": [],
+  "strengths": [
+    {
+      "title": "(Amount in Lakhs)",
+      "detail": null
+    }
+  ],
   "risks": [],
   "objects": [],
   "financials": {
@@ -49,7 +65,20 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/monomark-engineering-india-limited-rhp_105932.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795410085057.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T07:40:05Z",
+    "checks": {
+      "financials": "none found",
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": "fewer than 2 points",
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "failedSince": "2026-12-11T07:40:05Z"
+  },
   "notes": null,
-  "updated": "2026-12-11T04:49:23Z"
+  "updated": "2026-12-11T07:40:05Z"
 }

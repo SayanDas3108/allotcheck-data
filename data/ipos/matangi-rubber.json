@@ -5,11 +5,13 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "Bigshare Services Private Limited",
+  "registrarCode": "BIGSHARE",
+  "leadManagers": [
+    "Sarthi Capital Advisors Private Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 10.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
@@ -22,12 +24,51 @@
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796714004462.pdf",
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "Unit No. 401, 4th Floor, Southern Park, Saket District Center, Saket (South Delhi), South Delhi -110017; Tel. No: 011 42709020",
+    "phone": null,
+    "email": "cs@matangirubber.com",
+    "website": "https://www.matangirubber.com"
+  },
+  "registrarContact": {
+    "phone": "+91 22 6263 8200",
+    "email": "ipo@bigshareonline.com",
+    "website": "https://www.bigshareonline.com"
+  },
   "reservation": null,
-  "strengths": [],
+  "strengths": [
+    {
+      "title": "Experienced Promoter and Key Managerial Personnel",
+      "detail": null
+    },
+    {
+      "title": "Track Record of Consistent Financial Performance",
+      "detail": null
+    },
+    {
+      "title": "Long-Standing Relationships with Customers",
+      "detail": null
+    },
+    {
+      "title": "Business Model and Ability to Mitigate Operational Risk",
+      "detail": "We consider our competitive advantages which is evident from our operational efficiency, facilitating timely deliveries and maintaining quality control measures."
+    }
+  ],
   "risks": [],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Estimated Amount 1.  Repayment/ pre-payment in full or in part, of certain outstanding loans availed by our Company.",
+      "amountCr": 45.0
+    },
+    {
+      "text": "Funding Capital Expenditure requirements for setting up green field manufacturing facility for Rubber Recycling Products (Bhind, Madhya Pradesh)",
+      "amountCr": 19.06
+    },
+    {
+      "text": "Funding Capital Expenditure requirements for setting up green field manufacturing facility for production of Solid Tyres (Bhind, Madhya Pradesh)",
+      "amountCr": 8.44
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
     "periods": []
@@ -49,7 +90,20 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/matangi-rubber-limited-rhp_105931.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795409658818.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T07:38:38Z",
+    "checks": {
+      "financials": "none found",
+      "objects": null,
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": null,
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "failedSince": null
+  },
   "notes": null,
-  "updated": "2026-12-11T04:52:54Z"
+  "updated": "2026-12-11T07:38:38Z"
 }

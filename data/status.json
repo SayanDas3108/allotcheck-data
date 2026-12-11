@@ -1,41 +1,40 @@
 {
  "run": {
-  "started": "2026-12-11T04:49:15Z",
-  "finished": "2026-12-11T04:55:18Z",
+  "started": "2026-12-11T07:35:45Z",
+  "finished": "2026-12-11T07:45:02Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-11T04:49:23Z",
-   "note": "24 filings read, 1 new IPOs"
+   "at": "2026-12-11T07:36:07Z",
+   "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-11T04:55:18Z",
-   "note": "8 issue prices read"
+   "at": "2026-12-11T07:45:02Z",
+   "note": "1 issue prices read"
+  },
+  "bse": {
+   "ok": false,
+   "at": "2026-12-11T07:45:02Z",
+   "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-11T04:55:18Z",
+   "at": "2026-12-11T07:45:02Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
-  "RHP read: Atomberg Technologies Limited",
-  "RHP read: BLS Polymers Limited",
-  "RHP read: Crystal Crop Protection Limited",
-  "RHP read: Encube Ethicals Limited",
-  "RHP read: Foodlink F&B Holdings India Limited",
-  "RHP read: Gujarat Victory Forgings Limited",
-  "Issue price Integris Medtech Limited: ₹473",
-  "Issue price Encube Ethicals Limited: ₹657",
-  "Issue price Matangi Rubber Limited: ₹172",
-  "Issue price Foodlink F&B Holdings India Limited: ₹191",
-  "Issue price Mahanadi Coalfields Limited: ₹136",
-  "Issue price Crystal Crop Protection Limited: ₹272.07",
-  "Issue price SFC Environmental Technologies Ltd.: ₹330",
-  "Issue price Paras Healthcare Limited: ₹693"
+  "RHP read: Jio Platforms Limited",
+  "RHP read: Mahanadi Coalfields Limited",
+  "RHP read: Matangi Rubber Limited",
+  "RHP read: Mehta Hitech Industries Limited",
+  "RHP read: Monomark Engineering (India) Limited",
+  "RHP read: Social Worth Technologies Limited",
+  "Issue price BLS Polymers Limited: ₹150",
+  "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
  "pendingListings": {}
 }

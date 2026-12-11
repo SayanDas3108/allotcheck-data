@@ -5,11 +5,17 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "KFin Technologies Limited",
+  "registrarCode": "KFIN",
+  "leadManagers": [
+    "SBI Capital Markets Limited",
+    "Axis Capital Limited",
+    "BOB Capital Markets Limited",
+    "Securities Limited",
+    "IIFL Capital Services Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 2.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
@@ -21,12 +27,57 @@
   "issuePrice": 136.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795583808041.pdf",
   "bse": null,
-  "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
-  "reservation": null,
+  "shareholderQuota": {
+    "parent": null,
+    "recordDate": "2026-11-13",
+    "sizeCr": null,
+    "maxBidRupees": null
+  },
+  "company": {
+    "address": "Jagruti Vihar, Burla, Sambalpur 768020, Odisha, India",
+    "phone": "+91 (0663) 254 2977",
+    "email": "cs.mcl@coalindia.in",
+    "website": "https://www.mahanadicoal.in"
+  },
+  "registrarContact": {
+    "phone": "+91 4067162222/1800 309",
+    "email": "mahanadi.ipo@kfintech.com",
+    "website": "https://www.kfintech.com"
+  },
+  "reservation": {
+    "qibPct": 50.0,
+    "niiPct": 15.0,
+    "retailPct": 35.0,
+    "anchorOfQibPct": 60.0,
+    "employeeCr": null
+  },
   "strengths": [],
-  "risks": [],
+  "risks": [
+    {
+      "title": "Our revenues are primarily derived from the sale of raw non-coking coal, which accounted for 97.38%, 97.13%, 97.41%…",
+      "detail": null
+    },
+    {
+      "title": "Our business is primarily dependent on the sale of coal to the thermal power sector, with our revenue from sale of…",
+      "detail": "Our business is primarily dependent on sales to the thermal power sector."
+    },
+    {
+      "title": "Our revenue from government-owned and controlled power generation companies and utilities contributed 41.68%, 47.64%…",
+      "detail": "A significant percentage of our revenue from operations is from government-owned and controlled power generation companies and utilities."
+    },
+    {
+      "title": "Our total contingent liabilities represented 55.86%, 38.09%, 39.80%, 55.18% and 61.56% of our Net Worth as at…",
+      "detail": null
+    },
+    {
+      "title": "Our Company is currently wholly owned by Coal India Limited and controlled by the GoI, and we rely on the support and…",
+      "detail": "Our Company is currently a wholly owned subsidiary of Coal India Limited."
+    },
+    {
+      "title": "Our business largely depends upon our top 10 customers, which accounted for 51.95%, 58.04%, 55.94%, 55.71% and 53.30%…",
+      "detail": "We derive a significant portion of our revenue from our top 10 customers."
+    }
+  ],
   "objects": [],
   "financials": {
     "unit": "INR_CR",
@@ -49,7 +100,20 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/mahanadi-coalfields-limited-rhp_105777.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794811073968.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T07:37:51Z",
+    "checks": {
+      "financials": "none found",
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": null,
+      "strengths": "none found",
+      "risks": null,
+      "shareholderQuota": "parent company or eligibility date missing"
+    },
+    "failedSince": "2026-12-11T07:37:51Z"
+  },
   "notes": null,
-  "updated": "2026-12-11T04:53:42Z"
+  "updated": "2026-12-11T07:37:51Z"
 }

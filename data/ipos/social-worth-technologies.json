@@ -5,11 +5,16 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "Company Limited",
+    "Axis Capital Limited",
+    "DAM Capital Advisors Limited",
+    "JM Financial Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 5.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
@@ -22,11 +27,51 @@
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
-  "reservation": null,
+  "company": {
+    "address": "Unit No. 404, The Chambers, Viman Nagar, Pune, 411 014, Maharashtra, India",
+    "phone": "+91 20 6763 9797",
+    "email": "cs.swtl@fibe.in",
+    "website": "https://www.fibe.in"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "fibe.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
+  },
+  "reservation": {
+    "qibPct": 50.0,
+    "niiPct": 15.0,
+    "retailPct": 35.0,
+    "anchorOfQibPct": 60.0,
+    "employeeCr": null
+  },
   "strengths": [],
-  "risks": [],
+  "risks": [
+    {
+      "title": "Our business is dependent on the performance of our portfolio",
+      "detail": "Our business focuses on providing credit solutions primarily across two verticals, being personal loan (“PL”) and purpose-driven financing (“PDF”)."
+    },
+    {
+      "title": "Our business and revenue from operations are significantly dependent on the lending activities of our Material…",
+      "detail": null
+    },
+    {
+      "title": "Our ability to acquire customers in a cost-effective manner depends, in part, on the continued availability and…",
+      "detail": null
+    },
+    {
+      "title": "We operate across multiple unsecured lending products and credit solutions",
+      "detail": null
+    },
+    {
+      "title": "Our lending business is dependent on the non-banking financial company registration of our Material Subsidiary. As a…",
+      "detail": null
+    },
+    {
+      "title": "Our business relies significantly on the continued availability, performance, security and scalability of our…",
+      "detail": null
+    }
+  ],
   "objects": [],
   "financials": {
     "unit": "INR_CR",
@@ -49,7 +94,20 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/social-worth-technologies-limited-rhp_106126.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796704805689.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T07:40:50Z",
+    "checks": {
+      "financials": "none found",
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": null,
+      "strengths": "none found",
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "failedSince": null
+  },
   "notes": null,
-  "updated": "2026-12-11T04:49:23Z"
+  "updated": "2026-12-11T07:40:50Z"
 }

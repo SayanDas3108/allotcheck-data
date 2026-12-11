@@ -5,11 +5,11 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
+  "registrar": "Beeline Capital Advisors Private Limited",
+  "registrarCode": "OTHER",
   "leadManagers": [],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 10.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
@@ -22,10 +22,40 @@
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "Plot No. 3, Road No. 1, GIDC, Kathwada, Ahmedabad- 382430, Gujarat, India",
+    "phone": "+91 7486902560",
+    "email": "cs@mehtaindia.com",
+    "website": "https://www.mehtaindia.com"
+  },
+  "registrarContact": {
+    "phone": "+91 40 67162222",
+    "email": "mb@beelinemb.com",
+    "website": "https://www.beelinemb.com"
+  },
   "reservation": null,
-  "strengths": [],
+  "strengths": [
+    {
+      "title": "Diversified and comprehensive solutions provider with a diverse range of offerings",
+      "detail": null
+    },
+    {
+      "title": "Established Track Record and Industry Experience",
+      "detail": "We commenced our operations in the year 2000 and have industry experience of over 25 years."
+    },
+    {
+      "title": "Diversified customer base",
+      "detail": null
+    },
+    {
+      "title": "Experienced Promoters and management team with strong domain expertise",
+      "detail": null
+    },
+    {
+      "title": "Integrated Manufacturing Infrastructure for Scalable, Cost-Efficient Delivery",
+      "detail": null
+    }
+  ],
   "risks": [],
   "objects": [],
   "financials": {
@@ -49,7 +79,20 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/mehta-hitech-industries-limited-rhp_82713.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796211671274.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-11T07:39:23Z",
+    "checks": {
+      "financials": "none found",
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": null,
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "failedSince": null
+  },
   "notes": null,
-  "updated": "2026-12-11T04:49:23Z"
+  "updated": "2026-12-11T07:39:23Z"
 }

@@ -5,11 +5,11 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
+  "registrar": "KFin Technologies Limited",
+  "registrarCode": "KFIN",
   "leadManagers": [],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 1.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
@@ -17,17 +17,97 @@
     "anchorShares": null,
     "totalShares": null
   },
-  "applications": null,
-  "boaSubscription": null,
+  "applications": {
+    "source": "Basis of Allotment (registrar to the issue), the company's website",
+    "url": "https://integrismedtech.com/wp-content/uploads/2026/12/Integris-Medtech-Limited_BOA-Ad.pdf",
+    "asOf": "2026-12-11",
+    "rows": [
+      {
+        "category": "Retail",
+        "applied": 123572,
+        "valid": 120348,
+        "uniquePans": null,
+        "ratio": "273 : 433"
+      },
+      {
+        "category": "sNII",
+        "applied": 8188,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null
+      },
+      {
+        "category": "bNII",
+        "applied": 2532,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null
+      },
+      {
+        "category": "QIB",
+        "applied": 32,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null
+      },
+      {
+        "category": "Total",
+        "applied": 134366,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null
+      }
+    ]
+  },
+  "boaSubscription": {
+    "overall": 1.5901,
+    "qib": 1.5151,
+    "nii": 2.86,
+    "snii": 3.1337,
+    "bnii": 2.7249,
+    "retail": 1.9975,
+    "employee": null
+  },
+  "closeDate": "2026-12-08",
   "issuePrice": 473.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796811919748.pdf",
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "1st Floor, Metro Tower LSC, M.O.R Land, New Rajinder Nagar, New Delhi, 110 060 Delhi, India",
+    "phone": "+91 124 4673710",
+    "email": "investors@integrismedtech.com",
+    "website": "https://www.integrismedtech.com"
+  },
+  "registrarContact": {
+    "phone": "+91 406716 2222/ 18003094001",
+    "email": "integris.ipo@kfintech.com",
+    "website": "https://www.kfintech.com"
+  },
   "reservation": null,
   "strengths": [],
-  "risks": [],
+  "risks": [
+    {
+      "title": "We incurred a restated loss in Fiscal 2024. While we generated restated profit for the periods ended June 30, 2026…",
+      "detail": "22 We incurred a restated loss for the year of ₹48.84 million for Fiscal 2024."
+    },
+    {
+      "title": "We generated 72.69%, 66.12%, 71.44%, 64.91%, and 60.40% of our revenue from operations for the period ended June 30…",
+      "detail": null
+    },
+    {
+      "title": "Some of our Material Approvals have expired. We are required to obtain, renew or maintain certain statutory and…",
+      "detail": null
+    },
+    {
+      "title": "Our business model has relied significantly on acquisitions, and continued pursuit of mergers and acquisitions may…",
+      "detail": "Acquisitions have played a major role in our expansion strategy."
+    },
+    {
+      "title": "Self-corrective quality issues related product holds and recalls, mandatory product recalls, safety alerts, or…",
+      "detail": null
+    }
+  ],
   "objects": [],
   "financials": {
     "unit": "INR_CR",
@@ -49,7 +129,32 @@
   "sources": {
     "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/integris-medtech-limited-rhp_98912.html"
   },
-  "review": {},
+  "review": {
+    "prefilled": "prospectus",
+    "prefilledAt": "2026-12-11T09:47:50Z",
+    "checks": {
+      "financials": "none found",
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation",
+      "issue"
+    ],
+    "absent": [],
+    "failedSince": null,
+    "boaSearchedAt": "2026-12-11T09:48:20Z",
+    "boaSearches": 1
+  },
   "notes": null,
-  "updated": "2026-12-11T09:30:28Z"
+  "updated": "2026-12-11T09:48:32Z"
 }

@@ -26,6 +26,7 @@
   },
   "applications": null,
   "boaSubscription": null,
+  "closeDate": null,
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
@@ -211,5 +212,5 @@
     ]
   },
   "notes": "issue.totalShares 10,66,50,971 = BSE 'Issue Size – No. of Shares' read on 10 Dec 2026 before the anchor allocation (matches RHP fresh issue + OFS).",
-  "updated": "2026-12-11T09:29:49Z"
+  "updated": "2026-12-11T09:48:07Z"
 }

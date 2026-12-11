@@ -22,8 +22,9 @@
   },
   "applications": null,
   "boaSubscription": null,
-  "issuePrice": null,
-  "prospectusUrl": null,
+  "closeDate": null,
+  "issuePrice": 152.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796878102364.pdf",
   "bse": null,
   "shareholderQuota": null,
   "company": {
@@ -112,8 +113,10 @@
     ],
     "absent": [
       "issue"
-    ]
+    ],
+    "boaSearchedAt": "2026-12-11T09:48:07Z",
+    "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-11T09:30:28Z"
+  "updated": "2026-12-11T09:48:20Z"
 }

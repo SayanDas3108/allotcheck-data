@@ -23,6 +23,7 @@
   },
   "applications": null,
   "boaSubscription": null,
+  "closeDate": null,
   "issuePrice": 191.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796366471304.pdf",
   "bse": null,
@@ -129,5 +130,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-11T09:30:28Z"
+  "updated": "2026-12-11T09:48:07Z"
 }

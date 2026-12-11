@@ -19,6 +19,7 @@
   },
   "applications": null,
   "boaSubscription": null,
+  "closeDate": "2026-12-10",
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
@@ -82,7 +83,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T07:54:32Z",
+    "prefilledAt": "2026-12-11T09:48:04Z",
     "checks": {
       "financials": "none found",
       "objects": "none found",
@@ -93,8 +94,18 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 2
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ]
   },
   "notes": null,
-  "updated": "2026-12-11T09:30:54Z"
+  "updated": "2026-12-11T09:48:49Z"
 }

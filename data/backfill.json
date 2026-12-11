@@ -1,0 +1,1292 @@
+{
+ "days": 730,
+ "at": "2026-12-11T12:29:34Z",
+ "source": "SEBI + company Basis of Allotment + BSE bhavcopy",
+ "prospectuses": 184,
+ "visited": 183,
+ "added": 0,
+ "skipped": [
+  {
+   "name": "Gujarat Victory Forgings Limited",
+   "prospectusDate": "2026-12-10",
+   "reason": "closed less than 3 days ago",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Integris Medtech Limited",
+   "prospectusDate": "2026-12-09",
+   "reason": "not in BSE's bhavcopy within 12 days of closing (NSE-only listing, or not listed yet)",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Encube Ethicals Limited",
+   "prospectusDate": "2026-12-07",
+   "reason": "no Basis of Allotment that adds up on encubeethicals.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "SWARA BABY PRODUCTS LIMITED",
+   "prospectusDate": "2026-12-07",
+   "reason": "no Basis of Allotment that adds up on swarababy.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Monomark Engineering (India) Limited",
+   "prospectusDate": "2026-12-05",
+   "reason": "no Basis of Allotment that adds up on monomark.co.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "HGS (INDIA) LIMITED",
+   "prospectusDate": "2026-11-30",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Foodlink F&B Holdings India Limited",
+   "prospectusDate": "2026-11-30",
+   "reason": "no Basis of Allotment that adds up on foodlink.global",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Mahanadi Coalfields Ltd.",
+   "prospectusDate": "2026-11-23",
+   "reason": "refused: HTTP 403 from www.mahanadicoal.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Crystal Crop Protection Limited",
+   "prospectusDate": "2026-11-21",
+   "reason": "no Basis of Allotment that adds up on crystalcropprotection.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "LIQVD DIGITAL INDIA LIMITED",
+   "prospectusDate": "2026-11-17",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "SFC Environmental Technologies Ltd.",
+   "prospectusDate": "2026-11-02",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "BLS Polymers Limited",
+   "prospectusDate": "2026-10-30",
+   "reason": "no Basis of Allotment that adds up on blspolymers.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Paras Healthcare Limited",
+   "prospectusDate": "2026-10-28",
+   "reason": "no Basis of Allotment that adds up on parashospitals.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Jio Platforms Ltd.",
+   "prospectusDate": "2026-10-26",
+   "reason": "no Basis of Allotment that adds up on jio.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Tonbo Imaging India Limited",
+   "prospectusDate": "2026-10-22",
+   "reason": "no Basis of Allotment that adds up on tonboimaging.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Zetwerk Manufacturing Businesses Limited",
+   "prospectusDate": "2026-10-19",
+   "reason": "no Basis of Allotment that adds up on zetwerk.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "HD Fire Protect Limited",
+   "prospectusDate": "2026-10-16",
+   "reason": "no Basis of Allotment that adds up on hdfire.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Nityas Gems and Jewellery Limited",
+   "prospectusDate": "2026-10-07",
+   "reason": "no Basis of Allotment that adds up on nityas.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Vishal Nirmiti Limited",
+   "prospectusDate": "2026-10-06",
+   "reason": "no Basis of Allotment that adds up on vishalnirmiti.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Sonaselection India Limited",
+   "prospectusDate": "2026-10-01",
+   "reason": "no Basis of Allotment that adds up on sonaselection.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Runwal Enterprises Limited",
+   "prospectusDate": "2026-10-01",
+   "reason": "close date not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "SRIT India Limited",
+   "prospectusDate": "2026-10-01",
+   "reason": "no Basis of Allotment that adds up on sritindia.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "A ONE Steels Limited",
+   "prospectusDate": "2026-10-01",
+   "reason": "no Basis of Allotment that adds up on aonesteelgroup.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Adroit Industries (India) Limited",
+   "prospectusDate": "2026-09-30",
+   "reason": "no Basis of Allotment that adds up on adroitindustries.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "German Green Steel and Power Limited",
+   "prospectusDate": "2026-09-30",
+   "reason": "no Basis of Allotment that adds up on germansteel.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Rays of Belief Limited",
+   "prospectusDate": "2026-09-30",
+   "reason": "no Basis of Allotment that adds up on momsbelief.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Acevector Limited",
+   "prospectusDate": "2026-09-29",
+   "reason": "no Basis of Allotment that adds up on acevector.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Moneyview Limited",
+   "prospectusDate": "2026-09-29",
+   "reason": "no Basis of Allotment that adds up on moneyview.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Swastika Infra Limited",
+   "prospectusDate": "2026-09-26",
+   "reason": "no Basis of Allotment that adds up on swastikainfra.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Varmora Granito Limited",
+   "prospectusDate": "2026-09-25",
+   "reason": "no Basis of Allotment that adds up on varmora.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Karamtara Engineering Limited",
+   "prospectusDate": "2026-09-24",
+   "reason": "no Basis of Allotment that adds up on karamtara.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Amtech Esters Limited",
+   "prospectusDate": "2026-09-22",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "National Stock Exchange of India Ltd",
+   "prospectusDate": "2026-09-22",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Jindal Supreme (India) Limited",
+   "prospectusDate": "2026-09-21",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Manipal Payment & Identity Solutions Limited",
+   "prospectusDate": "2026-09-21",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "SS Retail Limited",
+   "prospectusDate": "2026-09-21",
+   "reason": "no Basis of Allotment that adds up on ssmobile.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Hero Motors Limited",
+   "prospectusDate": "2026-09-21",
+   "reason": "no Basis of Allotment that adds up on heromotors.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Manika Plastech Limited",
+   "prospectusDate": "2026-09-17",
+   "reason": "no Basis of Allotment that adds up on manikaplastech.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "LCC Projects Limited",
+   "prospectusDate": "2026-09-17",
+   "reason": "no Basis of Allotment that adds up on lccprojects.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Veegaland Developers Limited",
+   "prospectusDate": "2026-09-16",
+   "reason": "no Basis of Allotment that adds up on veegaland.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "KANOHAR ELECTRICALS LIMITED",
+   "prospectusDate": "2026-09-15",
+   "reason": "no Basis of Allotment that adds up on kanohar.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Rentomojo Limited",
+   "prospectusDate": "2026-09-15",
+   "reason": "refused: HTTP 403 from www.rentomojo.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Steamhouse India Limited",
+   "prospectusDate": "2026-09-14",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "PRASOL CHEMICALS LIMITED",
+   "prospectusDate": "2026-09-11",
+   "reason": "no Basis of Allotment that adds up on prasolchem.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "GLASS WALL SYSTEMS (INDIA) LIMITED",
+   "prospectusDate": "2026-09-11",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Pranav Constructions Limited",
+   "prospectusDate": "2026-09-10",
+   "reason": "no Basis of Allotment that adds up on pranavconstructions.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Deepa Jewellers Limited",
+   "prospectusDate": "2026-09-04",
+   "reason": "no Basis of Allotment that adds up on deepajewel.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Vinod Texworld Limited",
+   "prospectusDate": "2026-09-03",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "ESDS Software Solution Limited",
+   "prospectusDate": "2026-09-02",
+   "reason": "no Basis of Allotment that adds up on esds.co.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "PRIORITY JEWELS LIMITED",
+   "prospectusDate": "2026-09-02",
+   "reason": "no Basis of Allotment that adds up on priorityjewels.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "ANNU PROJECTS LIMITED",
+   "prospectusDate": "2026-08-31",
+   "reason": "no Basis of Allotment that adds up on annuprojects.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Skyways Air Services Limited",
+   "prospectusDate": "2026-08-28",
+   "reason": "no Basis of Allotment that adds up on skyways-air.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Hy Tech Engineers Limited",
+   "prospectusDate": "2026-08-28",
+   "reason": "no Basis of Allotment that adds up on hy-techengineers.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "AUGMONT ENTERPRISES LIMITED",
+   "prospectusDate": "2026-08-27",
+   "reason": "no Basis of Allotment that adds up on augmont.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "GAJA ALTERNATIVE ASSET MANAGEMENT LIMITED",
+   "prospectusDate": "2026-08-24",
+   "reason": "no Basis of Allotment that adds up on gajacapital.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "SPECIALITY MEDICINES LIMITED",
+   "prospectusDate": "2026-08-24",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Shiprocket Limited",
+   "prospectusDate": "2026-08-21",
+   "reason": "no Basis of Allotment that adds up on shiprocket.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Lalithaa Jewellery Mart Limited",
+   "prospectusDate": "2026-08-20",
+   "reason": "no Basis of Allotment that adds up on lalithaajewellery.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Juniper Green Energy Limited",
+   "prospectusDate": "2026-08-18",
+   "reason": "no Basis of Allotment that adds up on junipergreenenergy.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "LEAP India Limited",
+   "prospectusDate": "2026-08-12",
+   "reason": "no Basis of Allotment that adds up on leapindia.net",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Ardee Industries Limited",
+   "prospectusDate": "2026-08-09",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "MV Electrosystems Limited​",
+   "prospectusDate": "2026-08-03",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Manipal Health Enterprises Limited",
+   "prospectusDate": "2026-08-03",
+   "reason": "refused: HTTP 403 from www.manipalhospitals.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Propshop Events and Exhibitions Limited",
+   "prospectusDate": "2026-07-30",
+   "reason": "no Basis of Allotment that adds up on thepropshopindia.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Xtranet Technologies Limited",
+   "prospectusDate": "2026-07-29",
+   "reason": "no Basis of Allotment that adds up on xtranetindia.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Aastha Spintex Limited",
+   "prospectusDate": "2026-07-29",
+   "reason": "no Basis of Allotment that adds up on aasthaspintex.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Lohia Corp Limited",
+   "prospectusDate": "2026-07-28",
+   "reason": "no Basis of Allotment that adds up on lohiagroup.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "CALIBER MINING AND LOGISTICS LIMITED",
+   "prospectusDate": "2026-07-22",
+   "reason": "no Basis of Allotment that adds up on cmll.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "SBI Funds Management Limited",
+   "prospectusDate": "2026-07-17",
+   "reason": "no Basis of Allotment that adds up on sbifunds.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "KUSUMGAR LIMITED",
+   "prospectusDate": "2026-07-14",
+   "reason": "no Basis of Allotment that adds up on kusumgar.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Waterways Leisure Tourism Limited",
+   "prospectusDate": "2026-07-07",
+   "reason": "no Basis of Allotment that adds up on cordeliacruises.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "KNACK PACKAGING LIMITED",
+   "prospectusDate": "2026-07-06",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "CSM Technologies Limited",
+   "prospectusDate": "2026-06-30",
+   "reason": "no Basis of Allotment that adds up on csm.tech",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Advit Jewels Limited",
+   "prospectusDate": "2026-06-29",
+   "reason": "no Basis of Allotment that adds up on rambhajo.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "TURTLEMINT FINTECH SOLUTIONS LIMITED",
+   "prospectusDate": "2026-06-24",
+   "reason": "no Basis of Allotment that adds up on turtlemint.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Hexagon Nutrition Limited",
+   "prospectusDate": "2026-06-10",
+   "reason": "no Basis of Allotment that adds up on hexagonnutrition.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "OnEMI Technology Solutions Limited",
+   "prospectusDate": "2026-05-06",
+   "reason": "refused: HTTP 403 from www.kissht.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Om Power Transmission Limited",
+   "prospectusDate": "2026-04-15",
+   "reason": "no Basis of Allotment that adds up on ompowertransmission.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Rajputana Stainless Limited",
+   "prospectusDate": "2026-04-08",
+   "reason": "no Basis of Allotment that adds up on rajputanastainless.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Central Mine Planning & Design Institute Limited",
+   "prospectusDate": "2026-04-02",
+   "reason": "refused: HTTP 403 from www.cmpdi.co.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Amir Chand Jagdish Kumar Exports Limited",
+   "prospectusDate": "2026-04-01",
+   "reason": "no Basis of Allotment that adds up on aeroplanerice.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Innovision Limited",
+   "prospectusDate": "2026-03-20",
+   "reason": "no Basis of Allotment that adds up on innovision.co.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "GSP CROP SCIENCE LIMITED",
+   "prospectusDate": "2026-03-18",
+   "reason": "no Basis of Allotment that adds up on gspcrop.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Clean Max Enviro Energy Solutions Limited",
+   "prospectusDate": "2026-02-25",
+   "reason": "no Basis of Allotment that adds up on cleanmax.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Aye Finance Limited",
+   "prospectusDate": "2026-02-12",
+   "reason": "refused: HTTP 403 from www.ayefin.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Fractal Analytics Ltd.",
+   "prospectusDate": "2026-02-11",
+   "reason": "no Basis of Allotment that adds up on fractal.ai",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Shadowfax Technologies Limited",
+   "prospectusDate": "2026-01-23",
+   "reason": "no Basis of Allotment that adds up on shadowfax.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Amagi Media Labs Limited",
+   "prospectusDate": "2026-01-19",
+   "reason": "no Basis of Allotment that adds up on amagi.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Bharat Coking Coal Limited",
+   "prospectusDate": "2026-01-14",
+   "reason": "no Basis of Allotment that adds up on bcclweb.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "ICICI Prudential Asset Management Company Limited",
+   "prospectusDate": "2025-12-17",
+   "reason": "no Basis of Allotment that adds up on icicipruamc.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "PARK MEDI WORLD LIMITED",
+   "prospectusDate": "2025-12-15",
+   "reason": "refused: robots.txt disallows https://www.parkhospital.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Nephrocare Health Services Limited",
+   "prospectusDate": "2025-12-15",
+   "reason": "no Basis of Allotment that adds up on nephroplus.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Wakefit Innovations Limited",
+   "prospectusDate": "2025-12-12",
+   "reason": "refused: HTTP 403 from www.wakefit.co",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "CORONA Remedies Limited",
+   "prospectusDate": "2025-12-11",
+   "reason": "no Basis of Allotment that adds up on coronaremedies.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Midwest Limited",
+   "prospectusDate": "2025-12-11",
+   "reason": "no Basis of Allotment that adds up on midwest.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Meesho Limited",
+   "prospectusDate": "2025-12-08",
+   "reason": "refused: HTTP 403 from www.meesho.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Aequs Limited",
+   "prospectusDate": "2025-12-08",
+   "reason": "no Basis of Allotment that adds up on aequs.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Lenskart Solutions Limited",
+   "prospectusDate": "2025-12-01",
+   "reason": "no Basis of Allotment that adds up on lenskart.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Sudeep Pharma Limited",
+   "prospectusDate": "2025-11-26",
+   "reason": "no Basis of Allotment that adds up on sudeeppharma.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Excelsoft Technologies Limited",
+   "prospectusDate": "2025-11-24",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Emmvee Photovoltaic Power Limited",
+   "prospectusDate": "2025-11-15",
+   "reason": "no Basis of Allotment that adds up on emmveepv.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Physicswallah Limited",
+   "prospectusDate": "2025-11-14",
+   "reason": "no Basis of Allotment that adds up on pw.live",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "M & B ENGINEERING LIMITED",
+   "prospectusDate": "2025-11-14",
+   "reason": "no Basis of Allotment that adds up on mbel.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Studds Accessories Limited",
+   "prospectusDate": "2025-11-12",
+   "reason": "no Basis of Allotment that adds up on studds.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Pine Labs Limited",
+   "prospectusDate": "2025-11-12",
+   "reason": "no Basis of Allotment that adds up on pinelabs.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Billionbrains Garage Ventures Limited",
+   "prospectusDate": "2025-11-08",
+   "reason": "no Basis of Allotment that adds up on groww.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Orkla India Limited",
+   "prospectusDate": "2025-10-31",
+   "reason": "no Basis of Allotment that adds up on orklaindia.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Euro Pratik Sales Limited",
+   "prospectusDate": "2025-10-28",
+   "reason": "close date not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Canara HSBC Life Insurance Company Limited",
+   "prospectusDate": "2025-10-16",
+   "reason": "refused: HTTP 403 from www.canarahsbclife.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "LG Electronics India Limited",
+   "prospectusDate": "2025-10-15",
+   "reason": "refused: HTTP 403 from www.lg.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Rubicon Research Limited",
+   "prospectusDate": "2025-10-15",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Canara Robeco Asset Management Company",
+   "prospectusDate": "2025-10-14",
+   "reason": "refused: HTTP 403 from www.canararobeco.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Tata Capital Limited",
+   "prospectusDate": "2025-10-09",
+   "reason": "no Basis of Allotment that adds up on tatacapital.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "WeWork India Management Limited",
+   "prospectusDate": "2025-10-07",
+   "reason": "no Basis of Allotment that adds up on wework.co.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Solarworld Energy Solutions Limited",
+   "prospectusDate": "2025-10-07",
+   "reason": "no Basis of Allotment that adds up on worldsolar.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Advance Agrolife Limited",
+   "prospectusDate": "2025-10-04",
+   "reason": "no Basis of Allotment that adds up on advanceagrolife.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Fabtech Technologies Limited",
+   "prospectusDate": "2025-10-03",
+   "reason": "no Basis of Allotment that adds up on fabtechnologies.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Glottis Limited",
+   "prospectusDate": "2025-10-03",
+   "reason": "no Basis of Allotment that adds up on glottislogistics.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "BMW Ventures Limited",
+   "prospectusDate": "2025-09-30",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Trualt Bioenergy Limited",
+   "prospectusDate": "2025-09-30",
+   "reason": "no Basis of Allotment that adds up on trualtbioenergy.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Seshaasai Technologies Limited",
+   "prospectusDate": "2025-09-26",
+   "reason": "no Basis of Allotment that adds up on seshaasai.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Ganesh Consumer Products Limited",
+   "prospectusDate": "2025-09-25",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Saatvik Green Energy Limited",
+   "prospectusDate": "2025-09-24",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "GK Energy Limited",
+   "prospectusDate": "2025-09-24",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Ivalue Infosolutions Limited",
+   "prospectusDate": "2025-09-23",
+   "reason": "no Basis of Allotment that adds up on ivaluegroup.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Airfloa Rail Technology Limited",
+   "prospectusDate": "2025-09-23",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Taurian MPS Limited",
+   "prospectusDate": "2025-09-23",
+   "reason": "no Basis of Allotment that adds up on taurianmps.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Gurunanak Agriculture India Limited",
+   "prospectusDate": "2025-09-19",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Brigade Hotel Ventures Limited",
+   "prospectusDate": "2025-09-16",
+   "reason": "no Basis of Allotment that adds up on bhvl.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Shringar House of Mangalsutra Limited",
+   "prospectusDate": "2025-09-16",
+   "reason": "no Basis of Allotment that adds up on shringar.ms",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Vikran Engineering Limited",
+   "prospectusDate": "2025-09-01",
+   "reason": "no Basis of Allotment that adds up on vikrangroup.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Patel Retail Limited",
+   "prospectusDate": "2025-08-25",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Vikram Solar Limited",
+   "prospectusDate": "2025-08-21",
+   "reason": "no Basis of Allotment that adds up on vikramsolar.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Regaal Resources Limited",
+   "prospectusDate": "2025-08-20",
+   "reason": "no Basis of Allotment that adds up on regaalresources.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Bluestone Jewellery and Lifestyle Limited-IPO",
+   "prospectusDate": "2025-08-14",
+   "reason": "no Basis of Allotment that adds up on bluestone.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "JSW Cement Limited",
+   "prospectusDate": "2025-08-12",
+   "reason": "no Basis of Allotment that adds up on jswcement.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "All Time Plastics Limited",
+   "prospectusDate": "2025-08-12",
+   "reason": "no Basis of Allotment that adds up on alltimeplastics.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Aditya Infotech Limited",
+   "prospectusDate": "2025-07-31",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Laxmi India Finance Limited",
+   "prospectusDate": "2025-07-31",
+   "reason": "no Basis of Allotment that adds up on lifc.co.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Shanti Gold International Limited",
+   "prospectusDate": "2025-07-29",
+   "reason": "no Basis of Allotment that adds up on shantigold.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Anthem Biosciences Limited",
+   "prospectusDate": "2025-07-18",
+   "reason": "no Basis of Allotment that adds up on anthembio.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Smartworks Coworking Spaces Limited",
+   "prospectusDate": "2025-07-14",
+   "reason": "no Basis of Allotment that adds up on smartworksoffice.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Travel Food Services Limited",
+   "prospectusDate": "2025-07-10",
+   "reason": "no Basis of Allotment that adds up on travelfoodservices.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Crizac Limited",
+   "prospectusDate": "2025-07-04",
+   "reason": "no Basis of Allotment that adds up on crizac.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Sambhv Steel Tubes Limited",
+   "prospectusDate": "2025-07-02",
+   "reason": "no Basis of Allotment that adds up on sambhv.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Kalpataru Limited",
+   "prospectusDate": "2025-07-01",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "HDB Financial Services Limited",
+   "prospectusDate": "2025-06-30",
+   "reason": "close date not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Ellenbarrie Industrial Gases Limited",
+   "prospectusDate": "2025-06-28",
+   "reason": "no Basis of Allotment that adds up on ellenbarrie.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Globe Civil Projects Limited",
+   "prospectusDate": "2025-06-27",
+   "reason": "no Basis of Allotment that adds up on globecivilprojects.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Arisinfra Solutions Limited",
+   "prospectusDate": "2025-06-23",
+   "reason": "no Basis of Allotment that adds up on arisinfra.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Oswal Pumps Limited",
+   "prospectusDate": "2025-06-18",
+   "reason": "no Basis of Allotment that adds up on oswalpumps.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Prostarm Info Systems Limited",
+   "prospectusDate": "2025-06-03",
+   "reason": "no Basis of Allotment that adds up on prostarm.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Schloss Bangalore Limited",
+   "prospectusDate": "2025-05-30",
+   "reason": "no Basis of Allotment that adds up on theleela.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "AEGIS VOPAK TERMINALS LIMITED",
+   "prospectusDate": "2025-05-28",
+   "reason": "no Basis of Allotment that adds up on aegisvopak.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Belrise Industries Limited",
+   "prospectusDate": "2025-05-23",
+   "reason": "no Basis of Allotment that adds up on belriseindustries.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Ather Energy Limited",
+   "prospectusDate": "2025-04-30",
+   "reason": "no Basis of Allotment that adds up on atherenergy.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Quality Power Electrical Equipments Limited",
+   "prospectusDate": "2025-02-20",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Hexaware Technologies IPO",
+   "prospectusDate": "2025-02-14",
+   "reason": "no Basis of Allotment that adds up on hexaware.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Ajax Engineering Limited",
+   "prospectusDate": "2025-02-13",
+   "reason": "no Basis of Allotment that adds up on ajax-engg.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Dr Agarwals Health Care Limited",
+   "prospectusDate": "2025-01-31",
+   "reason": "no Basis of Allotment that adds up on dragarwals.co.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Denta Water and Infra Solutions Limited",
+   "prospectusDate": "2025-01-29",
+   "reason": "no Basis of Allotment that adds up on denta.co.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Stallion India Fluorochemicals Limited",
+   "prospectusDate": "2025-01-22",
+   "reason": "no Basis of Allotment that adds up on stallionfluorochemicals.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Laxmi Dental Limited",
+   "prospectusDate": "2025-01-16",
+   "reason": "no Basis of Allotment that adds up on laxmidentallimited.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Standard Glass Lining Technology Limited",
+   "prospectusDate": "2025-01-10",
+   "reason": "no Basis of Allotment that adds up on standardglr.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Quadrant Future Tek Limited",
+   "prospectusDate": "2025-01-10",
+   "reason": "no Basis of Allotment that adds up on quadrantfuturetek.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Indo Farm Equipment Limited",
+   "prospectusDate": "2025-01-06",
+   "reason": "no Basis of Allotment that adds up on indofarm.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Unimech Aerospace and Manufacturing Limited - Corrigendum to",
+   "prospectusDate": "2025-01-01",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Senores Pharmaceuticals Limited - Corrigendum to the",
+   "prospectusDate": "2024-12-31",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Unimech Aerospace and Manufacturing Limited",
+   "prospectusDate": "2024-12-30",
+   "reason": "no Basis of Allotment that adds up on unimechaerospace.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "DAM Capital Advisors Limited - Corrigendum to",
+   "prospectusDate": "2024-12-27",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "DAM Capital Advisors Limited",
+   "prospectusDate": "2024-12-27",
+   "reason": "no Basis of Allotment that adds up on damcapital.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Carraro India Limited",
+   "prospectusDate": "2024-12-26",
+   "reason": "no Basis of Allotment that adds up on carraroindia.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Senores Pharmaceuticals Limited",
+   "prospectusDate": "2024-12-26",
+   "reason": "no company website on the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Concord Enviro Systems Limited",
+   "prospectusDate": "2024-12-24",
+   "reason": "no Basis of Allotment that adds up on concordenviro.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Transrail Lighting Limited",
+   "prospectusDate": "2024-12-24",
+   "reason": "no Basis of Allotment that adds up on transrail.in",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Ventive Hospitality Limited",
+   "prospectusDate": "2024-12-24",
+   "reason": "no Basis of Allotment that adds up on ventivehospitality.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Sanathan Textiles Limited",
+   "prospectusDate": "2024-12-24",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Mamata Machinery Limited",
+   "prospectusDate": "2024-12-24",
+   "reason": "no Basis of Allotment that adds up on mamata.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "International Gemmological Institute (India) Limited",
+   "prospectusDate": "2024-12-19",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Inventurus Knowledge Solutions Limited",
+   "prospectusDate": "2024-12-18",
+   "reason": "no Basis of Allotment that adds up on ikshealth.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "ONE MOBIKWIK SYSTEMS LIMITED",
+   "prospectusDate": "2024-12-16",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  },
+  {
+   "name": "Sai Life Sciences Limited",
+   "prospectusDate": "2024-12-13",
+   "reason": "no Basis of Allotment that adds up on sailife.com",
+   "final": false,
+   "tries": 1
+  },
+  {
+   "name": "Vishal Mega Mart",
+   "prospectusDate": "2024-12-13",
+   "reason": "issue price not read from the Prospectus cover",
+   "final": true,
+   "tries": 1
+  }
+ ],
+ "complete": true
+}

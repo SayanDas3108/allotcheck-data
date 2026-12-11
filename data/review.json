@@ -54,6 +54,36 @@
   "reason": "heading found in the document, content not read"
  },
  {
+  "slug": "integris-medtech",
+  "name": "Integris Medtech Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "integris-medtech",
+  "name": "Integris Medtech Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "integris-medtech",
+  "name": "Integris Medtech Limited",
+  "section": "issue",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "jio-platforms",
+  "name": "Jio Platforms Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "jio-platforms",
+  "name": "Jio Platforms Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
   "slug": "jio-platforms",
   "name": "Jio Platforms Limited",
   "section": "shareholderQuota",
@@ -62,8 +92,50 @@
  {
   "slug": "mahanadi-coalfields",
   "name": "Mahanadi Coalfields Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "mahanadi-coalfields",
+  "name": "Mahanadi Coalfields Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "mahanadi-coalfields",
+  "name": "Mahanadi Coalfields Limited",
   "section": "shareholderQuota",
   "reason": "parent company or eligibility date missing"
+ },
+ {
+  "slug": "matangi-rubber",
+  "name": "Matangi Rubber Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "mehta-hitech-industries",
+  "name": "Mehta Hitech Industries Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "mehta-hitech-industries",
+  "name": "Mehta Hitech Industries Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "monomark-engineering-india",
+  "name": "Monomark Engineering (India) Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "monomark-engineering-india",
+  "name": "Monomark Engineering (India) Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
  },
  {
   "slug": "monomark-engineering-india",

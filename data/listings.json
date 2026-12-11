@@ -1,3 +1,23 @@
 {
- "listings": []
+ "listings": [
+  {
+   "name": "Matangi Rubber Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-08",
+   "issuePrice": 172.0,
+   "listingOpen": 173.0,
+   "dayHigh": 181.6,
+   "dayLow": 164.35,
+   "overall": 216.06,
+   "retail": 116.26,
+   "qib": 165.53,
+   "nii": 529.67,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261208_F_0000.CSV",
+    "subscription": "https://matangirubber.com/wp-content/uploads/2026/12/Basis-of-Allotment-.pdf",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796714004462.pdf",
+    "site": "matangirubber.com"
+   }
+  }
+ ]
 }

@@ -256,7 +256,7 @@ class ListingsAndApplicationsTest(unittest.TestCase):
         from allotdata.store import Invalid, _applications
         a = _applications({"source": "Basis of Allotment (MUFG Intime), BSE notice", "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/1/1.pdf",
                            "rows": [{"category": "Retail", "applied": "1234567", "valid": 1200000, "ratio": "1 : 5"}, {"category": "sNII"}]})
-        self.assertEqual(a["rows"], [{"category": "Retail", "applied": 1234567, "valid": 1200000, "uniquePans": None, "ratio": "1 : 5"}])
+        self.assertEqual(a["rows"], [{"category": "Retail", "applied": 1234567, "valid": 1200000, "uniquePans": None, "ratio": "1 : 5", "reserved": None}])
         with self.assertRaises(Invalid):
             _applications({"rows": [{"category": "Retail", "applied": 5}]})                       # no source
         with self.assertRaises(Invalid):

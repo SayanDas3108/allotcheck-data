@@ -43,7 +43,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data public
           git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ)" || echo "nothing changed"
-          git pull --rebase && git push
+          # data/ and public/ are rebuilt on every run, so this run's output wins a conflict (-X theirs = our commit)
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 10; done
       - name: needs-review issues
         env:
           GH_TOKEN: ${{ github.token }}

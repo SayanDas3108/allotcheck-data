@@ -2,7 +2,7 @@ name: health
 # Fails if the published JSON is older than 12 h or the last fetch failed (GitHub e-mails the repo owner).
 on:
   schedule:
-    - cron: "45 */3 * * *"
+    - cron: "50 */3 * * *"
   workflow_dispatch:
 jobs:
   health:

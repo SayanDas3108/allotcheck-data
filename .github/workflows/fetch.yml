@@ -3,7 +3,7 @@ name: fetch
 # keeps GitHub from pausing the schedule. Cloudflare Pages deploys each commit; GitHub Pages is deployed here as backup.
 on:
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "23 */6 * * *"
   workflow_dispatch:
     inputs:
       backfill_days:

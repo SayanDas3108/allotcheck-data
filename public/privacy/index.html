@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AllotCheck privacy policy</title>
+<style>
+ body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; color: #1b1c1e; background: #fff; }
+ h1 { font-size: 1.6rem; margin: 0 0 4px; } h2 { font-size: 1.2rem; margin-top: 2rem; }
+ table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .95rem; }
+ th, td { border: 1px solid #d0d3d8; padding: 8px; text-align: left; vertical-align: top; } th { background: #f2f4f7; }
+ li { margin: 6px 0; }
+ @media (prefers-color-scheme: dark) { body { color: #e3e3e6; background: #121316; } th { background: #1f2125; } th, td { border-color: #3a3d43; } }
+</style>
+</head>
+<body>
+<h1>AllotCheck privacy policy</h1>
+<p>Last updated: 12 December 2026</p>
+<p>AllotCheck helps you check IPO allotment status for several PANs and follow public IPO information. It is built so that your personal data stays on your phone.</p>
+<h2>What the app stores, and where</h2>
+<table><thead><tr><th>Data</th><th>Where it is kept</th><th>Who can see it</th></tr></thead><tbody><tr><td>PANs, the nicknames and relations you give them, and an optional demat (DP / client) ID</td><td>On your phone only, in the app's private storage. PANs and demat IDs are encrypted with a key held in your phone's secure hardware (Android Keystore).</td><td>Only you, on this phone</td></tr><tr><td>Your watchlist, applications (category, lots, amount), allotment results and history</td><td>On your phone only, in the app's private storage</td><td>Only you, on this phone</td></tr><tr><td>Public IPO information (dates, prices, subscription, company details)</td><td>Cached on your phone</td><td>Public data</td></tr></tbody></table>
+<p>Phone backups are turned off for this app, so this data is not copied to cloud backups. Uninstalling the app or using <strong>Settings → Delete all data</strong> removes it.</p>
+<h2>What leaves your phone</h2>
+<ul><li><strong>Allotment checks.</strong> When you tap Check, the app opens the official allotment page of the registrar (KFin Technologies or MUFG Intime) or BSE in a browser view and fills in the PAN you chose, the same as if you typed it yourself. The PAN goes only to that official site. The app fills a PAN only on these exact sites: ipostatus.kfintech.com, in.mpms.mufg.com and www.bseindia.com. If a page redirects anywhere else, the app stops.</li><li><strong>Auto-check allotment (off unless you turn it on).</strong> In Settings you can let the phone check the PANs that applied once an IPO's allotment is out. It opens the same official registrar page (KFin Technologies or MUFG Intime) in the background, on your phone, and fills the PAN exactly as a manual check does, with the same site rules. If the page needs a captcha, it doesn't try: you get a "Tap to check" notification instead.</li><li><strong>Captchas</strong> are typed by you. The app never solves or sends captchas anywhere.</li><li><strong>Public IPO data</strong> is read from BSE's and NSE's public web pages (www.bseindia.com, www.nseindia.in), the same way your browser would load them. No personal data is sent.</li><li><strong>IPO details file.</strong> Company details taken from offer documents (financials, objects of the issue, registrar, lead managers, logos) are downloaded as one public file from the AllotCheck data page (allotcheck-data.pages.dev on Cloudflare Pages, or the copy on GitHub Pages), at most once an hour. It is a plain download with no PAN, identifier or other personal data in it. Like any website, Cloudflare or GitHub may log the IP address of the download.</li><li><strong>Open on the registrar's site.</strong> If a registrar's page can't be used inside the app, you can open it in your own browser. The app then copies the PAN you picked to the clipboard so you can paste it, and clears the clipboard after 60 seconds. Nothing is filled in automatically there.</li><li><strong>Sharing and export.</strong> Results you share (text or image) and the results file from <strong>Settings → Export my results (CSV)</strong> contain nicknames only, never PANs. The file is saved where you choose.</li></ul>
+<h2>What the app does not do</h2>
+<ul><li>No account, no sign-up, no server of ours. We never receive your PANs or results.</li><li>No analytics, advertising or tracking SDKs. No push-notification service: alerts are created on your phone.</li><li>No access to your SMS. If you share a message into the app, it is read once on your phone to find the allotment result; the message itself is not stored.</li><li>No sale or sharing of data with anyone.</li></ul>
+<h2>Permissions</h2>
+<table><thead><tr><th>Permission</th><th>Why</th></tr></thead><tbody><tr><td>Internet</td><td>To open the registrar and BSE pages and download the public IPO details file</td></tr><tr><td>Notifications (Android 13+)</td><td>To show alerts you turn on, for IPOs you watch or applied to</td></tr><tr><td>Network state, wake lock, run at startup, foreground service</td><td>Added by Android's WorkManager library so the background refresh can run when a network is available and survive a restart. It runs only while you watch or applied to an IPO</td></tr></tbody></table>
+<h2>Not investment advice</h2>
+<p>AllotCheck shows public information and your own records. It does not recommend buying or selling anything. It is not affiliated with BSE, NSE, SEBI, KFin Technologies, MUFG Intime or any bank or broker.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: use the contact email on the app's Google Play listing.</p>
+</body>
+</html>

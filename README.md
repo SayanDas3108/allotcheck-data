@@ -10,6 +10,8 @@ Not investment advice.
 | `/v1/history.json` | Listed IPOs: official issue price, BSE listing-day open/high/low, final subscription, with source links |
 | `/status.json` | Last run: time, ok, each source's state, counts, needs-review count |
 
+The app's privacy policy is `public/privacy/index.html` (https://allotcheck-data.pages.dev/privacy), built from the app repo's `docs/PRIVACY.md` by `tools/privacy_page.py`; the fetcher never touches it.
+
 Served by **Cloudflare Pages** (deploys each commit, output folder `public`) with **GitHub Pages** as backup. The app
 tries Cloudflare → GitHub Pages → its own cache.
 
@@ -39,7 +41,7 @@ only, no private APIs, no getting round bot protection, never a guessed number.
 |---|---|---|
 | `fetch.yml` | every 6 h, manual (`backfill_days` input for history) | `fetch.py` failed (data is still committed) |
 | `health.yml` | every 3 h | `status.json` older than 12 h or the last run failed (repo copy, GitHub Pages, and Cloudflare if the repo variable `CF_PAGES_URL` is set) |
-| `keepalive.yml` | weekly | the fetch schedule is not active (it re-enables it) or had no success in 24 h |
+| `keepalive.yml` | daily | the fetch schedule is not active (it re-enables it) or had no success in 24 h |
 | `tests.yml` | push / PR | unit tests fail |
 
 ## Local

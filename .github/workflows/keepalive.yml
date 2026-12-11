@@ -1,9 +1,9 @@
 name: keepalive
-# Weekly: the fetch schedule must be active and must have succeeded in the last 24 h. If GitHub disabled it, turn it
+# Daily: the fetch schedule must be active and must have succeeded in the last 24 h. If GitHub disabled it, turn it
 # back on and fail loudly so the owner is e-mailed.
 on:
   schedule:
-    - cron: "30 4 * * 1"
+    - cron: "35 4 * * *"
   workflow_dispatch:
 permissions:
   actions: write

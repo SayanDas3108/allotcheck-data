@@ -59,3 +59,19 @@ class BoaTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BoaLotAndReservedTest(unittest.TestCase):
+    def test_minimum_bid_and_reserved_shares(self):
+        for name, lot, retail in (("boa_iks_2024-12.txt", 11, 18_73_050), ("boa_matangi_2026-12.txt", 87, 25_46_946),
+                                  ("boa_integris_2026-12.txt", 31, 23_52_225)):
+            t = fixture(name)
+            self.assertEqual(boa.minimum_bid(t), lot, name)
+            self.assertEqual({r["category"]: r for r in boa.parse(t)}["Retail"]["reserved"], retail, name)
+
+    def test_matangi_winners_match_the_published_successful_applicants(self):
+        # 25,46,946 retail shares ÷ 87-share minimum bid = 29,275 = "to 29275 successful applicants" in the same notice
+        t = fixture("boa_matangi_2026-12.txt")
+        retail = {r["category"]: r for r in boa.parse(t)}["Retail"]
+        self.assertEqual(retail["reserved"] // boa.minimum_bid(t), 29275)
+        self.assertIn("29275 successful applicants", " ".join(t.split()))

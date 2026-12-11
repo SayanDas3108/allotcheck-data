@@ -209,6 +209,8 @@ def _applications(v, extra=()):
                 raise Invalid(f"applications[{i}].{f}: whole numbers only")
             row[f] = None if n is None else int(n)
         row["ratio"] = _str(r.get("ratio"), f"applications[{i}].ratio", 80)
+        n = _num(r.get("reserved"), f"applications[{i}].reserved", 1, 1e11)   # shares reserved (BoA, per Prospectus)
+        row["reserved"] = None if n is None else int(n)
         if any(row[f] is not None for f in ("applied", "valid", "uniquePans", "ratio")):
             rows.append(row)
     if not rows:
@@ -216,7 +218,8 @@ def _applications(v, extra=()):
     source = _str(v.get("source"), "applications.source", 200)
     if not source:
         raise Invalid("applications.source: name the official document the counts come from")
-    return {"source": source, "url": _official(v.get("url"), "applications.url", extra),
+    lot = _num(v.get("lot"), "applications.lot", 1, 1e7)
+    return {"source": source, "url": _official(v.get("url"), "applications.url", extra), "lot": None if lot is None else int(lot),
             "asOf": _str(v.get("asOf"), "applications.asOf", 40), "rows": rows}
 
 

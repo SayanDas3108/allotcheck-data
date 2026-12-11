@@ -139,7 +139,27 @@ def parse(text):
     parts = [r for r in rows if r["category"] != "Total"]
     if not total or not parts or sum(r["applied"] for r in parts) != total["applied"]:
         return None               # no total, or the table did not add up: misread, publish nothing
-    return [{k: v for k, v in r.items() if k in ("category", "applied", "valid", "ratio")} for r in rows if r["category"] != "Anchor"]
+    return [{k: v for k, v in r.items() if k in ("category", "applied", "valid", "ratio", "reserved") and v is not None}
+            for r in rows if r["category"] != "Anchor"]
+
+
+def minimum_bid(text):
+    """Shares in the smallest retail bid (= one lot): the first category row of the complete retail table, whose
+    ratio row's "No. of Equity Shares Allotted per Bidder" repeats it. None unless both agree."""
+    for m in _SECTION.finditer(text):
+        if not re.search(r"retail", m.group(1), re.I):
+            continue
+        body = text[m.end():m.end() + 4000]
+        first = _RATIO.search(body)
+        if not first:
+            return None
+        row = NUM.findall(body[max(0, first.start() - 300):first.start()])
+        # [... , category shares, applications, %, shares applied, %, shares allotted per bidder] before the ratio
+        nums = [int(x.replace(",", "")) for x in row]
+        if len(nums) >= 2 and nums[-1] > 0 and nums[-1] in nums[:-1]:
+            return nums[-1]
+        return None
+    return None
 
 
 def subscription(text):

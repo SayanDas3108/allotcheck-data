@@ -342,7 +342,7 @@ class Run:
                 rows = boa.parse(text)
                 if rows:
                     rec["applications"] = {"source": f"Basis of Allotment (registrar to the issue), {where}", "url": url,
-                                           "asOf": now_iso()[:10], "rows": rows}
+                                           "asOf": now_iso()[:10], "rows": rows, "lot": boa.minimum_bid(text)}
                     sub = boa.subscription(text)
                     if sub:
                         rec["boaSubscription"] = sub

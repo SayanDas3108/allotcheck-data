@@ -458,13 +458,17 @@ class Run:
                     skip(row, "no company website on the Prospectus cover")
                     continue
                 sub = boa_url = None
-                for url in company.find_boa(self.client, site, domain, self.log):
+                found = company.find_boa(self.client, site, domain, self.log)
+                if not found:
+                    skip(row, f"no Basis of Allotment link on {domain}", final=False)
+                    continue
+                for url in found:
                     text = "\n".join(_pages(self.client.get(url, ttl=365 * 86400, binary=True)))
                     if company.mentions(text, row["company"]) and boa.subscription(text):
                         sub, boa_url = boa.subscription(text), url
                         break
                 if not sub:
-                    skip(row, f"no Basis of Allotment that adds up on {domain}", final=False)
+                    skip(row, f"Basis of Allotment on {domain} not read or doesn't add up", final=False)
                     continue
                 listing, why = self._boa_listing(row["company"], price, close, sub,
                                                  {"subscription": boa_url, "issuePrice": pdf_url, "site": domain})

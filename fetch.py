@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import bhav, boa, bse, checks, company, quota, rhp, sebi  # noqa: E402
+from allotdata import bhav, boa, bse, checks, company, quota, radar, rhp, sebi  # noqa: E402
 from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, PoliteClient  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
@@ -38,6 +38,7 @@ PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "ob
 # rest (only after a large backlog) is first in line next run. The run's own timeout is 340 minutes.
 RHP_BUDGET_S = 60 * 60
 MAX_DATES_PER_RUN = 30
+RADAR_BUDGET_S = 20 * 60
 PREFILL_VERSION = 4   # bump when an RHP parser is fixed: records read by an older version are read again
 MAX_PROSPECTUS_PER_RUN = 10
 MAX_BOA_PER_RUN = 12
@@ -117,6 +118,42 @@ class Run:
             self._save(rec)
         self.source("sebi", True, f"{len(rows)} filings read, {new} new IPOs")
 
+    # ---------- Shareholder quota radar (F3): DRHPs on SEBI's list ----------
+    def quota_radar(self, budget_s=RADAR_BUDGET_S, clock=time.monotonic):
+        """Reads new DRHPs from the first page of SEBI's DRHP list (plus any backlog), keeps the ones with a
+        shareholders' reservation in data/quota_radar.json, and publishes public/v1/quota_radar.json with each
+        entry's stage from our RHP records. One DRHP is read once."""
+        path = os.path.join(HERE, "data", "quota_radar.json")
+        st = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {"seen": {}, "backlog": []}
+        try:
+            rows = radar.parse_drhp_listing(self.client.get(radar.DRHP_URL, ttl=3 * 3600))
+        except Blocked as e:
+            self.source("sebi_drhp", False, str(e))
+            rows = []
+        todo = [r for r in rows + st.get("backlog", []) if r["kind"] == "DRHP" and r["url"] not in st["seen"]]
+        start, read = clock(), 0
+        for row in todo:
+            if clock() - start > budget_s:
+                break
+            try:
+                pdf_url = sebi.parse_filing_pdf(self.client.get(row["url"], ttl=30 * 86400))
+                hit = radar.parse(_pages(self.client.get(pdf_url, ttl=365 * 86400, binary=True))) if pdf_url else None
+            except Blocked as e:
+                self.log(f"DRHP refused: {e}")
+                break
+            except Exception as e:  # noqa: BLE001 - one bad PDF must not stop the run
+                self.log(f"DRHP unreadable for {row['company']}: {type(e).__name__}: {e}")
+                hit = None
+            st["seen"][row["url"]] = {**row, "pdf": pdf_url, "quota": hit}
+            read += 1
+            if hit:
+                self.log(f"Shareholder quota in DRHP: {row['company']} (parent {hit.get('parent')})")
+        st["backlog"] = [r for r in st.get("backlog", []) if r["url"] not in st["seen"]]
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(st, f, ensure_ascii=False, indent=1)
+        n = radar.publish(st, self.store, os.path.join(HERE, "public", "v1", "quota_radar.json"))
+        self.source("sebi_drhp", True, f"{read} DRHPs read, {len(todo) - read} left, {n} issues with a shareholder quota")
+
     def _save(self, rec):
         try:
             return self.store.save(rec)
@@ -161,6 +198,10 @@ class Run:
             rec["risks"] = [checks.tidy_point(p) for p in rec.get("risks") or []][:8]
             q = quota.parse(pages)
             if q:
+                rd = radar.parse(pages) or {}
+                q["parent"] = q.get("parent") or rd.get("parent")
+                for k in ("parentListing", "eligibility", "eligibilityPage"):
+                    q[k] = rd.get(k)
                 rec["shareholderQuota"] = q
             res = checks.run(rec)
             rv = rec.setdefault("review", {})
@@ -588,7 +629,7 @@ def main():
     store = Store(HERE)
     run = Run(store, PoliteClient(os.path.join(HERE, ".cache")))
     failed = False
-    for step in (run.sebi_rhps, run.cover_dates, run.prefill, run.prospectus_prices):
+    for step in (run.sebi_rhps, run.cover_dates, run.prefill, run.prospectus_prices, run.quota_radar):
         try:
             step()
         except Exception as e:  # noqa: BLE001 - log and carry on with the other steps

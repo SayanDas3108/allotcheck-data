@@ -315,7 +315,10 @@ def _quota(v):
         raise Invalid("shareholderQuota.recordDate: YYYY-MM-DD")
     return {"parent": _str(v.get("parent"), "shareholderQuota.parent", 120), "recordDate": d,
             "sizeCr": _num(v.get("sizeCr"), "shareholderQuota.sizeCr", 0, 1e6),
-            "maxBidRupees": _num(v.get("maxBidRupees"), "shareholderQuota.maxBidRupees", 0, 1e7)}
+            "maxBidRupees": _num(v.get("maxBidRupees"), "shareholderQuota.maxBidRupees", 0, 1e7),
+            "parentListing": [x for x in (v.get("parentListing") or []) if x in ("BSE", "NSE")],
+            "eligibility": _str(v.get("eligibility"), "shareholderQuota.eligibility", 800),
+            "eligibilityPage": None if v.get("eligibilityPage") is None else int(_num(v.get("eligibilityPage"), "shareholderQuota.eligibilityPage", 1, 5000))}
 
 
 def _contact(v, field, address=False):

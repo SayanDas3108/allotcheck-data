@@ -1,0 +1,109 @@
+{
+ "seen": {
+  "https://www.sebi.gov.in/filings/public-issues/dec-2026/maharashtra-state-electricity-distribution-company-limited-drhp_83102.html": {
+   "date": "2026-12-02",
+   "company": "Maharashtra State Electricity Distribution Company Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/maharashtra-state-electricity-distribution-company-limited-drhp_83102.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796293101877.pdf",
+   "quota": null
+  },
+  "https://www.sebi.gov.in/filings/public-issues/dec-2026/meganet-technologies-global-limited-drhp_82612.html": {
+   "date": "2026-12-02",
+   "company": "Meganet Technologies Global Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/meganet-technologies-global-limited-drhp_82612.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796205692517.pdf",
+   "quota": null
+  },
+  "https://www.sebi.gov.in/filings/public-issues/nov-2026/nlc-india-renewables-limited-drhp_97166.html": {
+   "date": "2026-11-25",
+   "company": "NLC India Renewables Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/nlc-india-renewables-limited-drhp_97166.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795590337595.pdf",
+   "quota": {
+    "parent": "NLC India Limited",
+    "parentListing": [
+     "BSE",
+     "NSE"
+    ],
+    "sizeCr": null,
+    "eligibility": "Eligible Shareholders: Individuals and HUFs who are public equity shareholders of our Corporate Promoter, excluding such other persons not eligible to invest in the Offer under applicable laws, rules, regulations and guidelines and any depository receipt holder of our Corporate Promoter, as on the date of the Red Herring Prospectus",
+    "eligibilityPage": 11
+   }
+  },
+  "https://www.sebi.gov.in/filings/public-issues/nov-2026/il-jin-electronics-india-limited-drhp_105795.html": {
+   "date": "2026-11-17",
+   "company": "IL JIN ELECTRONICS (INDIA) LIMITED",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/il-jin-electronics-india-limited-drhp_105795.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794907751564.pdf",
+   "quota": {
+    "parent": null,
+    "parentListing": [],
+    "sizeCr": null,
+    "eligibility": null,
+    "eligibilityPage": null
+   }
+  },
+  "https://www.sebi.gov.in/filings/public-issues/nov-2026/sitaram-denims-india-ltd-drhp_105736.html": {
+   "date": "2026-11-13",
+   "company": "Sitaram Denims India Ltd",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/sitaram-denims-india-ltd-drhp_105736.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794550086662.pdf",
+   "quota": null
+  },
+  "https://www.sebi.gov.in/filings/public-issues/nov-2026/hindustan-coca-cola-holdings-limited-drhp_105729.html": {
+   "date": "2026-11-12",
+   "company": "Hindustan Coca-Cola Holdings Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/hindustan-coca-cola-holdings-limited-drhp_105729.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794477903359.pdf",
+   "quota": null
+  },
+  "https://www.sebi.gov.in/filings/public-issues/nov-2026/snva-traveltech-limited-udrhp_105682.html": {
+   "date": "2026-11-09",
+   "company": "SNVA Traveltech Limited – U",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/snva-traveltech-limited-udrhp_105682.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794204125428.pdf",
+   "quota": null
+  },
+  "https://www.sebi.gov.in/filings/public-issues/nov-2026/south-eastern-coalfields-limited-drhp_105620.html": {
+   "date": "2026-11-04",
+   "company": "South Eastern Coalfields Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/south-eastern-coalfields-limited-drhp_105620.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793877677653.pdf",
+   "quota": {
+    "parent": "Coal India Limited",
+    "parentListing": [
+     "BSE",
+     "NSE"
+    ],
+    "sizeCr": null,
+    "eligibility": "Eligible Shareholders: Individuals and HUFs who are public equity shareholders of our Corporate Promoter, excluding such other persons not eligible to invest in the Offer under applicable laws, rules, regulations and guidelines and any depository receipt holder of our Corporate Promoter, as on the date of the Red Herring Prospectus",
+    "eligibilityPage": 11
+   }
+  },
+  "https://www.sebi.gov.in/filings/public-issues/oct-2026/gamp-services-limited-drhp_105424.html": {
+   "date": "2026-10-21",
+   "company": "GAMP Services Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/gamp-services-limited-drhp_105424.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793678977908.pdf",
+   "quota": null
+  },
+  "https://www.sebi.gov.in/filings/public-issues/oct-2026/hunger-pangs-limited-drhp_105347.html": {
+   "date": "2026-10-21",
+   "company": "Hunger Pangs Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/hunger-pangs-limited-drhp_105347.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792579400603.pdf",
+   "quota": null
+  }
+ },
+ "backlog": []
+}

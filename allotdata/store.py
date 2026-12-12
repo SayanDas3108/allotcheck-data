@@ -463,6 +463,13 @@ class Store:
         if os.path.exists(src_rules):
             with open(os.path.join(v1, "rules.json"), "w", encoding="utf-8") as f:
                 json.dump(validate_rules(_load(src_rules)), f, ensure_ascii=False, separators=(",", ":"))
+        # Registrar page selectors for the app, signed with Ed25519 (tools/sign_adapters.py): copied byte for byte,
+        # because the signature covers the exact bytes. Unsigned files are never published.
+        src_ad = os.path.join(self.root, "adapters", "adapters.json")
+        if os.path.exists(src_ad) and os.path.exists(src_ad + ".sig"):
+            for name in ("adapters.json", "adapters.json.sig"):
+                with open(os.path.join(self.root, "adapters", name), "rb") as fi, open(os.path.join(v1, name), "wb") as fo:
+                    fo.write(fi.read())
         with open(os.path.join(v1, "history.json"), "w", encoding="utf-8") as f:
             json.dump({"schema": SCHEMA, "generated": doc["generated"], "listings": self.listings()}, f, ensure_ascii=False, separators=(",", ":"))
         st = dict(status or self.read_status())

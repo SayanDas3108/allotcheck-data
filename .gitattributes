@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.pdf binary
+adapters/adapters.json -text
+adapters/adapters.json.sig -text

@@ -1,0 +1,30 @@
+name: adapter-health
+# Once a day: load each registrar's allotment page WITHOUT any PAN and check that the IPO list and the selectors the app
+# needs are still there (tools/adapter_health.py). Pages GitHub can't reach are left to the phone; a page that loads but
+# changed opens a needs-review issue ("Adapter: <CODE> · needs review").
+on:
+  schedule:
+    - cron: "40 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - name: Check the pages (no PAN)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/adapter_health.py --issues
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adapter-health
+          path: data/adapter_health.json

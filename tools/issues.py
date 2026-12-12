@@ -36,6 +36,7 @@ def main(path):
         by_ipo.setdefault(i["name"], []).append(i)
     want = {title(n): (n, its) for n, its in by_ipo.items()}
     have = {}
+    open_issues = [i for i in open_issues if not i["title"].startswith("Adapter: ")]   # tools/adapter_health.py owns those
     for i in open_issues:
         if i["title"].endswith(SUFFIX) and i["title"] not in have:
             have[i["title"]] = i

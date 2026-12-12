@@ -33,10 +33,16 @@
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795583808041.pdf",
   "bse": null,
   "shareholderQuota": {
-    "parent": null,
+    "parent": "Coal India Limited",
     "recordDate": "2026-11-13",
     "sizeCr": null,
-    "maxBidRupees": null
+    "maxBidRupees": null,
+    "parentListing": [
+      "BSE",
+      "NSE"
+    ],
+    "eligibility": "Eligible Shareholders: Individuals and HUFs who are public equity shareholders of our Corporate Promoter, excluding such other persons not eligible to invest in the Offer under applicable laws, rules, regulations and guidelines and any depository receipt holder of our Corporate Promoter, as on the date of this Red Herring Prospectus",
+    "eligibilityPage": 10
   },
   "company": {
     "address": "Jagruti Vihar, Burla, Sambalpur 768020, Odisha, India",
@@ -107,7 +113,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:53:34Z",
+    "prefilledAt": "2026-12-12T21:41:28Z",
     "checks": {
       "financials": "none found",
       "objects": "none found",
@@ -115,9 +121,9 @@
       "reservation": null,
       "strengths": "none found",
       "risks": null,
-      "shareholderQuota": "parent company or eligibility date missing"
+      "shareholderQuota": null
     },
-    "failedSince": "2026-12-11T07:37:51Z",
+    "failedSince": null,
     "prefillVersion": 4,
     "boaSearchedAt": "2026-12-12T05:44:23Z",
     "boaSearches": 2,
@@ -133,5 +139,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-12T14:53:38Z"
+  "updated": "2026-12-12T21:41:36Z"
 }

@@ -90,12 +90,6 @@
   "reason": "heading found in the document, content not read"
  },
  {
-  "slug": "jio-platforms",
-  "name": "Jio Platforms Limited",
-  "section": "shareholderQuota",
-  "reason": "parent company or eligibility date missing"
- },
- {
   "slug": "mahanadi-coalfields",
   "name": "Mahanadi Coalfields Limited",
   "section": "financials",
@@ -106,12 +100,6 @@
   "name": "Mahanadi Coalfields Limited",
   "section": "objects",
   "reason": "heading found in the document, content not read"
- },
- {
-  "slug": "mahanadi-coalfields",
-  "name": "Mahanadi Coalfields Limited",
-  "section": "shareholderQuota",
-  "reason": "parent company or eligibility date missing"
  },
  {
   "slug": "matangi-rubber",

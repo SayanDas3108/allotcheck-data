@@ -36,10 +36,16 @@
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793005577827.pdf",
   "bse": null,
   "shareholderQuota": {
-    "parent": null,
+    "parent": "Reliance Industries Limited",
     "recordDate": "2026-10-14",
     "sizeCr": 2500.0,
-    "maxBidRupees": 200000.0
+    "maxBidRupees": 200000.0,
+    "parentListing": [
+      "BSE",
+      "NSE"
+    ],
+    "eligibility": "Eligible RIL Shareholder(s): Individuals and HUFs (directly or in the name of karta) who are the public equity shareholders of the Promoter, Reliance Industries Limited (excluding such persons who are not eligible to invest in the Issue under applicable laws, rules, regulations and guidelines), as on the date of the filing of this Red Herring Prospectus",
+    "eligibilityPage": 12
   },
   "company": {
     "address": "Office-101, Saffron, Nr. Centre Point, Panchwati 5 Rasta, Ambawadi, Ahmedabad 380 006, Gujarat, India",
@@ -79,7 +85,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:53:37Z",
+    "prefilledAt": "2026-12-12T21:41:31Z",
     "checks": {
       "financials": "none found",
       "objects": "none found",
@@ -87,9 +93,9 @@
       "reservation": "none found",
       "strengths": "none found",
       "risks": "none found",
-      "shareholderQuota": "parent company or eligibility date missing"
+      "shareholderQuota": null
     },
-    "failedSince": "2026-12-11T07:36:58Z",
+    "failedSince": null,
     "prefillVersion": 4,
     "present": [
       "financials",
@@ -105,5 +111,5 @@
     "boaSearches": 2
   },
   "notes": null,
-  "updated": "2026-12-12T14:53:38Z"
+  "updated": "2026-12-12T21:41:36Z"
 }

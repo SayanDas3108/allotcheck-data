@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "note": "Selectors for registrars' official allotment pages, read by the AllotCheck app's engine.js. Never hosts or URLs: the app's PAN allow-list is compiled in. Edit, then run tools/sign_adapters.py.",
+  "updated": "2026-12-12",
+  "specs": {
+    "SKYLINE": {"company": "select#company", "companyNavigates": true, "pan": "input#pan", "submit": "form#display_application button[type=submit]", "submitNavigates": true},
+    "PURVA": {"company": "select#company_id", "pan": "input[name=panNumber]", "submit": "form#ipo-query button[type=submit]", "submitNavigates": true},
+    "CAMEO": {"company": "select#drpCompany", "panSelect": "select#ddlUserTypes", "panOption": "PAN", "pan": "input#txtfolio", "captcha": "input#txt_phy_captcha", "submit": "input#btngenerate", "submitNavigates": true},
+    "MAASHITLA": {"company": "select#company", "panRadioLabel": "^PAN$", "pan": "input#identifier"}
+  }
+}

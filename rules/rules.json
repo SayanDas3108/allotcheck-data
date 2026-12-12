@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "verified": "2026-12-12",
-  "note": "Investor rules shown in the AllotCheck Apply helper. Each value is copied from the official document linked with it and checked on the 'verified' date. Change a value only together with its source.",
+  "note": "Investor rules shown in the AllotCheck \"Before you apply\" card. Each value is copied from the official document linked with it and checked on the 'verified' date. Change a value only together with its source.",
   "rules": {
     "retailMaxInr": {
       "value": 200000,
@@ -51,6 +51,12 @@
       "text": "One PAN may apply only once in a category; multiple bids from one PAN in the same category can all be rejected. See 'Multiple Bids' in the issue's RHP.",
       "source": "The IPO's Red Herring Prospectus, 'Issue Procedure' (Multiple Bids)",
       "url": null
+    },
+    "fundsBlocked": {
+      "value": null,
+      "text": "Keep the money in the bank account until the allotment: the amount stays blocked until the allotment is finalised, then only the amount for the allotted shares is debited and the rest is unblocked. If the balance is too low when you accept the block request, the application is invalid.",
+      "source": "SEBI FAQs on Issue of Capital and Disclosure Requirements (May 2025), UPI section Q27 and Q32",
+      "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf"
     }
   }
 }

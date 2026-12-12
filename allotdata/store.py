@@ -84,6 +84,29 @@ def _https(v, field):
     return v
 
 
+RULE_HOSTS = ("www.sebi.gov.in", "www.npci.org.in", "www.bseindia.com", "www.nseindia.com")
+
+
+def validate_rules(doc: dict) -> dict:
+    """rules/rules.json: every rule has text and a named official source; a link must be on an official host; a
+    numeric value must be a positive amount. Raises Invalid otherwise (the build then fails rather than publish it)."""
+    from urllib.parse import urlparse
+    if doc.get("schema") != 1 or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", doc.get("verified") or ""):
+        raise Invalid("rules: schema 1 and a verified date are required")
+    out = {}
+    for k, r in (doc.get("rules") or {}).items():
+        if not re.fullmatch(r"[A-Za-z]{2,40}", k) or not _str(r.get("text"), f"rules.{k}.text", 400) or not _str(r.get("source"), f"rules.{k}.source", 300):
+            raise Invalid(f"rules.{k}: text and source are required")
+        url = r.get("url")
+        if url is not None and (not url.startswith("https://") or urlparse(url).hostname not in RULE_HOSTS):
+            raise Invalid(f"rules.{k}: link must be an official https page")
+        v = r.get("value")
+        if v is not None and (not isinstance(v, (int, float)) or v <= 0):
+            raise Invalid(f"rules.{k}: value must be a positive number")
+        out[k] = {"value": v, "text": r["text"], "source": r["source"], "url": url}
+    return {"schema": 1, "verified": doc["verified"], "rules": out}
+
+
 def validate(rec: dict) -> dict:
     """Returns a cleaned copy or raises Invalid."""
     for k in rec:
@@ -436,6 +459,10 @@ class Store:
             "ipos": out_ipos,
             "listings": [{k: v for k, v in r.items() if k != "sources"} for r in self.listings()],
         }
+        src_rules = os.path.join(self.root, "rules", "rules.json")
+        if os.path.exists(src_rules):
+            with open(os.path.join(v1, "rules.json"), "w", encoding="utf-8") as f:
+                json.dump(validate_rules(_load(src_rules)), f, ensure_ascii=False, separators=(",", ":"))
         with open(os.path.join(v1, "history.json"), "w", encoding="utf-8") as f:
             json.dump({"schema": SCHEMA, "generated": doc["generated"], "listings": self.listings()}, f, ensure_ascii=False, separators=(",", ":"))
         st = dict(status or self.read_status())

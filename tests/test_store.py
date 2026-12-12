@@ -268,3 +268,26 @@ class ReviewNoiseTest(unittest.TestCase):
         got = self.items({"prefilledAt": "2026-12-11T00:00:00Z", "present": ["financials"], "absent": ["objects", "issue"]})
         self.assertIn(("financials", "heading found in the document, content not read"), got)
         self.assertFalse({s for s, _ in got} & {"objects", "issue", "strengths", "risks", "reservation"})
+
+
+class RulesTest(unittest.TestCase):
+    def test_shipped_rules_validate_and_link_only_official_pages(self):
+        import json as _json
+        from allotdata.store import validate_rules
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(here, "rules", "rules.json"), encoding="utf-8") as f:
+            doc = validate_rules(_json.load(f))
+        r = doc["rules"]
+        self.assertEqual(r["retailMaxInr"]["value"], 200000)
+        self.assertEqual(r["upiMaxInr"]["value"], 500000)
+        self.assertTrue(all(x["url"] is None or x["url"].startswith("https://www.sebi.gov.in/") for x in r.values()))
+
+    def test_rule_without_source_or_with_unofficial_link_is_refused(self):
+        from allotdata.store import Invalid, validate_rules
+        base = {"schema": 1, "verified": "2026-12-12"}
+        with self.assertRaises(Invalid):
+            validate_rules({**base, "rules": {"x": {"text": "t"}}})
+        with self.assertRaises(Invalid):
+            validate_rules({**base, "rules": {"x": {"text": "t", "source": "s", "url": "https://example.com/a"}}})
+        with self.assertRaises(Invalid):
+            validate_rules({**base, "rules": {"x": {"text": "t", "source": "s", "value": -1}}})

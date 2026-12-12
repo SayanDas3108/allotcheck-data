@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "verified": "2026-12-12",
+  "note": "Investor rules shown in the AllotCheck Apply helper. Each value is copied from the official document linked with it and checked on the 'verified' date. Change a value only together with its source.",
+  "rules": {
+    "retailMaxInr": {
+      "value": 200000,
+      "text": "Retail individual investors bid for a value of not more than ₹2,00,000. Above that, an individual's bid counts as Non-Institutional (NII).",
+      "source": "SEBI FAQs on Issue of Capital and Disclosure Requirements (May 2025)",
+      "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf"
+    },
+    "cutoffRetailOnly": {
+      "value": 1,
+      "text": "The 'cut-off' option is only for retail individual investors (bids up to ₹2,00,000).",
+      "source": "SEBI FAQs on Issue of Capital and Disclosure Requirements (May 2025)",
+      "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf"
+    },
+    "upiMaxInr": {
+      "value": 500000,
+      "text": "Individual investors can block money through UPI for applications up to ₹5 lakh. For more, apply through net-banking ASBA with your bank.",
+      "source": "SEBI FAQs on Issue of Capital and Disclosure Requirements (May 2025); NPCI UPI FAQs",
+      "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf"
+    },
+    "ownUpi": {
+      "text": "Use a UPI ID linked to a bank account in the applicant's own name. Applications made with a third-party UPI ID or bank account are rejected.",
+      "source": "SEBI FAQs on Issue of Capital and Disclosure Requirements (May 2025), Q16",
+      "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf"
+    },
+    "oneApplicationPerBankAccount": {
+      "text": "Only one application can be made from a bank account in a public issue.",
+      "source": "SEBI FAQs on Issue of Capital and Disclosure Requirements (May 2025)",
+      "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf"
+    },
+    "demat": {
+      "text": "Shares from an IPO are credited only to a demat account, so each application needs the applicant's own demat account.",
+      "source": "SEBI FAQs on Issue of Capital and Disclosure Requirements (May 2025), Q63",
+      "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf"
+    },
+    "mandateBy": {
+      "text": "Accept the UPI mandate in your UPI app before 5:00 pm on the issue's closing day; requests not acted on by then lapse.",
+      "source": "SEBI FAQs on Issue of Capital and Disclosure Requirements (May 2025), citing SEBI master circular SEBI/HO/CFD/PoD-1/P/CIR/2024/0154 (11 Nov 2024)",
+      "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf"
+    },
+    "niiSplitInr": {
+      "value": 1000000,
+      "text": "Non-Institutional bids are split at ₹10 lakh: sNII above ₹2 lakh up to ₹10 lakh, bNII above ₹10 lakh. The issue's offer document (Offer Structure) gives the exact split for that IPO.",
+      "source": "The IPO's Red Herring Prospectus, section 'Offer Structure'",
+      "url": null
+    },
+    "multipleBids": {
+      "text": "One PAN may apply only once in a category; multiple bids from one PAN in the same category can all be rejected. See 'Multiple Bids' in the issue's RHP.",
+      "source": "The IPO's Red Herring Prospectus, 'Issue Procedure' (Multiple Bids)",
+      "url": null
+    }
+  }
+}

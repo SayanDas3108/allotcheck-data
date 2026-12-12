@@ -294,16 +294,24 @@ def parse_objects(pages):
             continue
         out, buf = [], []
         for ln in lines[start:start + 60]:
+            # A footnote marker on its own line ("(2)") starts the notes: to_number would read it as -2.
+            if re.match(r"^\(\d\)", ln):
+                break
+            # The table's header repeated at the top of the next page.
+            if re.search(r"^(sr\.?|no\.|particulars|estimated amount|amount)\b", ln, re.I) and to_number(ln) is None:
+                buf = []
+                continue
             v = to_number(ln.replace("Up to", "").strip())
+            if v is not None and v < 0:
+                v = None
+                continue
             if v is not None or _PLACEHOLDER.match(ln):
-                text = re.sub(r"\(\d\)$|^\d+\.\s*", "", " ".join(buf)).strip()
+                text = re.sub(r"(\s*\(\d\))+\s*$", "", re.sub(r"^\d+\.\s*", "", " ".join(buf).strip())).strip()
                 if re.match(r"^(total )?net proceeds|^total", text, re.I):
                     break
                 if 5 <= len(text) <= 300:
                     out.append({"text": text, "amountCr": round(v * factor, 2) if v is not None else None})
                 buf = []
-            elif re.match(r"^\(\d\)", ln):
-                break
             else:
                 buf.append(ln)
                 if len(buf) > 5:

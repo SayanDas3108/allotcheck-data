@@ -19,6 +19,7 @@ import argparse
 import json
 import os
 import sys
+import time
 import traceback
 from datetime import date, datetime, timedelta, timezone
 
@@ -33,9 +34,11 @@ from allotdata.store import Invalid, Store, validate_listing  # noqa: E402
 
 PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "objects", "financials", "company",
                   "registrarContact", "reservation", "strengths", "risks", "closeDate", "openDate")
-MAX_RHP_PER_RUN = 6
+# No count limit on RHP reads: every pending RHP is read, newest first, until this time budget is spent; the
+# rest (only after a large backlog) is first in line next run. The run's own timeout is 340 minutes.
+RHP_BUDGET_S = 60 * 60
 MAX_DATES_PER_RUN = 30
-PREFILL_VERSION = 3   # bump when an RHP parser is fixed: records read by an older version are read again
+PREFILL_VERSION = 4   # bump when an RHP parser is fixed: records read by an older version are read again
 MAX_PROSPECTUS_PER_RUN = 10
 MAX_BOA_PER_RUN = 12
 BOA_SEARCH_DAYS = 30
@@ -51,6 +54,24 @@ def _pages(pdf, n=None):
     doc = fitz.open(stream=pdf, filetype="pdf")
     return [doc[i].get_text() for i in range(doc.page_count if n is None else min(n, doc.page_count))]
 
+
+
+def pending_rhps(records, now):
+    """Records whose RHP (or Prospectus) still needs a full read, in reading order: never read or read by an older
+    parser first, then ones whose sections failed more than a day ago; newest RHP date first within each group."""
+    def state(r):
+        rv = r.get("review") or {}
+        if not rv.get("prefilledAt") or rv.get("prefillVersion") != PREFILL_VERSION:
+            return 0
+        failing = rv.get("failedSince")
+        if failing and (now - datetime.fromisoformat(failing.replace("Z", "+00:00"))).days >= 1:
+            return 1
+        return None
+    out = [(state(r), r) for r in records if (r.get("rhpUrl") or r.get("prospectusUrl"))]
+    out = [x for x in out if x[0] is not None]
+    out.sort(key=lambda x: x[1].get("rhpDate") or "", reverse=True)
+    out.sort(key=lambda x: x[0])
+    return [r for _, r in out]
 
 class Run:
     def __init__(self, store, client):
@@ -103,24 +124,17 @@ class Run:
             self.log(f"{rec.get('name')}: not saved ({e})")
             return None
 
-    def prefill(self):
-        """Reads each RHP once; re-reads one whose sections failed after a day (parsers may have improved)."""
+    def prefill(self, budget_s=RHP_BUDGET_S, clock=time.monotonic):
+        """Reads every pending RHP (see pending_rhps), newest first, within [budget_s]; whatever is left after a
+        large backlog is first in line next run."""
         done = 0
-        # Never-read (or read by an older parser) first, newest RHP first: a backlog must not starve new IPOs.
-        def unread(r):
-            rv = r.get("review") or {}
-            return not rv.get("prefilledAt") or rv.get("prefillVersion") != PREFILL_VERSION
-        order = sorted(self.store.all(), key=lambda r: r.get("rhpDate") or "", reverse=True)   # newest first …
-        order.sort(key=lambda r: not unread(r))                                                 # … unread before read
-        for rec in order:
+        todo = pending_rhps(self.store.all(), datetime.now(timezone.utc))
+        start = clock()
+        for k, rec in enumerate(todo):
+            if clock() - start > budget_s:
+                self.log(f"RHP budget spent: {len(todo) - k} left for the next run (newest first)")
+                break
             src = rec.get("rhpUrl") or rec.get("prospectusUrl")    # the Prospectus has the same cover and sections
-            if done >= MAX_RHP_PER_RUN or not src:
-                continue
-            rv = rec.get("review") or {}
-            failing = rv.get("failedSince")
-            stale = bool(failing) and (datetime.now(timezone.utc) - datetime.fromisoformat(failing.replace("Z", "+00:00"))).days >= 1
-            if rv.get("prefilledAt") and not stale and rv.get("prefillVersion") == PREFILL_VERSION:
-                continue
             try:
                 pdf = self.client.get(src, ttl=365 * 86400, binary=True)
                 got = rhp.extract_bytes(pdf)

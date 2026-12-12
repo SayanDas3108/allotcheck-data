@@ -4,6 +4,7 @@ import os
 import shutil
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from unittest import mock
 
 import fetch
@@ -202,3 +203,55 @@ class StoreDatesTest(unittest.TestCase):
             validate({"name": "X Limited", "openDate": "2026-12-09", "closeDate": "2026-12-08"})
         with self.assertRaises(Invalid):
             validate({"name": "X Limited", "issue": {"mandateEnd": "5 pm"}})
+
+
+class PendingRhpsTest(unittest.TestCase):
+    """Every RHP gets read: no count cap, newest first, unread before re-reads."""
+
+    def test_order_and_selection(self):
+        import fetch
+        now = datetime(2026, 12, 12, 12, tzinfo=timezone.utc)
+        v = fetch.PREFILL_VERSION
+        recs = [
+            {"name": "Old unread", "rhpUrl": "u1", "rhpDate": "2026-11-01"},
+            {"name": "New unread", "rhpUrl": "u2", "rhpDate": "2026-12-10"},
+            {"name": "Done", "rhpUrl": "u3", "rhpDate": "2026-12-11", "review": {"prefilledAt": "2026-12-11T00:00:00Z", "prefillVersion": v}},
+            {"name": "Old parser", "rhpUrl": "u4", "rhpDate": "2026-12-05", "review": {"prefilledAt": "2026-12-01T00:00:00Z", "prefillVersion": -1}},
+            {"name": "Failing 2 days", "rhpUrl": "u5", "rhpDate": "2026-12-12",
+             "review": {"prefilledAt": "2026-12-10T00:00:00Z", "prefillVersion": v, "failedSince": "2026-12-10T00:00:00Z"}},
+            {"name": "Failing today", "rhpUrl": "u6", "rhpDate": "2026-12-12",
+             "review": {"prefilledAt": "2026-12-12T06:00:00Z", "prefillVersion": v, "failedSince": "2026-12-12T06:00:00Z"}},
+            {"name": "No document", "rhpDate": "2026-12-12"},
+            {"name": "Prospectus only", "prospectusUrl": "p7", "rhpDate": "2026-12-01"},
+        ]
+        got = [r["name"] for r in fetch.pending_rhps(recs, now)]
+        self.assertEqual(["New unread", "Old parser", "Prospectus only", "Old unread", "Failing 2 days"], got)
+
+    def test_forty_new_rhps_are_all_pending(self):
+        import fetch
+        recs = [{"name": f"IPO {k}", "rhpUrl": f"u{k}", "rhpDate": f"2026-12-{k % 28 + 1:02d}"} for k in range(40)]
+        self.assertEqual(40, len(fetch.pending_rhps(recs, datetime(2026, 12, 12, tzinfo=timezone.utc))))
+
+
+class ObjectsTableTest(unittest.TestCase):
+    """Bombay Coated's RHP (SEBI, Oct 2026), 'Utilisation of Net Proceeds': footnote markers and the header
+    repeated on the next page must not become objects or negative amounts."""
+
+    def test_bombay_coated_layout(self):
+        from allotdata import rhp
+        p1 = ("UTILISATION OF NET PROCEEDS\n"
+              "The Net Proceeds are proposed to be utilised in accordance with the details provided in the following table: \n"
+              "(₹ in million) \nSr. \nNo. \nParticulars \nEstimated Amount \n1. \n"
+              "Repayment/pre-payment, in full or in part, of certain borrowings availed by our Company \n1,250.00 \n2. \n"
+              "Financing the cost towards acquisition of capital equipment under existing lease \n"
+              "arrangements with Siemens Financial Services Private Limited \n157.70  \n3. \n"
+              "General corporate purposes (1)(2) \n [●]\n")
+        p2 = ("Sr. No. Particulars Estimated Amount \nTotal \n[●] \n(1) \n"
+              "To be finalised upon determination of the Issue Price and updated in the Prospectus prior to filing with the RoC. \n"
+              "(2) \nThe amount utilised for general corporate purposes shall not exceed 25% of the Gross Proceeds.\n")
+        got = rhp.parse_objects([p1, p2])
+        self.assertEqual([
+            {"text": "Repayment/pre-payment, in full or in part, of certain borrowings availed by our Company", "amountCr": 125.0},
+            {"text": "Financing the cost towards acquisition of capital equipment under existing lease arrangements with Siemens Financial Services Private Limited", "amountCr": 15.77},
+            {"text": "General corporate purposes", "amountCr": None},
+        ], got)

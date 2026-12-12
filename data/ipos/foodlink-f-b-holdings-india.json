@@ -82,6 +82,14 @@
     {
       "text": "Investment in FGRCS, our Material Subsidiary, for funding of capital expenditure towards setting up four Proposed Casual Dining Restaurants",
       "amountCr": 50.81
+    },
+    {
+      "text": "Repayment or prepayment, in full or in part, of all or a portion of certain outstanding borrowings availed by our Company and FGRCS",
+      "amountCr": 21.0
+    },
+    {
+      "text": "General Corporate Purposes",
+      "amountCr": null
     }
   ],
   "financials": {
@@ -107,7 +115,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T09:29:45Z",
+    "prefilledAt": "2026-12-12T14:38:46Z",
     "checks": {
       "financials": "none found",
       "objects": null,
@@ -118,7 +126,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 3,
+    "prefillVersion": 4,
     "present": [
       "financials",
       "objects",
@@ -133,5 +141,5 @@
     "boaSearches": 2
   },
   "notes": null,
-  "updated": "2026-12-12T14:34:55Z"
+  "updated": "2026-12-12T14:39:14Z"
 }

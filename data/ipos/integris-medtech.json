@@ -11,7 +11,7 @@
   "exchanges": [],
   "faceValue": 1.0,
   "issue": {
-    "freshCr": null,
+    "freshCr": 600.0,
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
@@ -140,31 +140,32 @@
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796106339237.PDF"
   },
   "review": {
-    "prefilled": "prospectus",
-    "prefilledAt": "2026-12-11T12:31:44Z",
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-12T14:38:38Z",
     "checks": {
       "financials": "none found",
       "objects": "none found",
-      "issue": "none found",
+      "issue": null,
       "reservation": "none found",
       "strengths": "none found",
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 3,
+    "prefillVersion": 4,
     "present": [
       "financials",
       "objects",
       "strengths",
       "risks",
-      "reservation",
+      "reservation"
+    ],
+    "absent": [
       "issue"
     ],
-    "absent": [],
     "failedSince": null,
     "boaSearchedAt": "2026-12-11T12:32:00Z",
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-12T14:34:40Z"
+  "updated": "2026-12-12T14:38:38Z"
 }

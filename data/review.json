@@ -24,6 +24,12 @@
   "reason": "heading found in the document, content not read"
  },
  {
+  "slug": "bombay-coated-and-special-steels",
+  "name": "BOMBAY COATED AND SPECIAL STEELS LIMITED",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
   "slug": "crystal-crop-protection",
   "name": "Crystal Crop Protection Limited",
   "section": "financials",
@@ -69,12 +75,6 @@
   "slug": "integris-medtech",
   "name": "Integris Medtech Limited",
   "section": "objects",
-  "reason": "heading found in the document, content not read"
- },
- {
-  "slug": "integris-medtech",
-  "name": "Integris Medtech Limited",
-  "section": "issue",
   "reason": "heading found in the document, content not read"
  },
  {
@@ -183,12 +183,6 @@
   "slug": "sfc-environmental-technologies",
   "name": "SFC Environmental Technologies Ltd.",
   "section": "financials",
-  "reason": "heading found in the document, content not read"
- },
- {
-  "slug": "sfc-environmental-technologies",
-  "name": "SFC Environmental Technologies Ltd.",
-  "section": "issue",
   "reason": "heading found in the document, content not read"
  },
  {

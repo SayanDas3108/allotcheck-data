@@ -5,11 +5,13 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "KFin Technologies Limited",
+  "registrarCode": "KFIN",
+  "leadManagers": [
+    "Advisors Private Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 10.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
@@ -28,11 +30,53 @@
   "bse": null,
   "shareholderQuota": null,
   "company": null,
-  "registrarContact": null,
+  "registrarContact": {
+    "phone": "+91 40 6716 2222/ 1800 309 400",
+    "email": "einward.ris@kfintech.com",
+    "website": "https://www.kfintech.com"
+  },
   "reservation": null,
-  "strengths": [],
+  "strengths": [
+    {
+      "title": "Established relationship with JSWSCPL Steel for supply of Steel Coils",
+      "detail": null
+    },
+    {
+      "title": "Long-standing relationships with customers, including OEMs and ODMs",
+      "detail": null
+    },
+    {
+      "title": "Strategically Located Manufacturing Network Enabling Just-in-Time Supply and Cost-Efficient Operations",
+      "detail": null
+    },
+    {
+      "title": "Integrated and Advanced Steel Processing Infrastructure",
+      "detail": null
+    },
+    {
+      "title": "High Entry Barriers Driven by Authorised Supplier Arrangements, Capital Intensity and Customer Approvals",
+      "detail": null
+    },
+    {
+      "title": "Experienced Promoters and professional management team",
+      "detail": null
+    }
+  ],
   "risks": [],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Repayment/pre-payment, in full or in part, of certain borrowings availed by our Company",
+      "amountCr": 125.0
+    },
+    {
+      "text": "Financing the cost towards acquisition of capital equipment under existing lease arrangements with Siemens Financial Services Private Limited",
+      "amountCr": 15.77
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
     "periods": []
@@ -54,7 +98,31 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/bombay-coated-and-special-steels-limited-rhp_105447.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793079406414.PDF"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-12T14:39:02Z",
+    "checks": {
+      "financials": "none found",
+      "objects": null,
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": null,
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "prefillVersion": 4,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ],
+    "failedSince": null
+  },
   "notes": null,
-  "updated": "2026-12-12T14:34:55Z"
+  "updated": "2026-12-12T14:39:14Z"
 }

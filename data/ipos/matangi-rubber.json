@@ -117,7 +117,7 @@
   "risks": [],
   "objects": [
     {
-      "text": "Estimated Amount 1.  Repayment/ pre-payment in full or in part, of certain outstanding loans availed by our Company.",
+      "text": "Repayment/ pre-payment in full or in part, of certain outstanding loans availed by our Company.",
       "amountCr": 45.0
     },
     {
@@ -152,7 +152,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T12:31:54Z",
+    "prefilledAt": "2026-12-12T14:38:43Z",
     "checks": {
       "financials": "none found",
       "objects": null,
@@ -163,7 +163,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 3,
+    "prefillVersion": 4,
     "boaSearchedAt": "2026-12-11T09:30:32Z",
     "boaSearches": 1,
     "present": [
@@ -178,5 +178,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-12T14:34:40Z"
+  "updated": "2026-12-12T14:38:43Z"
 }

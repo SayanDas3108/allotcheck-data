@@ -86,7 +86,7 @@
       "amountCr": 22.06
     },
     {
-      "text": "(iii)  Funding inorganic growth through unidentified acquisitions and strategic initiatives and general corporate purposes(1)",
+      "text": "(iii)  Funding inorganic growth through unidentified acquisitions and strategic initiatives and general corporate purposes",
       "amountCr": null
     }
   ],
@@ -113,7 +113,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-11T09:29:38Z",
+    "prefilledAt": "2026-12-12T14:38:55Z",
     "checks": {
       "financials": "none found",
       "objects": null,
@@ -124,7 +124,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 3,
+    "prefillVersion": 4,
     "present": [
       "financials",
       "objects",
@@ -139,5 +139,5 @@
     "boaSearches": 2
   },
   "notes": null,
-  "updated": "2026-12-12T14:34:55Z"
+  "updated": "2026-12-12T14:39:14Z"
 }

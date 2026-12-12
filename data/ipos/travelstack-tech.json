@@ -79,7 +79,7 @@
       "amountCr": 36.0
     },
     {
-      "text": "General corporate purposes (1)",
+      "text": "General corporate purposes",
       "amountCr": null
     }
   ],
@@ -106,7 +106,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T10:43:52Z",
+    "prefilledAt": "2026-12-12T14:38:25Z",
     "checks": {
       "financials": "none found",
       "objects": null,
@@ -116,7 +116,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 3,
+    "prefillVersion": 4,
     "present": [
       "financials",
       "objects",
@@ -130,5 +130,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-12T14:34:55Z"
+  "updated": "2026-12-12T14:39:14Z"
 }

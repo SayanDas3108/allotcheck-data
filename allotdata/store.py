@@ -84,7 +84,7 @@ def _https(v, field):
     return v
 
 
-RULE_HOSTS = ("www.sebi.gov.in", "www.npci.org.in", "www.bseindia.com", "www.nseindia.com")
+RULE_HOSTS = ("www.sebi.gov.in", "www.npci.org.in", "www.bseindia.com", "www.nseindia.com", "www.incometaxindia.gov.in")
 
 
 def validate_rules(doc: dict) -> dict:

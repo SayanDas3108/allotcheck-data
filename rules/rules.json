@@ -57,6 +57,36 @@
       "text": "Keep the money in the bank account until the allotment: the amount stays blocked until the allotment is finalised, then only the amount for the allotted shares is debited and the rest is unblocked. If the balance is too low when you accept the block request, the application is invalid.",
       "source": "SEBI FAQs on Issue of Capital and Disclosure Requirements (May 2025), UPI section Q27 and Q32",
       "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf"
+    },
+    "stcgRatePct": {
+      "value": 20,
+      "text": "Short-term capital gains on listed equity shares sold on a recognised stock exchange (STT paid) are taxed at 20% for transfers on or after 23 July 2024, plus surcharge and cess.",
+      "source": "Income Tax Department of India, 'Tax on short-term capital gains'",
+      "url": "https://www.incometaxindia.gov.in/w/tax-on-short-term-capital-gains%E2%80%8B"
+    },
+    "ltcgRatePct": {
+      "value": 12.5,
+      "text": "Long-term capital gains on listed equity shares (STT paid) above the yearly exemption are taxed at 12.5% for transfers on or after 23 July 2024, plus surcharge and cess.",
+      "source": "Income Tax Department of India, 'Tax on long-term capital gains'",
+      "url": "https://www.incometaxindia.gov.in/w/tax-on-long-term-capital-gains%E2%80%8B"
+    },
+    "ltcgExemptInr": {
+      "value": 125000,
+      "text": "Long-term capital gains on listed equity shares are tax-free up to ₹1.25 lakh in a financial year (all such gains together).",
+      "source": "Income Tax Department of India, 'Tax on long-term capital gains'",
+      "url": "https://www.incometaxindia.gov.in/w/tax-on-long-term-capital-gains%E2%80%8B"
+    },
+    "ltcgHoldMonths": {
+      "value": 12,
+      "text": "Listed equity shares become long-term when held for more than 12 months.",
+      "source": "Income Tax Department of India, 'Tax on long-term capital gains'",
+      "url": "https://www.incometaxindia.gov.in/w/tax-on-long-term-capital-gains%E2%80%8B"
+    },
+    "cessPct": {
+      "value": 4,
+      "text": "Health and Education Cess of 4% is added to the income tax (surcharge, if any, not included in this estimate).",
+      "source": "Income Tax Department of India, 'Tax on short-term capital gains'",
+      "url": "https://www.incometaxindia.gov.in/w/tax-on-short-term-capital-gains%E2%80%8B"
     }
   }
 }

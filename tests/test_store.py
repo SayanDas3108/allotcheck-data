@@ -280,7 +280,11 @@ class RulesTest(unittest.TestCase):
         r = doc["rules"]
         self.assertEqual(r["retailMaxInr"]["value"], 200000)
         self.assertEqual(r["upiMaxInr"]["value"], 500000)
-        self.assertTrue(all(x["url"] is None or x["url"].startswith("https://www.sebi.gov.in/") for x in r.values()))
+        official = ("https://www.sebi.gov.in/", "https://www.incometaxindia.gov.in/")
+        self.assertTrue(all(x["url"] is None or x["url"].startswith(official) for x in r.values()))
+        # Tax estimate inputs (F4 holdings): Income Tax Department pages, transfers on or after 23 July 2024.
+        self.assertEqual([r[k]["value"] for k in ("stcgRatePct", "ltcgRatePct", "ltcgExemptInr", "ltcgHoldMonths", "cessPct")], [20, 12.5, 125000, 12, 4])
+        self.assertTrue(r["ltcgRatePct"]["url"].startswith("https://www.incometaxindia.gov.in/"))
 
     def test_rule_without_source_or_with_unofficial_link_is_refused(self):
         from allotdata.store import Invalid, validate_rules

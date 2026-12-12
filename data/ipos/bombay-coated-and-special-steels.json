@@ -15,11 +15,14 @@
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
-    "totalShares": null
+    "totalShares": null,
+    "mandateEnd": "17:00"
   },
   "applications": null,
   "boaSubscription": null,
-  "closeDate": null,
+  "openDate": "2026-10-29",
+  "closeDate": "2026-11-02",
+  "rhpDate": "2026-10-21",
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
@@ -46,11 +49,12 @@
     "pre": null,
     "post": null
   },
-  "rhpUrl": null,
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793079406414.PDF",
   "sources": {
-    "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/bombay-coated-and-special-steels-limited-rhp_105447.html"
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/bombay-coated-and-special-steels-limited-rhp_105447.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793079406414.PDF"
   },
   "review": {},
   "notes": null,
-  "updated": "2026-12-12T05:44:23Z"
+  "updated": "2026-12-12T10:44:02Z"
 }

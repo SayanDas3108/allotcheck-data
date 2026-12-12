@@ -5,34 +5,148 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "Axis Capital Limited",
+    "Private Limited",
+    "ICICI Securities Limited",
+    "JM Financial Limited",
+    "SBI Capital Markets Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 1.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
-    "totalShares": null
+    "totalShares": null,
+    "mandateEnd": "17:00"
   },
   "applications": null,
   "boaSubscription": null,
-  "closeDate": null,
+  "openDate": "2026-12-11",
+  "closeDate": "2026-12-15",
+  "rhpDate": "2026-12-06",
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "Ground Floor-001, Mauryansh Elanza, Shyamal Cross Road, Nr. Parekh Hospital, Satelite, Ahmedabad 380 015, Gujarat, India",
+    "phone": "+91 79459 20571",
+    "email": "investors@prismlife.com",
+    "website": "https://www.prismlife.com"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "oravelstays.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
+  },
   "reservation": null,
-  "strengths": [],
-  "risks": [],
+  "strengths": [
+    {
+      "title": "Scaled platform providing full-stack, integrated technology, brand and operator solutions for hospitality",
+      "detail": null
+    },
+    {
+      "title": "Asset-light, scalable business model with low-cost, centralized systems built in “India for the World”",
+      "detail": null
+    },
+    {
+      "title": "Scaled global footprint with growing presence across focused markets",
+      "detail": null
+    },
+    {
+      "title": "Multi-brand portfolio with a strong Customer distribution network generating significant share of direct demand",
+      "detail": null
+    },
+    {
+      "title": "Flywheel driven by network effects and growth leverage",
+      "detail": null
+    },
+    {
+      "title": "Strong leadership team with deep experience",
+      "detail": null
+    }
+  ],
+  "risks": [
+    {
+      "title": "A significant portion of our revenue from operations is derived from outside India. Revenue from operations from…",
+      "detail": "32 As per Ind AS 108 – Operating segment, a significant portion of our revenue from operations is derived from outside India."
+    },
+    {
+      "title": "A significant portion of our revenue from operations is derived from sale of accommodation services (which…",
+      "detail": "A significant portion of our revenue from operations is derived from sale of accommodation services and commission from bookings."
+    },
+    {
+      "title": "We may not be able to successfully integrate the businesses of G6 Hospitality, LLC, K&J Consulting (CheckMyGuest)…",
+      "detail": "In Fiscal 2025, we acquired IBL Limited NewCo, LLC, G6 Canada Hospitality Franchising, Inc."
+    },
+    {
+      "title": "Negative feedback in the public sphere could harm our brand or reputation",
+      "detail": "Media, legislative or government scrutiny around our Company could adversely affect our brand and our reputation including with our Patrons, Customers and communities."
+    },
+    {
+      "title": "If we fail to retain existing Patrons and Customersor acquire new Patrons and Customers in a cost- effective manner…",
+      "detail": null
+    },
+    {
+      "title": "Any adverse outcome in legal proceedings involving Zostel may materially and adversely affect our business…",
+      "detail": "Our Company may face adverse consequences following consummation of our acquisitions and each acquisition could present us with risks and difficulties."
+    }
+  ],
   "objects": [],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 2813.89,
+        "pat": 353.02,
+        "assets": 20744.02,
+        "netWorth": 6156.21,
+        "borrowings": null
+      },
+      {
+        "label": "Q1 FY26",
+        "end": null,
+        "revenue": 2078.46,
+        "pat": 301.11,
+        "assets": 17717.48,
+        "netWorth": 4464.67,
+        "borrowings": null
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 9357.98,
+        "pat": 994.18,
+        "assets": 20019.9,
+        "netWorth": 5791.17,
+        "borrowings": null
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 6252.83,
+        "pat": 244.82,
+        "assets": 16695.32,
+        "netWorth": 3786.62,
+        "borrowings": null
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 5388.79,
+        "pat": 229.58,
+        "assets": 6443.47,
+        "netWorth": 900.73,
+        "borrowings": null
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -46,11 +160,35 @@
     "pre": null,
     "post": null
   },
-  "rhpUrl": null,
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF",
   "sources": {
-    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html"
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-12T10:43:47Z",
+    "checks": {
+      "financials": null,
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": null,
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation",
+      "issue"
+    ],
+    "absent": [],
+    "failedSince": null
+  },
   "notes": null,
-  "updated": "2026-12-12T05:44:34Z"
+  "updated": "2026-12-12T10:44:02Z"
 }

@@ -15,11 +15,14 @@
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
-    "totalShares": null
+    "totalShares": null,
+    "mandateEnd": "17:00"
   },
   "applications": null,
   "boaSubscription": null,
+  "openDate": "2026-12-08",
   "closeDate": "2026-12-10",
+  "rhpDate": "2026-12-01",
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
@@ -107,5 +110,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-12T05:44:27Z"
+  "updated": "2026-12-12T10:44:02Z"
 }

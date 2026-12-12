@@ -15,7 +15,8 @@
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
-    "totalShares": null
+    "totalShares": null,
+    "mandateEnd": "17:00"
   },
   "applications": {
     "source": "Basis of Allotment (registrar to the issue), the company's website",
@@ -74,7 +75,9 @@
     "retail": 1.9975,
     "employee": null
   },
+  "openDate": "2026-12-04",
   "closeDate": "2026-12-08",
+  "rhpDate": "2026-11-28",
   "issuePrice": 473.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796811919748.pdf",
   "bse": null,
@@ -131,9 +134,10 @@
     "pre": null,
     "post": null
   },
-  "rhpUrl": null,
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796106339237.PDF",
   "sources": {
-    "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/integris-medtech-limited-rhp_98912.html"
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/integris-medtech-limited-rhp_98912.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796106339237.PDF"
   },
   "review": {
     "prefilled": "prospectus",
@@ -162,5 +166,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-12T05:41:14Z"
+  "updated": "2026-12-12T10:42:09Z"
 }

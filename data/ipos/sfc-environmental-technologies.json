@@ -19,11 +19,14 @@
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
-    "totalShares": null
+    "totalShares": null,
+    "mandateEnd": "17:00"
   },
   "applications": null,
   "boaSubscription": null,
+  "openDate": "2026-10-27",
   "closeDate": "2026-10-29",
+  "rhpDate": "2026-10-22",
   "issuePrice": 330.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793595624852.pdf",
   "bse": null,
@@ -72,9 +75,10 @@
     "pre": null,
     "post": null
   },
-  "rhpUrl": null,
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792670149542.PDF",
   "sources": {
-    "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/sfc-environmental-technologies-ltd-rhp_105380.html"
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/sfc-environmental-technologies-ltd-rhp_105380.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792670149542.PDF"
   },
   "review": {
     "prefilled": "prospectus",
@@ -101,5 +105,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-12T05:44:34Z"
+  "updated": "2026-12-12T10:44:02Z"
 }

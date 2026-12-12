@@ -17,7 +17,8 @@
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
-    "totalShares": null
+    "totalShares": null,
+    "mandateEnd": "17:00"
   },
   "applications": {
     "source": "Basis of Allotment (registrar to the issue), the company's website",
@@ -76,7 +77,9 @@
     "retail": 116.26,
     "employee": null
   },
+  "openDate": "2026-12-01",
   "closeDate": "2026-12-03",
+  "rhpDate": "2026-11-20",
   "issuePrice": 172.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796714004462.pdf",
   "bse": null,
@@ -175,5 +178,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-12T05:41:14Z"
+  "updated": "2026-12-12T10:42:09Z"
 }

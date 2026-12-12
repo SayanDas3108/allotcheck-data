@@ -5,29 +5,71 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "KFin Technologies Limited",
+  "registrarCode": "KFIN",
+  "leadManagers": [
+    "ICICI Securities Limited",
+    "IIFL Capital Services Limited",
+    "JM Financial Limited",
+    "SBI Capital Markets Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 10.0,
   "issue": {
-    "freshCr": null,
+    "freshCr": 900.0,
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
-    "totalShares": null
+    "totalShares": null,
+    "mandateEnd": "17:00"
   },
   "applications": null,
   "boaSubscription": null,
-  "closeDate": null,
+  "openDate": "2026-12-09",
+  "closeDate": "2026-12-11",
+  "rhpDate": "2026-12-11",
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "SKCL Central Square 1, South and North Wing, 7th Floor, Unit # C28 - C35, CIPET Road, Thiru Vi Ka Industrial Estate, Guindy, Chennai 600 032, Tamil Nadu, India",
+    "phone": null,
+    "email": "cs@veritasfin.in",
+    "website": "https://www.veritasfin.in"
+  },
+  "registrarContact": {
+    "phone": "+91 40 6716 2222/18003094001",
+    "email": "veritas.ipo@kfintech.com",
+    "website": "https://www.kfintech.com"
+  },
   "reservation": null,
-  "strengths": [],
+  "strengths": [
+    {
+      "title": "Fast growing, diversified, granular and largely secured portfolio",
+      "detail": null
+    },
+    {
+      "title": "Widespread, deep and largely in-house distribution network serving borrowers in rural and semi-urban markets with…",
+      "detail": null
+    },
+    {
+      "title": "Data-driven credit assessment and robust risk management framework with a multilayered collection ecosystem",
+      "detail": null
+    },
+    {
+      "title": "Technology-enabled scalable and resilient operating model resulting in short turnaround times and control over…",
+      "detail": null
+    },
+    {
+      "title": "Access to diversified and cost-effective sources of funding backed by a broad lender base; and",
+      "detail": null
+    },
+    {
+      "title": "Professional and experienced management team with deep domain expertise, backed by marquee investors and guided and…",
+      "detail": null
+    }
+  ],
   "risks": [],
   "objects": [],
   "financials": {
@@ -51,7 +93,31 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/veritas-finance-limited-rhp_106210.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796963161800.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-12T10:43:42Z",
+    "checks": {
+      "financials": "none found",
+      "objects": "none found",
+      "issue": null,
+      "reservation": "none found",
+      "strengths": null,
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ],
+    "failedSince": null
+  },
   "notes": null,
-  "updated": "2026-12-12T05:44:34Z"
+  "updated": "2026-12-12T10:44:23Z"
 }

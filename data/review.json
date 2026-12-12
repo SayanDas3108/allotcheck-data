@@ -150,6 +150,18 @@
   "reason": "fewer than 2 points"
  },
  {
+  "slug": "oravel-stays",
+  "name": "Oravel Stays Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "oravel-stays",
+  "name": "Oravel Stays Limited",
+  "section": "issue",
+  "reason": "heading found in the document, content not read"
+ },
+ {
   "slug": "paras-healthcare",
   "name": "Paras Healthcare Limited",
   "section": "financials",
@@ -213,6 +225,60 @@
   "slug": "svatantra-microfin",
   "name": "Svatantra Microfin Limited",
   "section": "issue",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "swara-baby-products",
+  "name": "Swara Baby Products Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "swara-baby-products",
+  "name": "Swara Baby Products Limited",
+  "section": "issue",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "tmc-transformers-india",
+  "name": "TMC TRANSFORMERS (INDIA) LIMITED",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "tmc-transformers-india",
+  "name": "TMC TRANSFORMERS (INDIA) LIMITED",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "tmc-transformers-india",
+  "name": "TMC TRANSFORMERS (INDIA) LIMITED",
+  "section": "issue",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "tmc-transformers-india",
+  "name": "TMC TRANSFORMERS (INDIA) LIMITED",
+  "section": "risks",
+  "reason": "fewer than 2 points"
+ },
+ {
+  "slug": "travelstack-tech",
+  "name": "Travelstack Tech Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "veritas-finance",
+  "name": "Veritas Finance Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "veritas-finance",
+  "name": "Veritas Finance Limited",
+  "section": "objects",
   "reason": "heading found in the document, content not read"
  }
 ]

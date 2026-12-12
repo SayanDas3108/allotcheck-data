@@ -5,31 +5,84 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "Advisors Limited",
+    "IIFL Capital Services Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 1.0,
   "issue": {
-    "freshCr": null,
+    "freshCr": 200.0,
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
-    "totalShares": null
+    "totalShares": null,
+    "mandateEnd": "17:00"
   },
   "applications": null,
   "boaSubscription": null,
-  "closeDate": null,
+  "openDate": "2026-12-04",
+  "closeDate": "2026-12-08",
+  "rhpDate": "2026-11-30",
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "H-294, Plot 2A, First Floor, Kehar Singh Estate, Saidulajab, Lane no. 2, Saket, Delhi – 110030, India",
+    "phone": "+91-11-41170189",
+    "email": "compliance@travelplusapp.com",
+    "website": "https://www.travelplusapp.com"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "travelstacktech.ipo@in.mpms.mufg.com",
+    "website": null
+  },
   "reservation": null,
   "strengths": [],
-  "risks": [],
-  "objects": [],
+  "risks": [
+    {
+      "title": "We have incurred net losses in Fiscals 2025 and 2024, and cannot assure you that we will sustain our profitability…",
+      "detail": null
+    },
+    {
+      "title": "Our TravelPlus platform’s performance and reliability are critical to our reputation and operations. Any technical…",
+      "detail": null
+    },
+    {
+      "title": "The success of our business is dependent on our ability to retain existing enterprise clients and attract new…",
+      "detail": "Our future growth depends in large part on increasing our enterprise client base and maintaining and increasing the revenue we generate from those clients."
+    },
+    {
+      "title": "We have had negative cash flows from operating activities in the past",
+      "detail": "We have incurred negative cash flows from operating activities in the past."
+    },
+    {
+      "title": "Dependence on third-party service providers by us and our suppliers involves risks, including security incidents…",
+      "detail": null
+    },
+    {
+      "title": "Any downturn in the corporate travel market, the travel industry in general or a reduced demand for hotel…",
+      "detail": "Our business depends on corporate travel, the travel industry in general and a sustained demand for hotel accommodation."
+    }
+  ],
+  "objects": [
+    {
+      "text": "(₹ million) Funding additional/ incremental long-term working capital requirements of our Company",
+      "amountCr": 108.0
+    },
+    {
+      "text": "Repayment and / or prepayment, in full or in part, of certain borrowings availed by our Company",
+      "amountCr": 36.0
+    },
+    {
+      "text": "General corporate purposes (1)",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
     "periods": []
@@ -51,7 +104,31 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/travelstack-tech-limited-rhp_103325.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796022174989.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-12T10:43:52Z",
+    "checks": {
+      "financials": "none found",
+      "objects": null,
+      "issue": null,
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ],
+    "failedSince": null
+  },
   "notes": null,
-  "updated": "2026-12-12T05:44:34Z"
+  "updated": "2026-12-12T10:44:23Z"
 }

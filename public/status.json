@@ -1,55 +1,78 @@
 {
  "run": {
-  "started": "2026-12-12T05:41:08Z",
-  "finished": "2026-12-12T05:44:34Z",
+  "started": "2026-12-12T10:36:50Z",
+  "finished": "2026-12-12T10:44:23Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-12T05:41:15Z",
+   "at": "2026-12-12T10:36:57Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-12T05:44:22Z",
+   "at": "2026-12-12T10:44:01Z",
    "note": "0 issue prices read"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-12T05:44:23Z",
+   "at": "2026-12-12T10:44:02Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-12T05:44:34Z",
-   "note": "0 documents read, 9 company sites searched"
+   "at": "2026-12-12T10:44:23Z",
+   "note": "0 documents read, 1 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-12T05:44:34Z",
+   "at": "2026-12-12T10:44:23Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-12T05:44:34Z",
+   "at": "2026-12-12T10:44:23Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
+  "Dates read from the RHP cover: APPL Containers Limited 2026-12-17 – 2026-12-21",
+  "Dates read from the RHP cover: Sillverton Industries Limited 2026-12-16 – 2026-12-18",
+  "Dates read from the RHP cover: Svatantra Microfin Limited 2026-12-16 – 2026-12-18",
+  "Dates read from the RHP cover: Veritas Finance Limited 2026-12-09 – 2026-12-11",
+  "Dates read from the RHP cover: Social Worth Technologies Limited 2026-12-10 – 2026-12-14",
+  "Dates read from the RHP cover: Atomberg Technologies Limited 2026-12-11 – 2026-12-15",
+  "Dates read from the RHP cover: Oravel Stays Limited 2026-12-11 – 2026-12-15",
+  "Dates read from the RHP cover: Gujarat Victory Forgings Limited 2026-12-07 – 2026-12-09",
+  "Dates read from the RHP cover: Mehta Hitech Industries Limited 2026-12-08 – 2026-12-10",
+  "Dates read from the RHP cover: TMC TRANSFORMERS (INDIA) LIMITED 2026-12-04 – 2026-12-08",
+  "Dates read from the RHP cover: Travelstack Tech Limited 2026-12-04 – 2026-12-08",
+  "Dates read from the RHP cover: Swara Baby Products Limited 2026-12-02 – 2026-12-04",
+  "Dates read from the RHP cover: Encube Ethicals Limited 2026-12-03 – 2026-12-07",
+  "Dates read from the RHP cover: Integris Medtech Limited 2026-12-04 – 2026-12-08",
+  "Dates read from the RHP cover: Monomark Engineering (India) Limited 2026-12-02 – 2026-12-04",
+  "Dates read from the RHP cover: Matangi Rubber Limited 2026-12-01 – 2026-12-03",
+  "Dates read from the RHP cover: Foodlink F&B Holdings India Limited 2026-11-26 – 2026-11-30",
+  "Dates read from the RHP cover: Mahanadi Coalfields Limited 2026-11-19 – 2026-11-23",
+  "Dates read from the RHP cover: Crystal Crop Protection Limited 2026-11-18 – 2026-11-20",
+  "Dates read from the RHP cover: SFC Environmental Technologies Ltd. 2026-10-27 – 2026-10-29",
+  "Dates read from the RHP cover: BOMBAY COATED AND SPECIAL STEELS LIMITED 2026-10-29 – 2026-11-02",
+  "Dates read from the RHP cover: BLS Polymers Limited 2026-10-27 – 2026-10-29",
+  "Dates read from the RHP cover: Jio Platforms Limited 2026-10-21 – 2026-10-23",
+  "RHP read: Veritas Finance Limited",
+  "RHP read: Oravel Stays Limited",
+  "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
+  "RHP read: Travelstack Tech Limited",
+  "RHP read: Swara Baby Products Limited",
+  "BOMBAY COATED AND SPECIAL STEELS LIMITED: not saved (objects[4].amountCr: out of range)",
   "RHP read: Monomark Engineering (India) Limited",
-  "Prospectus read: Paras Healthcare Limited",
-  "Prospectus read: SFC Environmental Technologies Ltd.",
-  "RHP read: Sillverton Industries Limited",
-  "RHP read: Social Worth Technologies Limited",
-  "RHP read: Svatantra Microfin Limited",
-  "BSE refused the browser: HTTP 403 from www.bseindia.com",
-  "mahanadicoal.in refused us: HTTP 403 from www.mahanadicoal.in"
+  "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
- "generated": "2026-12-12T05:44:34Z",
+ "generated": "2026-12-12T10:44:23Z",
  "counts": {
-  "ipos": 22,
+  "ipos": 24,
   "listings": 1,
-  "needsReview": 36
+  "needsReview": 47
  }
 }

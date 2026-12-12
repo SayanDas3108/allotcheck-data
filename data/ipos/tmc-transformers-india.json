@@ -5,30 +5,49 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "Private Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 10.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
-    "totalShares": null
+    "totalShares": null,
+    "mandateEnd": "17:00"
   },
   "applications": null,
   "boaSubscription": null,
-  "closeDate": null,
+  "openDate": "2026-12-04",
+  "closeDate": "2026-12-08",
+  "rhpDate": "2026-11-30",
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "Survey No. 26 1/2 Part B, Village - Khandiwada, Vadodara- Halol Highway, Taluka - Waghodiya, Vadodara- 391510, Gujarat, India",
+    "phone": "+91 74350 00215",
+    "email": "cs@tmc-india.com",
+    "website": "https://www.tmc-india.com"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "tmctransformers.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
+  },
   "reservation": null,
   "strengths": [],
-  "risks": [],
+  "risks": [
+    {
+      "title": "66% of our revenue from operations, from sale of transformers to the railways sector. Any delay in tendering, award…",
+      "detail": "Our Company supplies transformers predominantly to EPC contractors executing infrastructure projects in the railways sector, as well as directly to the railways."
+    }
+  ],
   "objects": [],
   "financials": {
     "unit": "INR_CR",
@@ -51,7 +70,30 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/nov-2026/tmc-transformers-india-limited-rhp_103902.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796015464544.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-12T10:43:49Z",
+    "checks": {
+      "financials": "none found",
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": "fewer than 2 points",
+      "shareholderQuota": null
+    },
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation",
+      "issue"
+    ],
+    "absent": [],
+    "failedSince": "2026-12-12T10:43:49Z"
+  },
   "notes": null,
-  "updated": "2026-12-12T05:44:34Z"
+  "updated": "2026-12-12T10:44:23Z"
 }

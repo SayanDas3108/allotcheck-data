@@ -15,11 +15,14 @@
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
-    "totalShares": null
+    "totalShares": null,
+    "mandateEnd": null
   },
   "applications": null,
   "boaSubscription": null,
+  "openDate": null,
   "closeDate": "2026-10-23",
+  "rhpDate": null,
   "issuePrice": 693.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793186546562.pdf",
   "bse": null,
@@ -86,5 +89,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-12T05:44:34Z"
+  "updated": "2026-12-12T10:44:02Z"
 }

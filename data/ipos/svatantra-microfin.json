@@ -5,11 +5,16 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "Axis Capital Limited",
+    "IIFL Capital Services Limited",
+    "Company Limited",
+    "SBI Capital Markets Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 10.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
@@ -19,20 +24,119 @@
   },
   "applications": null,
   "boaSubscription": null,
-  "closeDate": null,
+  "closeDate": "2026-12-18",
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
-  "reservation": null,
-  "strengths": [],
-  "risks": [],
+  "company": {
+    "address": "Sunshine Tower, Level 20, Senapati Bapat Marg, Elphinstone Road, Mumbai – 400 013, Maharashtra, India",
+    "phone": "+91 22 6141 5900",
+    "email": "cs@svatantramicrofin.com",
+    "website": "https://www.svatantramicrofin.com"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "svatantra.ipo@in.mpms.mufg.com",
+    "website": null
+  },
+  "reservation": {
+    "qibPct": 50.0,
+    "niiPct": 15.0,
+    "retailPct": 35.0,
+    "anchorOfQibPct": 60.0,
+    "employeeCr": null
+  },
+  "strengths": [
+    {
+      "title": "1.India’s second largest and fastest growing NBFC-MFI, with consistent growth across volatile macroeconomic conditions",
+      "detail": "Our Company is the second largest NBFC-MFI in India as of September 30, 2026 and as of March 31, 2026, 2025 and 2024 in terms of AUM – MFI."
+    },
+    {
+      "title": "2.Strong legacy with institutional investors and an experienced Board and management team",
+      "detail": null
+    },
+    {
+      "title": "3.Geographically diversified microfinance network with pan-India, granular state and district-level penetration",
+      "detail": "As of September 30, 2026, our Company operated 2,267 branches across 20 states and 416 districts in India."
+    }
+  ],
+  "risks": [
+    {
+      "title": "We derive a significant portion of our revenue from operations from our microfinance business. The microfinance…",
+      "detail": "We derive a significant portion of our revenue from operations from our microfinance business."
+    },
+    {
+      "title": "An increase in the level of our non-performing assets (“NPAs”) or provisions may adversely affect our business…",
+      "detail": null
+    },
+    {
+      "title": "Our business is vulnerable to changes in interest rates. In the six months ended September 30, 2026 and 2025 and in…",
+      "detail": "Our results of operations depend, to a large extent, on our generation of net interest income, as our primary revenue source is interest income."
+    },
+    {
+      "title": "Any disruption in our sources of capital could have an adverse effect on our business, results of operations, cash…",
+      "detail": null
+    },
+    {
+      "title": "We may not be able to sustain or manage our growth or execute our growth strategies. If we fail to increase our…",
+      "detail": "We have historically grown our business through a combination of branch expansion, new borrower acquisition and increase in branch and field officer productivity."
+    },
+    {
+      "title": "We are expected to maintain optimal levels of operating expense, Impairment on financial instruments and Gross Stage…",
+      "detail": null
+    }
+  ],
   "objects": [],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "H1 FY27",
+        "end": null,
+        "revenue": 2645.7,
+        "pat": 695.31,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "H1 FY26",
+        "end": null,
+        "revenue": 1679.63,
+        "pat": 158.6,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 3742.52,
+        "pat": 649.4,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 3160.95,
+        "pat": 445.38,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 2209.8,
+        "pat": 345.14,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -51,7 +155,30 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/svatantra-microfin-limited-rhp_106218.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980663611.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-12T05:44:22Z",
+    "checks": {
+      "financials": null,
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": null,
+      "strengths": null,
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation",
+      "issue"
+    ],
+    "absent": [],
+    "failedSince": null
+  },
   "notes": null,
-  "updated": "2026-12-11T12:32:06Z"
+  "updated": "2026-12-12T05:44:34Z"
 }

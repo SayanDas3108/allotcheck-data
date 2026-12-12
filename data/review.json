@@ -134,7 +134,85 @@
  {
   "slug": "monomark-engineering-india",
   "name": "Monomark Engineering (India) Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "monomark-engineering-india",
+  "name": "Monomark Engineering (India) Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "monomark-engineering-india",
+  "name": "Monomark Engineering (India) Limited",
   "section": "strengths",
   "reason": "fewer than 2 points"
+ },
+ {
+  "slug": "paras-healthcare",
+  "name": "Paras Healthcare Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "paras-healthcare",
+  "name": "Paras Healthcare Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "paras-healthcare",
+  "name": "Paras Healthcare Limited",
+  "section": "issue",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "sfc-environmental-technologies",
+  "name": "SFC Environmental Technologies Ltd.",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "sfc-environmental-technologies",
+  "name": "SFC Environmental Technologies Ltd.",
+  "section": "issue",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "sillverton-industries",
+  "name": "Sillverton Industries Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "sillverton-industries",
+  "name": "Sillverton Industries Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "social-worth-technologies",
+  "name": "Social Worth Technologies Limited",
+  "section": "financials",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "social-worth-technologies",
+  "name": "Social Worth Technologies Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "svatantra-microfin",
+  "name": "Svatantra Microfin Limited",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
+ },
+ {
+  "slug": "svatantra-microfin",
+  "name": "Svatantra Microfin Limited",
+  "section": "issue",
+  "reason": "heading found in the document, content not read"
  }
 ]

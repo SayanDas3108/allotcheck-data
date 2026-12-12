@@ -5,13 +5,15 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "Bigshare Services Private Limited",
+  "registrarCode": "BIGSHARE",
+  "leadManagers": [
+    "Pantomath Capital Advisors Private Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 5.0,
   "issue": {
-    "freshCr": null,
+    "freshCr": 255.8,
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
@@ -19,16 +21,75 @@
   },
   "applications": null,
   "boaSubscription": null,
-  "closeDate": null,
+  "closeDate": "2026-12-18",
   "issuePrice": null,
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "9th KM, Bhopa Road, Muzaffarnagar-251001, Uttar Pradesh, India.",
+    "phone": "+91-9762401790",
+    "email": "cs@sillvertonindustries.com",
+    "website": "https://www.sillvertonindustries.com"
+  },
+  "registrarContact": {
+    "phone": "180 088 98711",
+    "email": "sillverton.ipo@pantomathgroup.com",
+    "website": "https://www.pantomathcapital.com"
+  },
   "reservation": null,
-  "strengths": [],
-  "risks": [],
+  "strengths": [
+    {
+      "title": "Diversified and continuously expanding paper-based product portfolio with wide industry application",
+      "detail": null
+    },
+    {
+      "title": "A comprehensive distribution network enabling access to diverse industries",
+      "detail": null
+    },
+    {
+      "title": "Strategically located, integrated facilities resulting in quality products and cost and operational efficiencies",
+      "detail": "Our Manufacturing Facility spread across 251,502 square meters (~58.92 acres) is located at Muzaffarnagar, Uttar Pradesh."
+    },
+    {
+      "title": "Focus on sustainability and recycling capabilities",
+      "detail": "India’s regulatory ban on single-use plastics, effective from July 2022, has emerged as a key structural tailwind for the paper industry, particularly in packaging applications."
+    },
+    {
+      "title": "Experienced Promoters with a legacy of industry presence demonstrating execution capabilities",
+      "detail": null
+    },
+    {
+      "title": "Financially stable business model",
+      "detail": "Our Company has organically grown its operations and has demonstrated an increase in revenues and profitability."
+    }
+  ],
+  "risks": [
+    {
+      "title": "The Competition Commission of India (“CCI”) had conducted a search operation at our Registered and Corporate Office",
+      "detail": null
+    },
+    {
+      "title": "While, we have a diversified product portfolio of paper-based products, however, during the six months period ended…",
+      "detail": null
+    },
+    {
+      "title": "Our dependence on our Subsidiary, Garg Duplex and Paper Mills Private Limited, for leased machinery,and land under an…",
+      "detail": null
+    },
+    {
+      "title": "Our business is dependent on our Manufacturing Facility",
+      "detail": "We operate from our Manufacturing Facility, situated at Muzaffarnagar, Uttar Pradesh with an area of 251,502 square meters (~58.92 acres)."
+    },
+    {
+      "title": "We are subject to environmental, health and safety laws, regulations and quality standards. Non-compliance with and…",
+      "detail": "We are subject to a wide range of laws and government regulations, including in relation to health and safety laws, labour, and environmental protection."
+    },
+    {
+      "title": "We are dependent on our top ten suppliers for procurement of raw materials and we do not enter into long-term…",
+      "detail": "We are dependent upon our suppliers for procurements of waste paper and pulp, the key raw materials used in manufacturing of our paper-based packaging products."
+    }
+  ],
   "objects": [],
   "financials": {
     "unit": "INR_CR",
@@ -51,7 +112,31 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/sillverton-industries-limited-rhp_106247.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796988474377.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-12T05:43:43Z",
+    "checks": {
+      "financials": "none found",
+      "objects": "none found",
+      "issue": null,
+      "reservation": "none found",
+      "strengths": null,
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ],
+    "failedSince": null
+  },
   "notes": null,
-  "updated": "2026-12-11T12:32:06Z"
+  "updated": "2026-12-12T05:44:34Z"
 }

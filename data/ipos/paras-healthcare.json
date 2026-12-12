@@ -5,11 +5,11 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
   "leadManagers": [],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 1.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
@@ -19,13 +19,22 @@
   },
   "applications": null,
   "boaSubscription": null,
-  "closeDate": null,
+  "closeDate": "2026-10-23",
   "issuePrice": 693.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793186546562.pdf",
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "1st Floor, Tower B, Paras Twin Towers, Golf Course Road, Sector 54, Gurugram – 122 002, Haryana, India",
+    "phone": "+91 124 430 2163",
+    "email": "cs@parashospitals.com",
+    "website": "https://www.parashospitals.com"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "parashealthcare.ipo@in.mpms.mufg.com",
+    "website": null
+  },
   "reservation": null,
   "strengths": [],
   "risks": [],
@@ -50,7 +59,32 @@
   "sources": {
     "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/paras-healthcare-limited-rhp_105284.html"
   },
-  "review": {},
+  "review": {
+    "prefilled": "prospectus",
+    "prefilledAt": "2026-12-12T05:42:10Z",
+    "checks": {
+      "financials": "none found",
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation",
+      "issue"
+    ],
+    "absent": [],
+    "failedSince": null,
+    "boaSearchedAt": "2026-12-12T05:44:34Z",
+    "boaSearches": 1
+  },
   "notes": null,
-  "updated": "2026-12-11T12:32:06Z"
+  "updated": "2026-12-12T05:44:34Z"
 }

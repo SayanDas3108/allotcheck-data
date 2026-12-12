@@ -5,11 +5,15 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "IIFL Capital Services Limited",
+    "Securities Limited",
+    "JM Financial Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 2.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
@@ -19,17 +23,39 @@
   },
   "applications": null,
   "boaSubscription": null,
-  "closeDate": null,
+  "closeDate": "2026-10-29",
   "issuePrice": 330.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793595624852.pdf",
   "bse": null,
   "shareholderQuota": null,
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "The Ambience Court, Hi-Tech Business Park, 21st Floor, Sector 19-D, Plot No. 2, Vashi, Navi Mumbai, Thane 400 705, Maharashtra, India",
+    "phone": "+91 22 4482 2717",
+    "email": "compliance@sfcenv.com",
+    "website": null
+  },
+  "registrarContact": {
+    "phone": "+91 8108114949",
+    "email": "sfcenvironmental.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
+  },
   "reservation": null,
   "strengths": [],
   "risks": [],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Prepayment of all or a portion of certain outstanding borrowings availed by our Company and our wholly owned Subsidiary, namely Vasudha Waste Treatment Private Limited",
+      "amountCr": 42.23
+    },
+    {
+      "text": "Funding our working capital requirements",
+      "amountCr": 74.92
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": 20.33
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
     "periods": []
@@ -50,7 +76,30 @@
   "sources": {
     "sebi": "https://www.sebi.gov.in/filings/public-issues/oct-2026/sfc-environmental-technologies-ltd-rhp_105380.html"
   },
-  "review": {},
+  "review": {
+    "prefilled": "prospectus",
+    "prefilledAt": "2026-12-12T05:43:14Z",
+    "checks": {
+      "financials": "none found",
+      "objects": null,
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "prefillVersion": 3,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation",
+      "issue"
+    ],
+    "absent": [],
+    "failedSince": null
+  },
   "notes": null,
-  "updated": "2026-12-11T12:32:06Z"
+  "updated": "2026-12-12T05:44:34Z"
 }

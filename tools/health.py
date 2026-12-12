@@ -12,7 +12,9 @@ MAX_AGE = timedelta(hours=12)
 
 def load(src):
     if src.startswith("https://"):
-        with urllib.request.urlopen(urllib.request.Request(src, headers={"Cache-Control": "no-cache"}), timeout=30) as r:
+        # A named agent: Cloudflare Pages answers 403 to Python's default "Python-urllib" agent.
+        headers = {"Cache-Control": "no-cache", "User-Agent": "allotcheck-health/1 (+https://github.com/SayanDas3108/allotcheck-data)"}
+        with urllib.request.urlopen(urllib.request.Request(src, headers=headers), timeout=30) as r:
             return json.load(r)
     with open(src, encoding="utf-8") as f:
         return json.load(f)

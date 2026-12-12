@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import bhav, boa, bse, checks, company, quota, radar, rhp, sebi  # noqa: E402
+from allotdata import bhav, boa, bse, checks, company, odds, quota, radar, rhp, sebi  # noqa: E402
 from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, PoliteClient  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
@@ -153,6 +153,14 @@ class Run:
             json.dump(st, f, ensure_ascii=False, indent=1)
         n = radar.publish(st, self.store, os.path.join(HERE, "public", "v1", "quota_radar.json"))
         self.source("sebi_drhp", True, f"{read} DRHPs read, {len(todo) - read} left, {n} issues with a shareholder quota")
+
+    # ---------- Past allotment odds (F5): Basis of Allotment archive ----------
+    def odds(self):
+        """Archives every closed IPO's final category subscription and official allotment ratios (never pruned) and
+        publishes public/v1/odds.json."""
+        rows = odds.archive(self.store.all(), self.store.listings(), os.path.join(HERE, "data", "odds_archive.json"))
+        n = odds.publish(rows, os.path.join(HERE, "public", "v1", "odds.json"))
+        self.source("odds", True, f"{n} past issues with official allotment data")
 
     def _save(self, rec):
         try:
@@ -656,6 +664,11 @@ def main():
             run.log(f"sebi_backfill failed: {type(e).__name__}: {e}")
         finally:
             run._write_backfill()
+    try:
+        run.odds()
+    except Exception as e:  # noqa: BLE001
+        failed = True
+        run.log(f"odds failed: {type(e).__name__}: {e}")
     try:
         run.listings()
     except Exception as e:  # noqa: BLE001

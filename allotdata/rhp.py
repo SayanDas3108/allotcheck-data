@@ -518,6 +518,8 @@ def extract_pages(pages):
         result["warnings"].append("Summary financial table not found. Enter the figures by hand.")
     result["company"] = parse_company_contact(cover)
     result["closeDate"] = parse_close_date(cover)
+    result["openDate"] = parse_open_date(cover)
+    result["mandateEnd"] = parse_mandate_end(cover)
     result["registrarContact"] = parse_registrar_contact(cover, result["registrar"])
     result["reservation"] = parse_reservation(pages)
     result["warnings"].append("Pre-filled by a script: check every value against the RHP before publishing.")
@@ -577,6 +579,37 @@ def sections_in(pages):
 
 
 _MONTHS = "JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER"
+
+
+def _cover_date(cover: str, verb: str):
+    from datetime import datetime
+    flat = re.sub(r"\s+", " ", cover)
+    m = re.search(r"(?:BID|OFFER|ISSUE)\s*/?\s*(?:OFFER|ISSUE)?\s*(?:PERIOD\s*)?" + verb + r"\s+ON\s*(?:\(\d\)|[*^#@]+)?\s*:?\s*"
+                  r"(?:[A-Z]+DAY,?\s*)?(" + _MONTHS + r")\s+(\d{1,2}),?\s*(\d{4})", flat, re.I)
+    if not m:
+        return None
+    try:
+        return datetime.strptime(f"{m.group(1).title()} {int(m.group(2))} {m.group(3)}", "%B %d %Y").date().isoformat()
+    except ValueError:
+        return None
+
+
+def parse_open_date(cover: str):
+    """'BID/ OFFER OPENS ON FRIDAY, DECEMBER 11, 2026' -> '2026-12-11', else None. The anchor investor date
+    ("ANCHOR INVESTOR BID/OFFER PERIOD …") has no "OPENS ON", so it is never taken."""
+    return _cover_date(cover, r"OPEN(?:S|ED)?")
+
+
+def parse_mandate_end(cover: str):
+    """'UPI mandate end time and date shall be at 5:00 pm on the Bid/ Issue Closing Date' -> '17:00', else None."""
+    flat = re.sub(r"\s+", " ", cover)
+    m = re.search(r"UPI mandate end time(?: and date)? (?:shall be|is) (?:at )?(\d{1,2})(?:[:.](\d{2}))?\s*([ap])\.?\s*m", flat, re.I)
+    if not m:
+        return None
+    h, mi = int(m.group(1)), int(m.group(2) or 0)
+    if m.group(3).lower() == "p" and h < 12:
+        h += 12
+    return f"{h:02d}:{mi:02d}" if 0 <= h < 24 and 0 <= mi < 60 else None
 
 
 def parse_close_date(cover: str):

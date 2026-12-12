@@ -28,6 +28,7 @@ ALLOWED_KEYS = {
     "exchanges", "faceValue", "issue", "objects", "financials", "kpis", "promoter", "rhpUrl", "sources",
     "updated", "review", "notes", "company", "registrarContact", "reservation", "strengths", "risks",
     "applications", "bse", "shareholderQuota", "issuePrice", "prospectusUrl", "boaSubscription", "closeDate",
+    "openDate", "rhpDate",
 }
 APP_CATEGORIES = {"QIB", "NII", "bNII", "sNII", "Retail", "Employee", "Shareholder", "Total"}
 # Application counts must link to an official document: an exchange, SEBI, or the registrar's own site.
@@ -121,10 +122,18 @@ def validate(rec: dict) -> dict:
     out["issue"]["totalShares"] = _num(iss.get("totalShares"), "issue.totalShares", 1, 1e11)
     out["applications"] = _applications(rec.get("applications"), [h for h in [company_host(rec)] if h])
     out["boaSubscription"] = _boa_subscription(rec.get("boaSubscription"))
-    cd = _str(rec.get("closeDate"), "closeDate", 10)
-    if cd and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", cd):
-        raise Invalid("closeDate: YYYY-MM-DD")
-    out["closeDate"] = cd
+    for f in ("openDate", "closeDate", "rhpDate"):
+        d = _str(rec.get(f), f, 10)
+        if d and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            raise Invalid(f"{f}: YYYY-MM-DD")
+        out[f] = d
+    if out["openDate"] and out["closeDate"] and out["openDate"] > out["closeDate"]:
+        raise Invalid("openDate after closeDate")
+    # UPI mandate end time on the closing day, as printed on the RHP cover ("HH:mm", IST).
+    me = _str(iss.get("mandateEnd"), "issue.mandateEnd", 5)
+    if me and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", me):
+        raise Invalid("issue.mandateEnd: HH:mm")
+    out["issue"]["mandateEnd"] = me
     out["issuePrice"] = _num(rec.get("issuePrice"), "issuePrice", 0, 1e6)
     out["prospectusUrl"] = _official(rec.get("prospectusUrl"), "prospectusUrl")
     out["bse"] = _bse(rec.get("bse"))
@@ -403,7 +412,7 @@ class Store:
                 if reason is not None and section in empty:
                     item[section] = empty[section]
             if res.get("issue") is not None:
-                item["issue"] = {k: v for k, v in item["issue"].items() if k in ("totalShares", "anchorShares")}
+                item["issue"] = {k: v for k, v in item["issue"].items() if k in ("totalShares", "anchorShares", "mandateEnd")}
             if item.get("bse") and item["bse"].get("preAnchorShares") and not item["issue"].get("totalShares"):
                 item["issue"]["totalShares"] = item["bse"]["preAnchorShares"]
             item["nkey"] = nkey(r["name"])

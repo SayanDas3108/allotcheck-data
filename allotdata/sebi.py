@@ -98,7 +98,8 @@ def browse_final_listing(days, min_interval=3.0, max_pages=40, log=print):
 
 def parse_filing_pdf(html: str):
     """Filing page -> the PDF URL inside its viewer iframe (…/web/?file=<pdf>)."""
-    m = re.search(r"file=(https://www\.sebi\.gov\.in/[^\"'&]+\.pdf)", html)
+    # SEBI writes the extension either way ("….pdf" or "….PDF", e.g. Oravel Stays, Dec 2026).
+    m = re.search(r"file=(https://www\.sebi\.gov\.in/[^\"'&]+\.pdf)", html, re.I)
     return m.group(1) if m else None
 
 

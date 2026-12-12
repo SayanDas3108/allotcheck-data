@@ -32,8 +32,9 @@ from allotdata.normalize import nkey  # noqa: E402
 from allotdata.store import Invalid, Store, validate_listing  # noqa: E402
 
 PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "objects", "financials", "company",
-                  "registrarContact", "reservation", "strengths", "risks", "closeDate")
+                  "registrarContact", "reservation", "strengths", "risks", "closeDate", "openDate")
 MAX_RHP_PER_RUN = 6
+MAX_DATES_PER_RUN = 30
 PREFILL_VERSION = 3   # bump when an RHP parser is fixed: records read by an older version are read again
 MAX_PROSPECTUS_PER_RUN = 10
 MAX_BOA_PER_RUN = 12
@@ -81,6 +82,8 @@ class Run:
             if rec is None:
                 rec = {"name": row["company"], "status": "draft", "sources": {"sebi": row["url"]}}
                 new += 1
+            # The date SEBI lists the RHP: tells a fresh offer document from a stale one with no dates.
+            rec["rhpDate"] = rec.get("rhpDate") or row["date"]
             if not rec.get("rhpUrl"):
                 try:
                     pdf = sebi.parse_filing_pdf(self.client.get(row["url"], ttl=30 * 86400))
@@ -103,7 +106,13 @@ class Run:
     def prefill(self):
         """Reads each RHP once; re-reads one whose sections failed after a day (parsers may have improved)."""
         done = 0
-        for rec in self.store.all():
+        # Never-read (or read by an older parser) first, newest RHP first: a backlog must not starve new IPOs.
+        def unread(r):
+            rv = r.get("review") or {}
+            return not rv.get("prefilledAt") or rv.get("prefillVersion") != PREFILL_VERSION
+        order = sorted(self.store.all(), key=lambda r: r.get("rhpDate") or "", reverse=True)   # newest first …
+        order.sort(key=lambda r: not unread(r))                                                 # … unread before read
+        for rec in order:
             src = rec.get("rhpUrl") or rec.get("prospectusUrl")    # the Prospectus has the same cover and sections
             if done >= MAX_RHP_PER_RUN or not src:
                 continue
@@ -124,6 +133,8 @@ class Run:
                 rec.setdefault("review", {}).update(prefilledAt=now_iso(), prefillVersion=PREFILL_VERSION)
                 self._save(rec)
                 continue
+            if got.get("mandateEnd"):
+                rec.setdefault("issue", {})["mandateEnd"] = got["mandateEnd"]
             for k in PREFILL_FIELDS:
                 if got.get(k) not in (None, [], {}, {"periods": []}):
                     rec[k] = got[k]
@@ -147,6 +158,34 @@ class Run:
             if self._save(rec):
                 done += 1
                 self.log(f"{'RHP' if rec.get('rhpUrl') else 'Prospectus'} read: {rec['name']}")
+
+    def cover_dates(self, limit=MAX_DATES_PER_RUN):
+        """Opening/closing date and UPI mandate end time from the first pages of each RHP still missing them. Cheap
+        (cover pages only), so it runs for every record the full read hasn't reached yet."""
+        n = 0
+        for rec in sorted(self.store.all(), key=lambda r: r.get("rhpDate") or "", reverse=True):
+            src = rec.get("rhpUrl")
+            if n >= limit or not src or (rec.get("openDate") and rec.get("closeDate")):
+                continue
+            try:
+                pdf = self.client.get(src, ttl=365 * 86400, binary=True)
+                cover = "\n".join(_pages(pdf, 4))
+            except Blocked as e:
+                self.log(f"RHP refused for {rec['name']}: {e}")
+                break
+            except Exception as e:  # noqa: BLE001 - a bad PDF must not stop the run
+                self.log(f"RHP cover unreadable for {rec['name']}: {type(e).__name__}")
+                continue
+            n += 1
+            got = {"openDate": rhp.parse_open_date(cover), "closeDate": rhp.parse_close_date(cover)}
+            for k, v in got.items():
+                if v and not rec.get(k):
+                    rec[k] = v
+            me = rhp.parse_mandate_end(cover)
+            if me:
+                rec.setdefault("issue", {})["mandateEnd"] = me
+            if self._save(rec) and (got["openDate"] or got["closeDate"]):
+                self.log(f"Dates read from the RHP cover: {rec['name']} {got['openDate']} – {got['closeDate']}")
 
     # ---------- 2. SEBI final prospectus -> issue price ----------
     def prospectus_prices(self):
@@ -535,7 +574,7 @@ def main():
     store = Store(HERE)
     run = Run(store, PoliteClient(os.path.join(HERE, ".cache")))
     failed = False
-    for step in (run.sebi_rhps, run.prefill, run.prospectus_prices):
+    for step in (run.sebi_rhps, run.cover_dates, run.prefill, run.prospectus_prices):
         try:
             step()
         except Exception as e:  # noqa: BLE001 - log and carry on with the other steps

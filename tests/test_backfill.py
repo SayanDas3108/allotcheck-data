@@ -155,3 +155,50 @@ class CoverAndCompanySiteTest(unittest.TestCase):
                 return pages[url]
         self.assertEqual(company.find_boa(Client(), "https://acme.com", "acme.com"),
                          ["https://acme.com/wp-content/uploads/Acme_BOA-Ad.pdf"])
+
+
+class CoverDatesTest(unittest.TestCase):
+    """Cover text as printed on real RHPs (Dec 2026)."""
+    TMC = ("ANCHOR INVESTOR BID/ ISSUE PERIOD Thursday, December 3, 2026 BID/ISSUE OPENS ON Friday, December 4, 2026 "
+           "BID/ISSUE CLOSES ON Tuesday, December 8, 2026^ ^ UPI mandate end time and date shall be at 5:00 pm on the "
+           "Bid/ Issue Closing Date.")
+    TRAVELSTACK = ("INVESTOR BIDDING DATE* Thursday, December 3, 2026 BID/OFFER OPENS ON Friday, December 4, 2026 "
+                   "BID/OFFER CLOSES ON** Tuesday, December 8, 2026*** *Our Company, in consultation with the BRLMs")
+    ATOMBERG = ("ANCHOR INVESTOR BID/OFFER PERIOD THURSDAY, DECEMBER 10, 2026 BID/ OFFER OPENS ON FRIDAY, DECEMBER 11, "
+                "2026 BID/ OFFER CLOSES ON TUESDAY DECEMBER 15, 2026*")
+
+    def test_open_and_close(self):
+        from allotdata.rhp import parse_close_date, parse_open_date
+        for text, o, c in ((self.TMC, "2026-12-04", "2026-12-08"), (self.TRAVELSTACK, "2026-12-04", "2026-12-08"),
+                           (self.ATOMBERG, "2026-12-11", "2026-12-15")):
+            self.assertEqual(parse_open_date(text), o)
+            self.assertEqual(parse_close_date(text), c)
+
+    def test_anchor_date_is_never_the_opening_date(self):
+        from allotdata.rhp import parse_open_date
+        self.assertIsNone(parse_open_date("ANCHOR INVESTOR BID/OFFER PERIOD THURSDAY, DECEMBER 10, 2026"))
+        self.assertIsNone(parse_open_date("BID/OFFER OPENS ON [●]"))
+
+    def test_mandate_end(self):
+        from allotdata.rhp import parse_mandate_end
+        self.assertEqual(parse_mandate_end(self.TMC), "17:00")
+        self.assertEqual(parse_mandate_end("UPI mandate end time and date shall be at 4.30 p.m. on the closing date"), "16:30")
+        self.assertIsNone(parse_mandate_end(self.ATOMBERG))
+
+    def test_filing_page_with_upper_case_pdf(self):
+        from allotdata import sebi
+        html = "<iframe src='../../../web/?file=https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF' width='100%'>"
+        self.assertEqual(sebi.parse_filing_pdf(html), "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF")
+
+
+class StoreDatesTest(unittest.TestCase):
+    def test_dates_and_mandate_validated_and_published(self):
+        from allotdata.store import Invalid, validate
+        r = validate({"name": "X Limited", "openDate": "2026-12-04", "closeDate": "2026-12-08", "rhpDate": "2026-11-30",
+                      "issue": {"mandateEnd": "17:00"}})
+        self.assertEqual((r["openDate"], r["closeDate"], r["rhpDate"], r["issue"]["mandateEnd"]),
+                         ("2026-12-04", "2026-12-08", "2026-11-30", "17:00"))
+        with self.assertRaises(Invalid):
+            validate({"name": "X Limited", "openDate": "2026-12-09", "closeDate": "2026-12-08"})
+        with self.assertRaises(Invalid):
+            validate({"name": "X Limited", "issue": {"mandateEnd": "5 pm"}})

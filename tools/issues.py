@@ -54,7 +54,7 @@ def main(path):
             print("updated:", t)
     for t, i in have.items():
         if t not in want:
-            gh("issue", "close", str(i["number"]), "--comment", "Every section reads now (or the record was removed). Closed by the fetcher.")
+            gh("issue", "close", str(i["number"]), "--comment", "Every section reads now, the IPO closed more than 3 days ago, or the record was removed. Closed by the fetcher.")
             print("closed:", t)
 
 

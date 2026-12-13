@@ -496,11 +496,23 @@ class Store:
         with open(os.path.join(self.root, "data", "status.json"), "w", encoding="utf-8") as f:
             json.dump(st, f, ensure_ascii=False, indent=1)
 
-    def review_items(self) -> list:
-        """Sections that failed their check: one GitHub Issue each (labelled needs-review)."""
+    STALE_DAYS = 3
+
+    def review_items(self, today: str = None) -> list:
+        """Sections that failed their check: one GitHub Issue each (labelled needs-review).
+
+        An IPO whose bidding closed more than STALE_DAYS days ago no longer matters for review: its items are left
+        out, so tools/issues.py closes its issue on the next run (no manual triage)."""
         from . import checks as _checks
+        from datetime import timedelta
+        if today is None:
+            today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")   # IST date
+        limit = (datetime.strptime(today, "%Y-%m-%d") - timedelta(days=self.STALE_DAYS)).strftime("%Y-%m-%d")
         out = []
         for r in self.all():
+            close = r.get("closeDate") or (r.get("bse") or {}).get("close")
+            if isinstance(close, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", close) and close < limit:
+                continue
             try:
                 v = validate(r)
             except Invalid as e:

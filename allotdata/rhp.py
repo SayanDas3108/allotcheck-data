@@ -21,7 +21,7 @@ REGISTRAR_CODES = [
 ]
 
 FIN_ROWS = {
-    "revenue": r"^revenue from operations",
+    "revenue": r"^(?:total )?revenue from operations",
     "pat": r"^(restated )?(net )?profit\s*(/\s*\(loss\))?\s*(after tax )?for the (period|year)|^(restated )?(net )?profit\s*(/\s*\(loss\))?\s*after tax|^profit for the (period|year)",
     "assets": r"^total assets$",
     "netWorth": r"^net ?worth|^total equity$",
@@ -71,16 +71,46 @@ def _label_for(month: str, year: int, stub: bool) -> str:
     return {"september": f"H1 FY{nxt:02d}", "december": f"9M FY{nxt:02d}", "june": f"Q1 FY{nxt:02d}"}.get(m, f"{month.title()[:3]} {year}")
 
 
+_MONTH_NO = {m: k + 1 for k, m in enumerate(_MONTHS.split("|"))}
+# Column-header dates as RHPs print them: "June 30, 2026", "31st March 2026", "31 March, 2026", "30-06-2026".
+_ANY_DATE = re.compile(rf"\b(?:(?P<m1>{_MONTHS})\s+(?P<d1>\d{{1,2}}),?\s*(?P<y1>\d{{4}})"
+                       rf"|(?P<d2>\d{{1,2}})(?:st|nd|rd|th)?\s+(?P<m2>{_MONTHS}),?\s*(?P<y2>\d{{4}})"
+                       rf"|(?P<d3>\d{{1,2}})[-./](?P<n3>\d{{1,2}})[-./](?P<y3>20\d{{2}}))\b", re.I)
+_MONTH_NAMES = _MONTHS.split("|")
+
+
 def _period_labels(lines):
     """Ordered period labels from a table header, e.g. ['H1 FY27', 'H1 FY26', 'FY26', 'FY25', 'FY24']."""
     head = " ".join(lines[:45])
-    cut = re.search(r"\b(revenue from operations|assets|income)\b", head, re.I)
+    # The header ends where the rows start. "Income" alone is not enough: headings say "(including other
+    # comprehensive income)" above the dates.
+    cut = re.search(r"\brevenue\s+from\s+operations\b", head, re.I)
+    if not cut:
+        first = _ANY_DATE.search(head)
+        cut = re.search(r"\b(assets|income)\b", head[first.end():] if first else head, re.I)
+        if cut and first:
+            head = head[:first.end() + cut.start()]
+            cut = None
     if cut:
         head = head[:cut.start()]
     labels = []
-    for m in _DATE.finditer(head):
-        lab = _label_for(m.group(1), int(m.group(3)), False)
-        labels.append(lab)
+    for m in _ANY_DATE.finditer(head):
+        if m.group("m1"):
+            month, year = m.group("m1"), int(m.group("y1"))
+        elif m.group("m2"):
+            month, year = m.group("m2"), int(m.group("y2"))
+        else:
+            n = int(m.group("n3"))
+            if not 1 <= n <= 12:
+                continue
+            month, year = _MONTH_NAMES[n - 1], int(m.group("y3"))
+        labels.append(_label_for(month, year, False))
+    # "Three months ended June 30, 2026 | June 30, 2025 | Fiscal 2026 | 2025 | 2024": bare years after "Fiscal".
+    rest = _ANY_DATE.sub(" ", head)
+    fy = re.search(r"\b(?:fiscal|financial\s+year)\b", rest, re.I)
+    if fy:
+        for y in re.findall(r"\b(20\d{2})\b", rest[fy.start():]):
+            labels.append(f"FY{int(y) % 100:02d}")
     if not labels:
         for m in _FISCAL.finditer(head):
             y = int(m.group(1)); y = y if y > 100 else 2000 + y
@@ -107,8 +137,11 @@ def _values_after(lines, i, n):
     while len(vals) < n and j < len(lines):
         ln = lines[j]
         v = to_number(ln)
-        if v is not None or ln in _DASH:
+        toks = ln.split()
+        if v is not None or ln in _DASH or ln.lower() in _DASH:
             vals.append(v)
+        elif len(toks) > 1 and all(to_number(t) is not None or t in _DASH for t in toks):
+            vals.extend(to_number(t) for t in toks)
         elif re.search(r"[A-Za-z]{2,}", ln):
             if vals or wrapped >= 2:
                 break
@@ -117,11 +150,17 @@ def _values_after(lines, i, n):
     return vals if len(vals) >= n else None
 
 
+_ENUM = re.compile(r"^(?:\(?[a-z]\)|\(?[ivx]+\)|[ivx]+\.|[a-z]\.|\d+\.|\(\d+\))\s+", re.I)
+
+
 def _rows(lines, rx, n):
+    """Rows whose label matches rx. Labels may start with "(a)", "I." or "1." and may wrap over up to three lines."""
     out = []
     for i, ln in enumerate(lines):
-        label = re.sub(r"\s+", " ", ln).strip()
-        if rx.search(label) or (i + 1 < len(lines) and rx.search(label + " " + lines[i + 1].strip())):
+        label = _ENUM.sub("", re.sub(r"\s+", " ", ln).strip())
+        two = label + " " + lines[i + 1].strip() if i + 1 < len(lines) else None
+        three = two + " " + lines[i + 2].strip() if two is not None and i + 2 < len(lines) else None
+        if rx.search(label) or (two and rx.search(two)) or (three and rx.search(three)):
             v = _values_after(lines, i, n)
             if v:
                 out.append(v[:n])
@@ -168,12 +207,28 @@ def _periods(labels, values, factor):
     return periods
 
 
+def _flat(t: str) -> str:
+    return re.sub(r"\s+", " ", t).upper()
+
+
+# The summary statements' headings as RHPs print them (checked on 15 RHPs, Oct-Dec 2026): "Summary of restated
+# consolidated statement of profit and loss", "SUMMARY RESTATED STATEMENT OF PROFIT AND LOSS", "Restated Consolidated
+# Statement of Profit & Loss", "SUMMARY OF RESTATED CONSOLIDATED INFORMATION OF PROFIT AND LOSS", "Summary of the
+# restated consolidated statements of profit and loss", ...
+_STMT = (r"(?:SUMMARY\s+(?:OF\s+)?(?:THE\s+)?)?(?:RESTATED\s+)?(?:SUMMARY\s+)?(?:CONSOLIDATED\s+|STANDALONE\s+)?(?:SUMMARY\s+)?"
+         r"(?:STATEMENTS?|INFORMATION)\s+OF\s+")
+_PL_HEAD = re.compile(r"(?:SUMMARY|RESTATED)[^.]{0,60}?" + _STMT + r"(?:RESTATED\s+)?(?:CONSOLIDATED\s+)?PROFIT\s*(?:AND|&)\s*LOSS"
+                      r"|SUMMARY\s+(?:STATEMENT\s+)?OF\s+(?:RESTATED\s+)?(?:CONSOLIDATED\s+)?PROFIT\s*(?:AND|&)\s*LOSS")
+_BS_HEAD = re.compile(r"(?:SUMMARY|RESTATED)[^.]{0,60}?" + _STMT + r"(?:RESTATED\s+)?(?:CONSOLIDATED\s+)?ASSETS\s*(?:AND|&)\s*LIABILITIES"
+                      r"|SUMMARY\s+(?:STATEMENT\s+)?OF\s+(?:RESTATED\s+)?(?:CONSOLIDATED\s+)?ASSETS\s*(?:AND|&)\s*LIABILITIES")
+
+
 def parse_restated_summary(pages):
     """'Summary of assets and liabilities' + 'Summary of profit and loss' pages (restated, ₹ million usually)."""
-    pl = next((i for i, t in enumerate(pages[:250]) if re.search(r"SUMMARY (STATEMENT )?OF (RESTATED )?(CONSOLIDATED )?PROFIT AND LOSS", t.upper())
-               and re.search(r"revenue from operations", t, re.I)), None)
-    bs = next((i for i, t in enumerate(pages[:250]) if re.search(r"SUMMARY (STATEMENT )?OF (RESTATED )?(CONSOLIDATED )?ASSETS AND LIABILITIES", t.upper())
-               and re.search(r"total (assets|equity)", t, re.I)), None)
+    pl = next((i for i, t in enumerate(pages[:250]) if _PL_HEAD.search(_flat(t)[:400]) and not re.search(r"PRO\s*FORMA", _flat(t)[:400])
+               and re.search(r"revenue\s+from\s+operations", t, re.I)), None)
+    bs = next((i for i, t in enumerate(pages[:250]) if _BS_HEAD.search(_flat(t)[:400]) and not re.search(r"PRO\s*FORMA", _flat(t)[:400])
+               and re.search(r"total\s+(assets|equity)", t, re.I)), None)
     if pl is None:
         return None
     pl_lines = [ln.strip() for ln in pages[pl].splitlines() if ln.strip()]
@@ -260,17 +315,85 @@ def parse_face_value(cover: str):
     return float(m.group(1)) if m else None
 
 
+_AMT = r"AGGREGATING (?:UP )?TO ₹\s*([\d,]+(?:\.\d+)?)\s*[*^#]*\s*(MILLION|LAKHS?|CRORES?)"
+_UNIT = {"million": 0.1, "lakh": 0.01, "lakhs": 0.01, "crore": 1.0, "crores": 1.0}
+
+
+_CELL = re.compile(r"Not applicable|(?:up to )?(?:[\d,]+|\[\s*[●•]?\s*\])\s*[*^#]*\s*Equity Shares.{0,260}?aggregating (?:up )?to\s*₹\s*"
+                   r"([\d,]+(?:\.\d+)?|\[\s*[●•]?\s*\])\s*[*^#]*\s*(million|lakhs?|crores?)", re.I)
+
+
+def _details_table(flat):
+    """The cover's "DETAILS OF THE ISSUE/OFFER TO THE PUBLIC" table: Fresh Issue | Offer for Sale | Total cells, each
+    "Not applicable" or "N Equity Shares ... aggregating to ₹ X million". -> (fresh, ofs, total) in ₹ crore; 0.0 for
+    "Not applicable", None for a placeholder or a missing cell."""
+    m = re.search(r"DETAILS OF (?:THE )?(?:ISSUE|OFFER)(?: TO (?:THE )?PUBLIC)?(?! FOR SALE)\b", flat, re.I)
+    if not m:
+        return None
+    tail = flat[m.end():m.end() + 1800]
+    # The row starts with its type, right before the first cell (the header row names the same words without cells).
+    kind = re.search(r"(Fresh Issue and Offer for Sale|Fresh Issue \+ Offer for Sale|Offer for Sale|Fresh Issue)\s+"
+                     r"(?=Not applicable|(?:up to )?(?:[\d,]+|\[\s*[●•]?\s*\])\s*[*^#]*\s*Equity)", tail, re.I)
+    if not kind:
+        return None
+    cells = []
+    for c in _CELL.finditer(tail[kind.end():]):
+        if c.group(0).lower() == "not applicable":
+            cells.append(0.0)
+        else:
+            v = to_number(c.group(1)) if "[" not in c.group(1) else None
+            cells.append(round(v * _UNIT[c.group(2).lower()], 2) if v is not None else None)
+        if len(cells) == 3:
+            break
+    k = kind.group(1).lower()
+    if k == "fresh issue":                       # no OFS column value needed
+        fresh = cells[0] if cells else None
+        return fresh, 0.0, fresh
+    if k == "offer for sale":
+        ofs = next((c for c in cells if c), None)
+        return 0.0, ofs, ofs
+    if len(cells) >= 2:
+        f, o = cells[0], cells[1]
+        t = cells[2] if len(cells) > 2 else None
+        # The total cell can be unreadable ("20,923,52 0 Equity Shares") so the next match comes from a later table.
+        if f is not None and o is not None and (t is None or abs(f + o - t) > max(0.02 * (f + o), 0.5)):
+            t = round(f + o, 2)
+        return f, o, t
+    return None
+
+
+_AMT = r"AGGREGATING (?:UP )?TO ₹\s*([\d,]+(?:\.\d+)?)\s*[*^#]*\s*(MILLION|LAKHS?|CRORES?)"
+_UNIT = {"million": 0.1, "lakh": 0.01, "lakhs": 0.01, "crore": 1.0, "crores": 1.0}
+
+
 def parse_issue(cover: str):
-    """Fresh issue / offer for sale amounts in ₹ crore when the RHP states them (often '[●]' until pricing)."""
+    """Fresh issue / offer for sale amounts in ₹ crore when the document states them (often '[●]' in an RHP until
+    pricing). First the cover's "Details of the issue to the public" table, else the cover's own sentence:
+    "FRESH ISSUE OF UP TO 7,215,007 EQUITY SHARES ... AGGREGATING UP TO ₹ 5,000.00 MILLION", "OFFER FOR SALE (THE
+    “OFFER FOR SALE”) OF ...", or a fresh issue only: "PUBLIC OFFER OF 2,70,00,000 EQUITY SHARES ... AGGREGATING TO
+    ₹ 17,550 LAKHS (“THE ISSUE”)" (RHPs and Prospectuses, Oct-Dec 2026)."""
+    flat = re.sub(r"\s+", " ", cover)
+    tab = _details_table(flat)
+    if tab and tab[0] is not None and tab[1] is not None:
+        f, o, t = tab
+        return {"freshCr": f, "ofsCr": o, "totalCr": t if t is not None else round(f + o, 2)}
+
     def amount(rx):
-        m = re.search(rx + r".{0,400}?AGGREGATING UP TO ₹\s*([\d,]+(?:\.\d+)?)\s*(MILLION|LAKHS?|CRORES?)", cover, re.I | re.S)
+        m = re.search(rx + r"(?:UP TO )?(?:[\d,]+|\[\s*[●•]?\s*\])\s*[*^#]*\s*EQUITY SHARES.{0,400}?" + _AMT, flat, re.I)
         if not m:
             return None
         v = to_number(m.group(1))
-        f = {"million": 0.1, "lakh": 0.01, "lakhs": 0.01, "crore": 1.0, "crores": 1.0}[m.group(2).lower()]
-        return round(v * f, 2) if v is not None else None
-    fresh = amount(r"FRESH ISSUE OF UP TO")
-    ofs = amount(r"OFFER FOR SALE OF UP TO")
+        return round(v * _UNIT[m.group(2).lower()], 2) if v is not None else None
+    fresh = amount(r"FRESH ISSUE OF ")
+    ofs = amount(r"OFFER FOR SALE (?:\(THE [^)]{0,40}\) )?OF ")
+    has_ofs = re.search(r"OFFER FOR SALE (?:\(THE [^)]{0,40}\) )?OF (?:UP TO )?(?:[\d,]|\[)", flat, re.I)
+    has_fresh = re.search(r"FRESH ISSUE OF (?:UP TO )?(?:[\d,]|\[)", flat, re.I)
+    if fresh is None and not has_ofs:
+        fresh = amount(r"\b(?:ISSUE|OFFER) OF ")                 # a fresh issue only: the whole issue is fresh
+        if fresh is not None:
+            ofs = 0.0
+    elif ofs is not None and not has_fresh:
+        fresh = 0.0                                             # an offer for sale only
     total = round(fresh + ofs, 2) if fresh is not None and ofs is not None else None
     return {"freshCr": fresh, "ofsCr": ofs, "totalCr": total}
 
@@ -278,47 +401,133 @@ def parse_issue(cover: str):
 _PLACEHOLDER = re.compile(r"^\[?\s*[●•]\s*\]?(\(\d\))*$")
 
 
+_OBJ_HEAD = re.compile(r"^\s*(?:requirement of funds and |proposed |estimated )?(?:schedule of (?:implementation and )?)?"
+                       r"(?:utili[sz]ation and deployment|utili[sz]ation|deployment) of (?:the )?net (?:issue |offer )?proceeds\s*:?\s*$",
+                       re.I | re.M)
+_OBJ_COLS = re.compile(r"amount|particulars|percentage|% of|^fiscal\s+\d{4}", re.I)
+
+
 def parse_objects(pages):
     """Rows of the 'Utilisation of Net Proceeds' table: [{'text', 'amountCr'}]. amountCr is None while the RHP
-    still shows a placeholder ([●]), e.g. for general corporate purposes."""
+    still shows a placeholder ([●]), e.g. for general corporate purposes.
+    Headings seen: "Utilisation of Net Proceeds", "Requirement of Funds and Utilisation of Net Proceeds", "PROPOSED
+    UTILISATION OF NET ISSUE PROCEEDS", "Estimated Utilization of Net Proceeds" (RHPs, Oct-Dec 2026). Every such
+    heading is tried, in page order, until one has a readable table."""
     for idx, t in enumerate(pages):
-        m = re.search(r"^\s*utili[sz]ation of (the )?net proceeds\s*$", t, re.I | re.M)
-        if not m:
-            continue
-        body = t[m.end():] + "\n" + (pages[idx + 1] if idx + 1 < len(pages) else "")
-        factor = unit_factor(body[:600]) or unit_factor(t) or 0.1
-        lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
-        start = next((k + 1 for k, ln in enumerate(lines[:12]) if re.search(r"amount|particulars", ln, re.I)
-                      and not re.search(r"amount|particulars", lines[k + 1] if k + 1 < len(lines) else "", re.I)), None)
-        if start is None:
-            continue
-        out, buf = [], []
-        for ln in lines[start:start + 60]:
-            # A footnote marker on its own line ("(2)") starts the notes: to_number would read it as -2.
-            if re.match(r"^\(\d\)", ln):
-                break
-            # The table's header repeated at the top of the next page.
-            if re.search(r"^(sr\.?|no\.|particulars|estimated amount|amount)\b", ln, re.I) and to_number(ln) is None:
-                buf = []
-                continue
-            v = to_number(ln.replace("Up to", "").strip())
-            if v is not None and v < 0:
-                v = None
-                continue
-            if v is not None or _PLACEHOLDER.match(ln):
-                text = re.sub(r"(\s*\(\d\))+\s*$", "", re.sub(r"^\d+\.\s*", "", " ".join(buf).strip())).strip()
-                if re.match(r"^(total )?net proceeds|^total", text, re.I):
-                    break
-                if 5 <= len(text) <= 300:
-                    out.append({"text": text, "amountCr": round(v * factor, 2) if v is not None else None})
-                buf = []
-            else:
-                buf.append(ln)
-                if len(buf) > 5:
-                    break
-        if out:
-            return out[:12]
+        for m in _OBJ_HEAD.finditer(t):
+            out = _objects_table(t[m.end():] + "\n" + (pages[idx + 1] if idx + 1 < len(pages) else ""), t)
+            if out:
+                return out[:12]
+    # A single object with no table (NBFCs: "proposes to utilize the Net Proceeds from the Fresh Issue towards
+    # augmenting our Company's Tier I capital base ... (“Object”)"): the object, no amount.
+    for t in pages:
+        m = re.search(r"proposes to utili[sz]e the Net Proceeds (?:from the Fresh Issue )?towards (.{10,300}?)\s*\(\s*[“\"]Object[”\"]\s*\)",
+                      re.sub(r"\s+", " ", t), re.I)
+        if m:
+            text = m.group(1).strip().rstrip(",;")
+            return [{"text": text[0].upper() + text[1:], "amountCr": None}]
     return []
+
+
+def _objects_table(body, page):
+    factor = unit_factor(body[:600]) or unit_factor(page) or 0.1
+    lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    start = next((k + 1 for k, ln in enumerate(lines[:12]) if _OBJ_COLS.search(ln)
+                  and not _OBJ_COLS.search(lines[k + 1] if k + 1 < len(lines) else "")), None)
+    if start is None:
+        # A very wide header (Sillverton: eight columns, one word a line) hides the amount column: start at row "1.".
+        start = next((k for k, ln in enumerate(lines[:60]) if re.match(r"^1\.(?:\s+[A-Za-z].*)?$", ln)), None)
+        if start is None:
+            return []
+    # A many-line column header ("Total | estimated | cost | Estimated amount to be | funded from Net | Proceeds(1) |
+    # Fiscal 2027"): the rows start at the first "1." when there is one before any amount.
+    first_num = next((k for k in range(start, min(len(lines), start + 60)) if _cell_number(lines[k]) is not None), None)
+    enum = next((k for k in range(start, min(len(lines), start + 60)) if re.match(r"^(?:1\.|\(i\)|i\.)(?:\s+[A-Za-z].*)?$", lines[k])), None)
+    header = " ".join(lines[:start if enum is None or (first_num is not None and enum >= first_num) else enum])
+    if enum is not None and (first_num is None or enum < first_num):
+        start = enum
+    # Several amount columns where the first is the total cost, not the part paid from the Net Proceeds: an amount is
+    # kept only when the row's first two figures agree (otherwise the column can't be told apart: hidden).
+    multi = bool(re.search(r"total\s+estimated", header, re.I) and re.search(r"from\s+(?:the\s+)?net\s+proceeds", header, re.I))
+    out, buf = [], []
+    k = start
+    end = min(len(lines), start + 80)
+    while k < end:
+        ln = lines[k]
+        k += 1
+        # A footnote marker on its own line ("(2)") starts the notes: to_number would read it as -2.
+        if re.match(r"^\(\d\)", ln):
+            break
+        if ln.lower() in ("nil", "-", "–", "—"):              # an empty cell of another column
+            continue
+        if _OBJ_HEAD.match(ln) or re.match(r"^(?:proposed\s+)?schedule of (?:implementation|deployment)", ln, re.I):
+            break                                               # the next table (deployment schedule) starts
+        if re.match(r"^(?:total\s+)?(?:net|gross)\s+proceeds\b|^(?:grand\s+)?total\b", ln, re.I) and _cell_number(ln) is None:
+            # The total row: a label still waiting for its amount ("General corporate purposes" at [●]) is kept.
+            _add_object(out, buf, None, factor)
+            break
+        # The table's header repeated at the top of the next page.
+        if re.search(r"^(sr\.?|no\.|particulars|estimated amount|amount)\b", ln, re.I) and to_number(ln) is None:
+            buf = []
+            continue
+        ph = re.match(r"^(.*?)\s*\[\s*[●•]\s*\][*^#]*(?:\(\d\))*$", ln)
+        if ph and ph.group(1) and re.search(r"[A-Za-z]{3}", ph.group(1)):   # "General corporate purposes^ [●]"
+            buf.append(ph.group(1))
+            ln = "[●]"
+        v = _cell_number(ln)
+        if v is not None and v < 0:
+            continue
+        if v is not None or _PLACEHOLDER.match(ln):
+            row = [v]
+            while k < end:
+                nxt = lines[k]
+                toks = nxt.split()
+                if _cell_number(nxt) is not None or nxt.lower() in ("nil", "-", "–", "—"):
+                    row.append(_cell_number(nxt))
+                elif len(toks) > 1 and all(_cell_number(t) is not None or t.lower() in ("nil", "-") for t in toks):
+                    row.extend(_cell_number(t) for t in toks)      # "1,134.63 1,690.97": two cells on one line
+                else:
+                    break
+                k += 1
+            amount = v
+            if multi and v is not None and not (len(row) > 1 and row[1] is not None and abs(row[1] - v) < 0.005):
+                amount = None
+            _add_object(out, buf, amount, factor)
+            buf = []
+        else:
+            buf.append(ln)
+            # Labels wrap one or two words a line in narrow columns: stop on length, not on line count.
+            if len(buf) > 16 or len(" ".join(buf)) > 320:
+                break
+    return out
+
+
+def _add_object(out, buf, v, factor):
+    text = " ".join(buf).strip()
+    text = re.sub(r"^\((?:₹|rs\.?|inr|in)[^)]{0,20}\)\s*", "", text, flags=re.I)   # "(₹ million)" left from the header
+    # Header words left over: "Percentage of Net | Proceeds (%)", "Proceeds (in ₹ million) (%)"
+    text = re.sub(r"^(?:net\s+)?proceeds\s*(?:\((?:in\s+)?₹[^)]*\)\s*)?(?:\(%\)\s*)?", "", text, flags=re.I)
+    text = re.sub(r"\s*\[\s*[●•]?\s*\]?[*^#]*$", "", text)                        # "General corporate purposes^ [●]*"
+    text = re.sub(r"^(?:\d+\.|\([ivx]+\)|[ivx]+\.)\s*", "", text, flags=re.I)
+    text = re.sub(r"(\s*\(\d\))+\s*$", "", text).strip()
+    text = re.sub(r"[#*^]+$", "", text).strip()
+    # "a. Our wholly-owned Subsidiaries ..." rows split the row above: counting them would count it twice.
+    if re.match(r"^(?:[a-z][.)]|\([a-z]\))\s", text):
+        return
+    # "... towards: (a) Captive Power Plant;" the row is split into parts: keep the object, not the first part's amount.
+    cut = re.search(r"\s\(a\)\s", text)
+    if cut:
+        text, v = text[:cut.start()].rstrip(" :;,"), None
+    if 5 <= len(text) <= 300:
+        out.append({"text": text, "amountCr": round(v * factor, 2) if v is not None else None})
+
+
+def _cell_number(ln: str):
+    """An amount cell: '329.24', '329.24*', 'Up to 45.00', '1,234.50(1)'. A bare '1.' row number is not one."""
+    t = re.sub(r"(?:\*+|\^+|#+|(?:\(\d\))+)$", "", ln.replace("Up to", "").strip()).strip()
+    if re.fullmatch(r"\d{1,2}\.?", t):
+        return None
+    return to_number(t)
 
 
 # ---------------- Contacts, reservation, strengths and risks (drafts for review) ----------------
@@ -572,12 +781,21 @@ _HEADINGS = {
 }
 
 
+_PURE_OFS = re.compile(r"(?:our company|the company|we) will not receive (?:any (?:of the )?)?(?:the )?(?:offer )?proceeds", re.I)
+
+
 def sections_in(pages):
     """-> (present, absent): sections whose heading is / is not in the document. "issue" counts as absent while the
     cover still shows "[●]" for the amounts (the RHP is filed before pricing); it is present once amounts are printed."""
     text = "\n".join(pages)
     present = [k for k, rx in _HEADINGS.items() if re.search(rx, text, re.I)]
     absent = [k for k in _HEADINGS if k not in present]
+    # A pure offer for sale has no objects table: "Our Company will not receive any proceeds from the Offer".
+    flat = re.sub(r"\s+", " ", text)
+    # Mixed issues say "will not receive any proceeds from the Offer for Sale": only the sale part, so not pure OFS.
+    if "objects" in present and any(not re.search(r"sale|selling", flat[m.end():m.end() + 80], re.I) for m in _PURE_OFS.finditer(flat)):
+        present.remove("objects")
+        absent.append("objects")
     cover = "\n".join(pages[:4])
     if re.search(r"AGGREGATING\s+UP\s+TO\s*₹?\s*\[?●", cover, re.I) or not re.search(r"fresh\s+issue|offer\s+for\s+sale", cover, re.I):
         absent.append("issue")

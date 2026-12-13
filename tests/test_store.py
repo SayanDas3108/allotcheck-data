@@ -269,6 +269,13 @@ class ReviewNoiseTest(unittest.TestCase):
         self.assertIn(("financials", "heading found in the document, content not read"), got)
         self.assertFalse({s for s, _ in got} & {"objects", "issue", "strengths", "risks", "reservation"})
 
+    def test_ipo_closed_more_than_three_days_ago_opens_nothing(self):
+        review = {"prefilledAt": "2026-12-11T00:00:00Z", "present": ["financials"], "absent": []}
+        self.store.save({"name": "Acme Widgets Limited", "status": "draft", "rhpUrl": "https://www.sebi.gov.in/a.pdf",
+                         "openDate": "2026-12-01", "closeDate": "2026-12-03", "review": review})
+        self.assertTrue(self.store.review_items(today="2026-12-06"))     # 3 days after close: still reviewed
+        self.assertEqual(self.store.review_items(today="2026-12-07"), [])  # 4 days: no longer matters, issue closes
+
 
 class RulesTest(unittest.TestCase):
     def test_shipped_rules_validate_and_link_only_official_pages(self):

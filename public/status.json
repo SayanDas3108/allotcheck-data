@@ -1,48 +1,48 @@
 {
  "run": {
-  "started": "2026-12-13T16:41:07Z",
-  "finished": "2026-12-13T16:41:21Z",
+  "started": "2026-12-13T23:41:22Z",
+  "finished": "2026-12-13T23:41:38Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-13T16:41:12Z",
+   "at": "2026-12-13T23:41:26Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-13T16:41:16Z",
+   "at": "2026-12-13T23:41:33Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-13T16:41:20Z",
+   "at": "2026-12-13T23:41:37Z",
    "note": "0 DRHPs read, 0 left, 5 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-13T16:41:20Z",
+   "at": "2026-12-13T23:41:38Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-13T16:41:20Z",
+   "at": "2026-12-13T23:41:38Z",
    "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-13T16:41:21Z",
+   "at": "2026-12-13T23:41:38Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-13T16:41:21Z",
+   "at": "2026-12-13T23:41:38Z",
    "note": "2 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-13T16:41:21Z",
+   "at": "2026-12-13T23:41:38Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -51,7 +51,7 @@
   "RHP read: Monomark Engineering (India) Limited",
   "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
- "generated": "2026-12-13T16:41:21Z",
+ "generated": "2026-12-13T23:41:38Z",
  "counts": {
   "ipos": 24,
   "listings": 1,

@@ -71,10 +71,60 @@
     }
   ],
   "risks": [],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Financing the capital expenditure requirement towards expansion of our existing Unit III at Vadodara by increasing the manufacturing capacity of copper cathodes;",
+      "amountCr": 32.92
+    },
+    {
+      "text": "Pre-payment or scheduled re-payment of a portion of certain outstanding borrowings availed by our Company",
+      "amountCr": 40.0
+    },
+    {
+      "text": "General Corporate Purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 285.57,
+        "pat": 15.22,
+        "assets": 326.12,
+        "netWorth": 152.0,
+        "borrowings": 39.39
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 816.99,
+        "pat": 49.92,
+        "assets": 322.31,
+        "netWorth": 136.82,
+        "borrowings": 40.86
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 607.65,
+        "pat": 20.38,
+        "assets": 251.36,
+        "netWorth": 83.96,
+        "borrowings": 26.73
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 511.15,
+        "pat": 9.3,
+        "assets": 181.27,
+        "netWorth": 63.45,
+        "borrowings": 25.5
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -95,10 +145,10 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:15Z",
+    "prefilledAt": "2026-12-13T09:18:30Z",
     "checks": {
-      "financials": "none found",
-      "objects": "none found",
+      "financials": null,
+      "objects": null,
       "issue": "none found",
       "reservation": null,
       "strengths": null,
@@ -106,7 +156,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -121,5 +171,5 @@
     "boaSearches": 3
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

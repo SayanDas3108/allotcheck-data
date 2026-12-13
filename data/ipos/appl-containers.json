@@ -60,7 +60,44 @@
   ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 27.5,
+        "pat": 3.33,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 22.07
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 117.56,
+        "pat": 15.74,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 24.22
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 325.82,
+        "pat": 51.92,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 23.11
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 243.94,
+        "pat": 26.19,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 36.03
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -81,9 +118,9 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:37:46Z",
+    "prefilledAt": "2026-12-13T09:18:01Z",
     "checks": {
-      "financials": "none found",
+      "financials": null,
       "objects": null,
       "issue": "none found",
       "reservation": "none found",
@@ -91,7 +128,7 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -105,5 +142,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

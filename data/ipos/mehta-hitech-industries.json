@@ -62,10 +62,60 @@
     }
   ],
   "risks": [],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Funding capital expenditure requirements for civil construction work and towards purchase of equipment, plant and machinery for setting up new manufacturing facility at Sanand GIDC, Ahmedabad District, Gujarat",
+      "amountCr": 75.0
+    },
+    {
+      "text": "Funding working capital requirements of our Company",
+      "amountCr": 30.0
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 86.79,
+        "pat": 4.32,
+        "assets": 226.0,
+        "netWorth": 72.98,
+        "borrowings": 53.3
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 329.14,
+        "pat": 11.98,
+        "assets": 199.9,
+        "netWorth": 68.98,
+        "borrowings": 43.09
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 256.12,
+        "pat": 18.53,
+        "assets": 141.95,
+        "netWorth": 41.35,
+        "borrowings": 45.4
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 195.03,
+        "pat": 6.61,
+        "assets": 111.88,
+        "netWorth": 22.8,
+        "borrowings": 32.57
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -86,10 +136,10 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:18Z",
+    "prefilledAt": "2026-12-13T09:18:34Z",
     "checks": {
-      "financials": "none found",
-      "objects": "none found",
+      "financials": null,
+      "objects": null,
       "issue": "none found",
       "reservation": "none found",
       "strengths": null,
@@ -97,7 +147,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -110,5 +160,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

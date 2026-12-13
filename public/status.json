@@ -1,59 +1,82 @@
 {
  "run": {
-  "started": "2026-12-13T07:36:51Z",
-  "finished": "2026-12-13T07:36:55Z",
+  "started": "2026-12-13T09:17:52Z",
+  "finished": "2026-12-13T09:19:37Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-13T07:36:51Z",
+   "at": "2026-12-13T09:17:58Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-13T07:36:54Z",
+   "at": "2026-12-13T09:19:32Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-13T07:36:54Z",
+   "at": "2026-12-13T09:19:36Z",
    "note": "0 DRHPs read, 0 left, 5 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-13T07:36:55Z",
+   "at": "2026-12-13T09:19:37Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-13T07:36:55Z",
+   "at": "2026-12-13T09:19:37Z",
    "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-13T07:36:55Z",
+   "at": "2026-12-13T09:19:37Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-13T07:36:55Z",
+   "at": "2026-12-13T09:19:37Z",
    "note": "2 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-13T07:36:55Z",
+   "at": "2026-12-13T09:19:37Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
+  "RHP read: APPL Containers Limited",
+  "RHP read: Sillverton Industries Limited",
+  "RHP read: Svatantra Microfin Limited",
+  "RHP read: Veritas Finance Limited",
+  "RHP read: Social Worth Technologies Limited",
+  "RHP read: Atomberg Technologies Limited",
+  "RHP read: Oravel Stays Limited",
+  "RHP read: Gujarat Victory Forgings Limited",
+  "RHP read: Mehta Hitech Industries Limited",
+  "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
+  "RHP read: Travelstack Tech Limited",
+  "RHP read: Swara Baby Products Limited",
+  "RHP read: Encube Ethicals Limited",
+  "RHP read: Integris Medtech Limited",
   "RHP read: Monomark Engineering (India) Limited",
+  "RHP read: Matangi Rubber Limited",
+  "RHP read: Foodlink F&B Holdings India Limited",
+  "RHP read: Mahanadi Coalfields Limited",
+  "RHP read: Crystal Crop Protection Limited",
+  "RHP read: SFC Environmental Technologies Ltd.",
+  "RHP read: BOMBAY COATED AND SPECIAL STEELS LIMITED",
+  "RHP read: BLS Polymers Limited",
+  "RHP read: Jio Platforms Limited",
+  "Prospectus read: Paras Healthcare Limited",
   "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
- "generated": "2026-12-13T07:36:55Z",
+ "generated": "2026-12-13T09:19:37Z",
  "counts": {
   "ipos": 24,
   "listings": 1,
-  "needsReview": 44
+  "needsReview": 0
  }
 }

@@ -20,9 +20,9 @@
   "exchanges": [],
   "faceValue": 10.0,
   "issue": {
-    "freshCr": null,
-    "ofsCr": null,
-    "totalCr": null,
+    "freshCr": 500.0,
+    "ofsCr": 0.0,
+    "totalCr": 500.0,
     "anchorShares": null,
     "totalShares": null,
     "mandateEnd": "19:00"
@@ -61,10 +61,65 @@
   "reservation": null,
   "strengths": [],
   "risks": [],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Prepayment, in full or in part, of certain outstanding borrowings availed by the Material Subsidiary, RJIL",
+      "amountCr": 27500.0
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 39172.9,
+        "pat": 7764.1,
+        "assets": 622905.3,
+        "netWorth": null,
+        "borrowings": 61372.2
+      },
+      {
+        "label": "Q1 FY26",
+        "end": null,
+        "revenue": 35032.3,
+        "pat": 7110.1,
+        "assets": 596177.0,
+        "netWorth": null,
+        "borrowings": 72819.2
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 146885.3,
+        "pat": 30049.1,
+        "assets": 615594.0,
+        "netWorth": null,
+        "borrowings": 70781.0
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 128218.4,
+        "pat": 26109.0,
+        "assets": 581233.8,
+        "netWorth": null,
+        "borrowings": 73060.3
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 109558.1,
+        "pat": 21423.2,
+        "assets": 539580.4,
+        "netWorth": null,
+        "borrowings": 54348.9
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -85,18 +140,18 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T21:41:31Z",
+    "prefilledAt": "2026-12-13T09:19:27Z",
     "checks": {
-      "financials": "none found",
-      "objects": "none found",
-      "issue": "none found",
+      "financials": null,
+      "objects": "objects add up to 27500.00 cr, more than the fresh issue 500.00 cr",
+      "issue": null,
       "reservation": "none found",
       "strengths": "none found",
       "risks": "none found",
       "shareholderQuota": null
     },
-    "failedSince": null,
-    "prefillVersion": 4,
+    "failedSince": "2026-12-13T09:19:27Z",
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -111,5 +166,5 @@
     "boaSearches": 3
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

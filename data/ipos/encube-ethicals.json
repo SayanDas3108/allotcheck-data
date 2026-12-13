@@ -11,9 +11,9 @@
   "exchanges": [],
   "faceValue": 1.0,
   "issue": {
-    "freshCr": null,
-    "ofsCr": 1830.0,
-    "totalCr": null,
+    "freshCr": 0.0,
+    "ofsCr": 2830.0,
+    "totalCr": 2830.0,
     "anchorShares": null,
     "totalShares": null,
     "mandateEnd": "17:00"
@@ -90,7 +90,53 @@
   "objects": [],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "H1 FY27",
+        "end": null,
+        "revenue": 1064.5,
+        "pat": 280.3,
+        "assets": 3107.9,
+        "netWorth": 2178.4,
+        "borrowings": 213.2
+      },
+      {
+        "label": "H1 FY26",
+        "end": null,
+        "revenue": 851.9,
+        "pat": 183.1,
+        "assets": 2448.1,
+        "netWorth": 1669.3,
+        "borrowings": 219.1
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 1848.7,
+        "pat": 436.7,
+        "assets": 2792.1,
+        "netWorth": 1912.3,
+        "borrowings": 221.7
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 1344.8,
+        "pat": 249.6,
+        "assets": 2300.1,
+        "netWorth": 1492.9,
+        "borrowings": 230.5
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 1085.9,
+        "pat": 156.1,
+        "assets": 1871.8,
+        "netWorth": 1241.2,
+        "borrowings": 228.1
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -111,9 +157,9 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:33Z",
+    "prefilledAt": "2026-12-13T09:18:49Z",
     "checks": {
-      "financials": "none found",
+      "financials": null,
       "objects": "none found",
       "issue": null,
       "reservation": "none found",
@@ -122,19 +168,20 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
-      "objects",
       "strengths",
       "risks",
       "reservation",
       "issue"
     ],
-    "absent": [],
+    "absent": [
+      "objects"
+    ],
     "boaSearchedAt": "2026-12-13T04:41:54Z",
     "boaSearches": 3
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

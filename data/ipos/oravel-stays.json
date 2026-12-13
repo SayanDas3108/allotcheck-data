@@ -17,9 +17,9 @@
   "exchanges": [],
   "faceValue": 1.0,
   "issue": {
-    "freshCr": null,
-    "ofsCr": null,
-    "totalCr": null,
+    "freshCr": 3350.0,
+    "ofsCr": 0.0,
+    "totalCr": 3350.0,
     "anchorShares": null,
     "totalShares": null,
     "mandateEnd": "17:00"
@@ -97,7 +97,16 @@
       "detail": "Our Company may face adverse consequences following consummation of our acquisitions and each acquisition could present us with risks and difficulties."
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Investment in our Subsidiary, Oravel Stays Singapore Pte. Ltd. for repayment/prepayment, in part or full, of certain of its borrowings",
+      "amountCr": 2512.5
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
     "periods": [
@@ -108,7 +117,7 @@
         "pat": 353.02,
         "assets": 20744.02,
         "netWorth": 6156.21,
-        "borrowings": null
+        "borrowings": 7800.73
       },
       {
         "label": "Q1 FY26",
@@ -117,7 +126,7 @@
         "pat": 301.11,
         "assets": 17717.48,
         "netWorth": 4464.67,
-        "borrowings": null
+        "borrowings": 7139.1
       },
       {
         "label": "FY26",
@@ -126,7 +135,7 @@
         "pat": 994.18,
         "assets": 20019.9,
         "netWorth": 5791.17,
-        "borrowings": null
+        "borrowings": 7809.56
       },
       {
         "label": "FY25",
@@ -135,7 +144,7 @@
         "pat": 244.82,
         "assets": 16695.32,
         "netWorth": 3786.62,
-        "borrowings": null
+        "borrowings": 7144.05
       },
       {
         "label": "FY24",
@@ -144,7 +153,7 @@
         "pat": 229.58,
         "assets": 6443.47,
         "netWorth": 900.73,
-        "borrowings": null
+        "borrowings": 3602.97
       }
     ]
   },
@@ -167,17 +176,17 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:12Z",
+    "prefilledAt": "2026-12-13T09:18:27Z",
     "checks": {
       "financials": null,
-      "objects": "none found",
-      "issue": "none found",
+      "objects": null,
+      "issue": null,
       "reservation": "none found",
       "strengths": null,
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -190,5 +199,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

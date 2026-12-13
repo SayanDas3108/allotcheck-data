@@ -15,7 +15,7 @@
   "exchanges": [],
   "faceValue": 2.0,
   "issue": {
-    "freshCr": null,
+    "freshCr": 150.0,
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
@@ -61,7 +61,53 @@
   ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 133.94,
+        "pat": 1.48,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "Q1 FY26",
+        "end": null,
+        "revenue": 67.79,
+        "pat": -0.28,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 803.63,
+        "pat": 160.21,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 697.86,
+        "pat": 152.01,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 657.5,
+        "pat": 144.17,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -82,17 +128,17 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:59Z",
+    "prefilledAt": "2026-12-13T09:19:16Z",
     "checks": {
-      "financials": "none found",
+      "financials": null,
       "objects": null,
-      "issue": "none found",
+      "issue": null,
       "reservation": "none found",
       "strengths": "none found",
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -106,5 +152,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

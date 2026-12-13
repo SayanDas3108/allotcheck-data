@@ -16,9 +16,9 @@
   "exchanges": [],
   "faceValue": 10.0,
   "issue": {
-    "freshCr": null,
-    "ofsCr": null,
-    "totalCr": null,
+    "freshCr": 1365.0,
+    "ofsCr": 750.0,
+    "totalCr": 2115.0,
     "anchorShares": null,
     "totalShares": null,
     "mandateEnd": "17:00"
@@ -90,7 +90,12 @@
       "detail": null
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Augmenting our Company’s Tier I capital base to meet our future capital requirements including onward lending, arising out of growth of our business and assets",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
     "periods": [
@@ -160,17 +165,17 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:37:54Z",
+    "prefilledAt": "2026-12-13T09:18:09Z",
     "checks": {
       "financials": null,
-      "objects": "none found",
-      "issue": "none found",
+      "objects": null,
+      "issue": null,
       "reservation": null,
       "strengths": null,
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -183,5 +188,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

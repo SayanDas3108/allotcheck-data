@@ -15,9 +15,9 @@
   "exchanges": [],
   "faceValue": 10.0,
   "issue": {
-    "freshCr": null,
-    "ofsCr": null,
-    "totalCr": null,
+    "freshCr": 355.0,
+    "ofsCr": 84.29,
+    "totalCr": 439.29,
     "anchorShares": null,
     "totalShares": null,
     "mandateEnd": "17:00"
@@ -78,21 +78,58 @@
   "risks": [],
   "objects": [
     {
-      "text": "Percentage of Net Proceeds (%)(1) (i)  Repayment/pre-payment, in full or part, of certain borrowings availed by our Company",
+      "text": "Repayment/pre-payment, in full or part, of certain borrowings availed by our Company",
       "amountCr": 247.94
     },
     {
-      "text": "(ii)  Investment in our Material Subsidiary namely Saffire Crop Science Private Limited for repayment/ pre-payment, in full or in part, of all or a portion of certain of its outstanding borrowings",
+      "text": "Investment in our Material Subsidiary namely Saffire Crop Science Private Limited for repayment/ pre-payment, in full or in part, of all or a portion of certain of its outstanding borrowings",
       "amountCr": 22.06
     },
     {
-      "text": "(iii)  Funding inorganic growth through unidentified acquisitions and strategic initiatives and general corporate purposes",
+      "text": "Funding inorganic growth through unidentified acquisitions and strategic initiatives and general corporate purposes",
       "amountCr": null
     }
   ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 1197.15,
+        "pat": 135.78,
+        "assets": 4498.27,
+        "netWorth": 1964.41,
+        "borrowings": 952.02
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 3151.97,
+        "pat": 144.91,
+        "assets": 3927.24,
+        "netWorth": 1825.68,
+        "borrowings": 820.04
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 2690.51,
+        "pat": 118.39,
+        "assets": 3538.43,
+        "netWorth": 1424.36,
+        "borrowings": 947.02
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 2229.93,
+        "pat": 87.24,
+        "assets": 2541.92,
+        "netWorth": 1324.7,
+        "borrowings": 577.29
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -113,18 +150,18 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:55Z",
+    "prefilledAt": "2026-12-13T09:19:12Z",
     "checks": {
-      "financials": "none found",
+      "financials": null,
       "objects": null,
-      "issue": "none found",
+      "issue": null,
       "reservation": null,
       "strengths": null,
       "risks": "none found",
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -139,5 +176,5 @@
     "boaSearches": 3
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

@@ -93,10 +93,60 @@
       "detail": "We are dependent upon our suppliers for procurements of waste paper and pulp, the key raw materials used in manufacturing of our paper-based packaging products."
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Funding capital expenditure requirements towards investment in sustainability initiatives within our existing Manufacturing Facility and repayment of bridge loan utilized towards",
+      "amountCr": null
+    },
+    {
+      "text": "Repayment and/or pre- payment, in part or full, of certain borrowings availed by our Company",
+      "amountCr": null
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "H1 FY27",
+        "end": null,
+        "revenue": 639.53,
+        "pat": 75.54,
+        "assets": 1270.9,
+        "netWorth": null,
+        "borrowings": 437.55
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 1036.21,
+        "pat": 101.57,
+        "assets": 1227.0,
+        "netWorth": null,
+        "borrowings": 500.7
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 998.4,
+        "pat": 103.81,
+        "assets": 786.08,
+        "netWorth": null,
+        "borrowings": 204.82
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 879.59,
+        "pat": 88.62,
+        "assets": 642.42,
+        "netWorth": null,
+        "borrowings": 186.21
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -117,17 +167,17 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:37:50Z",
+    "prefilledAt": "2026-12-13T09:18:04Z",
     "checks": {
-      "financials": "none found",
-      "objects": "none found",
+      "financials": null,
+      "objects": null,
       "issue": null,
       "reservation": "none found",
       "strengths": null,
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -141,5 +191,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

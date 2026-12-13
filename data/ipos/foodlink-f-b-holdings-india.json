@@ -94,7 +94,44 @@
   ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "H1 FY27",
+        "end": null,
+        "revenue": 219.83,
+        "pat": -16.15,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 22.38
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 567.5,
+        "pat": 29.11,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 24.29
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 450.86,
+        "pat": 14.26,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 35.88
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 377.19,
+        "pat": -15.35,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 35.3
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -115,9 +152,9 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:46Z",
+    "prefilledAt": "2026-12-13T09:19:02Z",
     "checks": {
-      "financials": "none found",
+      "financials": null,
       "objects": null,
       "issue": "none found",
       "reservation": "none found",
@@ -126,7 +163,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -141,5 +178,5 @@
     "boaSearches": 3
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

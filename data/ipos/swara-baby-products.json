@@ -14,9 +14,9 @@
   "exchanges": [],
   "faceValue": 2.0,
   "issue": {
-    "freshCr": null,
-    "ofsCr": null,
-    "totalCr": null,
+    "freshCr": 500.0,
+    "ofsCr": 300.0,
+    "totalCr": 800.0,
     "anchorShares": null,
     "totalShares": null,
     "mandateEnd": "17:00"
@@ -68,13 +68,50 @@
       "amountCr": null
     },
     {
-      "text": "general corporate purposes #* Net Proceeds*",
+      "text": "general corporate purposes",
       "amountCr": null
     }
   ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 322.88,
+        "pat": 16.61,
+        "assets": 1437.15,
+        "netWorth": 570.47,
+        "borrowings": 443.84
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 1163.9,
+        "pat": 95.59,
+        "assets": 1368.2,
+        "netWorth": 553.22,
+        "borrowings": 443.06
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 942.98,
+        "pat": 80.67,
+        "assets": 1002.31,
+        "netWorth": 399.92,
+        "borrowings": 354.82
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 749.96,
+        "pat": 93.97,
+        "assets": 780.15,
+        "netWorth": 319.36,
+        "borrowings": 260.08
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -95,17 +132,17 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:29Z",
+    "prefilledAt": "2026-12-13T09:18:44Z",
     "checks": {
-      "financials": "none found",
+      "financials": null,
       "objects": null,
-      "issue": "none found",
+      "issue": null,
       "reservation": null,
       "strengths": "none found",
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -120,5 +157,5 @@
     "boaSearches": 2
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

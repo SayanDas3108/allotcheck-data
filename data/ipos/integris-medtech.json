@@ -117,10 +117,65 @@
       "detail": null
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Repayment/ prepayment, in full or in part, of certain outstanding borrowings, interest accrued and prepayment penalties, as applicable, availed by:",
+      "amountCr": 509.85
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 734.23,
+        "pat": null,
+        "assets": 4182.04,
+        "netWorth": 2340.53,
+        "borrowings": 831.14
+      },
+      {
+        "label": "Q1 FY26",
+        "end": null,
+        "revenue": 485.25,
+        "pat": null,
+        "assets": 4019.62,
+        "netWorth": 2399.78,
+        "borrowings": 793.42
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 2578.6,
+        "pat": null,
+        "assets": 4196.89,
+        "netWorth": 2308.46,
+        "borrowings": 832.46
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 1902.47,
+        "pat": null,
+        "assets": 3641.34,
+        "netWorth": 1321.32,
+        "borrowings": 1729.46
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 1553.38,
+        "pat": null,
+        "assets": 2989.2,
+        "netWorth": 1572.14,
+        "borrowings": 813.1
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -141,17 +196,17 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:38Z",
+    "prefilledAt": "2026-12-13T09:18:54Z",
     "checks": {
-      "financials": "none found",
-      "objects": "none found",
+      "financials": null,
+      "objects": null,
       "issue": null,
       "reservation": "none found",
       "strengths": "none found",
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -167,5 +222,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:51Z"
+  "updated": "2026-12-13T09:18:54Z"
 }

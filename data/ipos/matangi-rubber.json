@@ -127,11 +127,52 @@
     {
       "text": "Funding Capital Expenditure requirements for setting up green field manufacturing facility for production of Solid Tyres (Bhind, Madhya Pradesh)",
       "amountCr": 8.44
+    },
+    {
+      "text": "General Corporate Purposes* []",
+      "amountCr": null
     }
   ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 47.74,
+        "pat": 6.42,
+        "assets": 289.23,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 129.76,
+        "pat": 22.33,
+        "assets": 276.89,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 101.32,
+        "pat": 20.03,
+        "assets": 206.11,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 90.11,
+        "pat": 4.81,
+        "assets": 120.12,
+        "netWorth": null,
+        "borrowings": null
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -152,9 +193,9 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:43Z",
+    "prefilledAt": "2026-12-13T09:18:59Z",
     "checks": {
-      "financials": "none found",
+      "financials": null,
       "objects": null,
       "issue": "none found",
       "reservation": "none found",
@@ -163,7 +204,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "boaSearchedAt": "2026-12-11T09:30:32Z",
     "boaSearches": 1,
     "present": [
@@ -178,5 +219,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:51Z"
+  "updated": "2026-12-13T09:18:59Z"
 }

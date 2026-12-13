@@ -11,9 +11,9 @@
   "exchanges": [],
   "faceValue": 1.0,
   "issue": {
-    "freshCr": null,
-    "ofsCr": null,
-    "totalCr": null,
+    "freshCr": 500.0,
+    "ofsCr": 950.0,
+    "totalCr": 1450.0,
     "anchorShares": null,
     "totalShares": null,
     "mandateEnd": null
@@ -41,10 +41,69 @@
   "reservation": null,
   "strengths": [],
   "risks": [],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Prepayment or scheduled re-payment, in full or part, of certain outstanding borrowings availed by our Company",
+      "amountCr": 320.9
+    },
+    {
+      "text": "Investment in our wholly owned Subsidiary, PMHPL (which also operates our hospital in Srinagar), for repayment/prepayment of borrowings, in full or part, of PMHPL",
+      "amountCr": 54.1
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": 101.11
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 470.28,
+        "pat": 49.68,
+        "assets": 2202.88,
+        "netWorth": 444.96,
+        "borrowings": 888.89
+      },
+      {
+        "label": "Q1 FY26",
+        "end": null,
+        "revenue": 368.39,
+        "pat": -1.02,
+        "assets": 1925.73,
+        "netWorth": 348.68,
+        "borrowings": 750.01
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 1605.95,
+        "pat": 43.83,
+        "assets": 2071.14,
+        "netWorth": 394.94,
+        "borrowings": 854.1
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 1294.06,
+        "pat": -57.98,
+        "assets": 1810.45,
+        "netWorth": 280.49,
+        "borrowings": 727.93
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 1129.04,
+        "pat": -15.33,
+        "assets": 1477.66,
+        "netWorth": 338.51,
+        "borrowings": 547.53
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -64,17 +123,17 @@
   },
   "review": {
     "prefilled": "prospectus",
-    "prefilledAt": "2026-12-12T14:39:13Z",
+    "prefilledAt": "2026-12-13T09:19:31Z",
     "checks": {
-      "financials": "none found",
-      "objects": "none found",
-      "issue": "none found",
+      "financials": null,
+      "objects": null,
+      "issue": null,
       "reservation": "none found",
       "strengths": "none found",
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -89,5 +148,5 @@
     "boaSearches": 2
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

@@ -68,10 +68,60 @@
     }
   ],
   "risks": [],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Financing the capital expenditure requirement towards expansion of our Manufacturing Facility by increasing the manufacturing capacity of certain of our existing products",
+      "amountCr": 77.56
+    },
+    {
+      "text": "Funding working capital requirements of our Company",
+      "amountCr": 89.5
+    },
+    {
+      "text": "General Corporate Purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 107.03,
+        "pat": 10.23,
+        "assets": 231.34,
+        "netWorth": null,
+        "borrowings": 62.91
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 349.43,
+        "pat": 27.01,
+        "assets": 206.13,
+        "netWorth": null,
+        "borrowings": 51.72
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 328.44,
+        "pat": 21.14,
+        "assets": 179.14,
+        "netWorth": null,
+        "borrowings": 73.92
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 296.36,
+        "pat": 7.52,
+        "assets": 168.49,
+        "netWorth": null,
+        "borrowings": 93.77
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -92,10 +142,10 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:39:05Z",
+    "prefilledAt": "2026-12-13T09:19:23Z",
     "checks": {
-      "financials": "none found",
-      "objects": "none found",
+      "financials": null,
+      "objects": null,
       "issue": "none found",
       "reservation": "none found",
       "strengths": null,
@@ -103,7 +153,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -117,5 +167,5 @@
     "boaSearches": 3
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

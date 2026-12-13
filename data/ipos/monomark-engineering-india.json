@@ -48,10 +48,56 @@
     }
   ],
   "risks": [],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Funding the incremental working capital requirements of our Company",
+      "amountCr": 120.0
+    },
+    {
+      "text": "General Corporate Purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 142.32,
+        "pat": 3.02,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 561.89,
+        "pat": 25.9,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 475.03,
+        "pat": 18.21,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 389.86,
+        "pat": 14.83,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -72,10 +118,10 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T07:36:53Z",
+    "prefilledAt": "2026-12-13T09:18:56Z",
     "checks": {
-      "financials": "none found",
-      "objects": "none found",
+      "financials": null,
+      "objects": null,
       "issue": "none found",
       "reservation": "none found",
       "strengths": "fewer than 2 points",
@@ -83,7 +129,7 @@
       "shareholderQuota": null
     },
     "failedSince": "2026-12-11T07:40:05Z",
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "boaSearchedAt": "2026-12-13T04:42:34Z",
     "boaSearches": 3,
     "present": [
@@ -98,5 +144,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

@@ -13,9 +13,9 @@
   "exchanges": [],
   "faceValue": 10.0,
   "issue": {
-    "freshCr": null,
-    "ofsCr": null,
-    "totalCr": null,
+    "freshCr": 550.0,
+    "ofsCr": 0.0,
+    "totalCr": 550.0,
     "anchorShares": null,
     "totalShares": null,
     "mandateEnd": "17:00"
@@ -48,10 +48,33 @@
       "detail": "Our Company supplies transformers predominantly to EPC contractors executing infrastructure projects in the railways sector, as well as directly to the railways."
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Funding capital expenditure towards setting up the Proposed Facility",
+      "amountCr": 243.4
+    },
+    {
+      "text": "Part funding of the incremental working capital requirements of our Company",
+      "amountCr": 165.95
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 150.52,
+        "pat": -6.36,
+        "assets": 496.81,
+        "netWorth": 222.55,
+        "borrowings": 181.93
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -72,17 +95,17 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:22Z",
+    "prefilledAt": "2026-12-13T09:18:38Z",
     "checks": {
-      "financials": "none found",
-      "objects": "none found",
-      "issue": "none found",
+      "financials": "fewer than 2 periods",
+      "objects": null,
+      "issue": null,
       "reservation": "none found",
       "strengths": "none found",
       "risks": "fewer than 2 points",
       "shareholderQuota": null
     },
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -95,5 +118,5 @@
     "failedSince": "2026-12-12T10:43:49Z"
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

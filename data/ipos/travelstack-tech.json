@@ -71,7 +71,7 @@
   ],
   "objects": [
     {
-      "text": "(₹ million) Funding additional/ incremental long-term working capital requirements of our Company",
+      "text": "Funding additional/ incremental long-term working capital requirements of our Company",
       "amountCr": 108.0
     },
     {
@@ -85,7 +85,44 @@
   ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 233.35,
+        "pat": 2.97,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 98.56
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 968.12,
+        "pat": 43.16,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 80.03
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 716.35,
+        "pat": -6.27,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 41.46
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 547.77,
+        "pat": -114.07,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 715.5
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -106,9 +143,9 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:25Z",
+    "prefilledAt": "2026-12-13T09:18:41Z",
     "checks": {
-      "financials": "none found",
+      "financials": null,
       "objects": null,
       "issue": null,
       "reservation": "none found",
@@ -116,7 +153,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -130,5 +167,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

@@ -16,7 +16,7 @@
   "exchanges": [],
   "faceValue": 5.0,
   "issue": {
-    "freshCr": null,
+    "freshCr": 750.0,
     "ofsCr": null,
     "totalCr": null,
     "anchorShares": null,
@@ -77,10 +77,65 @@
       "detail": null
     }
   ],
-  "objects": [],
+  "objects": [
+    {
+      "text": "Investment in our Material Subsidiary, ESPL for augmenting its capital base, to meet its onward lending requirement",
+      "amountCr": 562.6
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "H1 FY27",
+        "end": null,
+        "revenue": 1101.54,
+        "pat": 224.59,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "H1 FY26",
+        "end": null,
+        "revenue": 698.58,
+        "pat": 125.83,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 1584.55,
+        "pat": 257.47,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 1208.94,
+        "pat": 113.73,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 771.86,
+        "pat": 101.25,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -101,18 +156,18 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-12T14:38:02Z",
+    "prefilledAt": "2026-12-13T09:18:17Z",
     "checks": {
-      "financials": "none found",
-      "objects": "none found",
-      "issue": "none found",
+      "financials": null,
+      "objects": null,
+      "issue": null,
       "reservation": null,
       "strengths": "none found",
       "risks": null,
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 4,
+    "prefillVersion": 5,
     "present": [
       "financials",
       "objects",
@@ -125,5 +180,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-13T07:36:55Z"
+  "updated": "2026-12-13T09:19:37Z"
 }

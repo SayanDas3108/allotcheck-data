@@ -125,8 +125,8 @@
     },
     "failedSince": null,
     "prefillVersion": 4,
-    "boaSearchedAt": "2026-12-12T05:44:23Z",
-    "boaSearches": 2,
+    "boaSearchedAt": "2026-12-13T04:42:30Z",
+    "boaSearches": 3,
     "present": [
       "financials",
       "objects",
@@ -139,5 +139,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-12T21:41:36Z"
+  "updated": "2026-12-13T04:42:34Z"
 }

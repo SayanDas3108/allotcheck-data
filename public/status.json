@@ -1,58 +1,58 @@
 {
  "run": {
-  "started": "2026-12-12T21:41:17Z",
-  "finished": "2026-12-12T21:41:37Z",
+  "started": "2026-12-13T04:41:11Z",
+  "finished": "2026-12-13T04:42:58Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-12T21:41:22Z",
+   "at": "2026-12-13T04:41:18Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-12T21:41:32Z",
+   "at": "2026-12-13T04:41:21Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-12T21:41:36Z",
+   "at": "2026-12-13T04:41:24Z",
    "note": "0 DRHPs read, 0 left, 5 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-12T21:41:36Z",
+   "at": "2026-12-13T04:41:25Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-12T21:41:36Z",
-   "note": "0 documents read, 0 company sites searched"
+   "at": "2026-12-13T04:42:58Z",
+   "note": "1 documents read, 10 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-12T21:41:37Z",
+   "at": "2026-12-13T04:42:58Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-12T21:41:37Z",
+   "at": "2026-12-13T04:42:58Z",
    "note": "2 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-12T21:41:37Z",
+   "at": "2026-12-13T04:42:58Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
   "RHP read: Monomark Engineering (India) Limited",
-  "RHP read: Mahanadi Coalfields Limited",
-  "RHP read: Jio Platforms Limited",
-  "BSE refused the browser: HTTP 403 from www.bseindia.com"
+  "BSE refused the browser: HTTP 403 from www.bseindia.com",
+  "Basis of Allotment had no table that adds up: Gujarat Victory Forgings Limited (https://www.gvfpl.com/wp-content/uploads/2026/12/Basis-of-Allotment-GVFL-IPO.pdf)",
+  "mahanadicoal.in refused us: HTTP 403 from www.mahanadicoal.in"
  ],
- "generated": "2026-12-12T21:41:37Z",
+ "generated": "2026-12-13T04:42:58Z",
  "counts": {
   "ipos": 24,
   "listings": 1,

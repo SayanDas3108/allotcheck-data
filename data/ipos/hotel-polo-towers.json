@@ -1,0 +1,226 @@
+{
+  "slug": "hotel-polo-towers",
+  "name": "Hotel Polo Towers Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "Equirus Capital Limited",
+    "Equirus Capital Private Limited"
+  ],
+  "exchanges": [],
+  "faceValue": 2.0,
+  "issue": {
+    "freshCr": 250.0,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null,
+    "mandateEnd": "17:00"
+  },
+  "applications": null,
+  "boaSubscription": null,
+  "openDate": "2026-12-17",
+  "closeDate": "2026-12-21",
+  "rhpDate": "2026-12-14",
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "company": {
+    "address": "Hotel Polo Towers, Polo Grounds, Shillong 793 001, Meghalaya, India",
+    "phone": "+91 33 2443 3443",
+    "email": "cs@hotelpolotowers.com",
+    "website": "https://www.polohotelsandresorts.com"
+  },
+  "registrarContact": {
+    "phone": "+91 81081 14949",
+    "email": "hotelpolo.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
+  },
+  "reservation": {
+    "qibPct": 50.0,
+    "niiPct": 15.0,
+    "retailPct": 35.0,
+    "anchorOfQibPct": 60.0,
+    "employeeCr": null
+  },
+  "strengths": [
+    {
+      "title": "1. Largest hotel group in the Seven Sister States of Northeast India in terms of number of hotels, uniquely…",
+      "detail": null
+    },
+    {
+      "title": "2. Strategically located hospitality assets offering curated guest experiences",
+      "detail": "Our hotels and resorts are strategically situated near key tourist and spiritual attractions and natural landscapes."
+    },
+    {
+      "title": "3. Diversified revenue base strengthened by robust F&B contributions",
+      "detail": null
+    },
+    {
+      "title": "Notes",
+      "detail": null
+    },
+    {
+      "title": "4. Strategic pipeline of hospitality development projects across Northeast India",
+      "detail": "We have established a pipeline of strategic hospitality projects, primarily in Northeast India, that supports the continuous development and expansion of our business."
+    },
+    {
+      "title": "Polo Hotels",
+      "detail": "1."
+    }
+  ],
+  "risks": [
+    {
+      "title": "Our Company, certain of our Promoters and a member of our Promoter Group have, in the past, received notices and/or…",
+      "detail": null
+    },
+    {
+      "title": "The Securities and Exchange Board of India has, in the past, passed an adjudication order against our Company…",
+      "detail": "Our Company has, in the past, been subject to regulatory action by SEBI, which resulted in a finding of violation of securities laws and the imposition of a monetary penalty."
+    },
+    {
+      "title": "Any deterioration in the quality or reputation of our brands, including the “Polo” brand, could have an adverse…",
+      "detail": "We develop, own, operate and manage upscale and midscale hotels and resorts under our “Polo” and “Max” brands."
+    },
+    {
+      "title": "A significant portion of our revenue from operations is derived from our operations in Northeast India. Any adverse…",
+      "detail": "As on the date of this Red Herring Prospectus, we have a portfolio of eight operational hotels and resorts, of which fivehotels are located in Northeast India."
+    },
+    {
+      "title": "Our operational hotels, cafés, offices and other premises, as well as our properties under development, are located…",
+      "detail": null
+    },
+    {
+      "title": "We are exposed to risks associated with the development of hotel properties. Any delay in the construction of new…",
+      "detail": null
+    }
+  ],
+  "objects": [
+    {
+      "text": "Part-financing for the cost of establishment, expansion and upgradation of our existing properties",
+      "amountCr": 62.88
+    },
+    {
+      "text": "Of which: a. Lakeside Resort Project",
+      "amountCr": 8.5
+    },
+    {
+      "text": "Financing the capital expenditure requirements of the Company",
+      "amountCr": 28.41
+    },
+    {
+      "text": "Of which: a. Upgradation of existing rooms and certain Public Areas at Hotel Polo Towers, Shillong, Meghalaya",
+      "amountCr": 4.33
+    },
+    {
+      "text": "Investment in the Subsidiaries for capital expenditure requirements",
+      "amountCr": 21.7
+    },
+    {
+      "text": "Of which: a. Woodstock: Upgradation of existing rooms and certain Public Areas at Woodstock Resort",
+      "amountCr": 7.66
+    },
+    {
+      "text": "Pre-payment/ re-payment, in part or full, of certain outstanding borrowings availed by our Company",
+      "amountCr": 29.3
+    },
+    {
+      "text": "Investment in our Subsidiary, HPT Orchid Resort for repayment/prepayment, in part or full, of certain outstanding borrowings availed by the HPT Orchid Resort",
+      "amountCr": 12.1
+    },
+    {
+      "text": "Funding inorganic growth through unidentified acquisitions and general corporate purposes",
+      "amountCr": null
+    }
+  ],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 38.89,
+        "pat": 9.58,
+        "assets": 329.49,
+        "netWorth": 138.02,
+        "borrowings": 72.57
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 131.26,
+        "pat": 21.67,
+        "assets": 307.23,
+        "netWorth": 129.82,
+        "borrowings": 71.15
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 117.97,
+        "pat": 22.09,
+        "assets": 269.38,
+        "netWorth": 113.0,
+        "borrowings": 48.33
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 89.93,
+        "pat": 12.0,
+        "assets": 250.47,
+        "netWorth": 103.23,
+        "borrowings": 56.77
+      }
+    ]
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797232909370.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/hotel-polo-towers-limited-rhp_106258.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797232909370.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-14T13:44:18Z",
+    "checks": {
+      "financials": null,
+      "objects": null,
+      "issue": null,
+      "reservation": null,
+      "strengths": "heading length 5",
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "prefillVersion": 5,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ],
+    "failedSince": "2026-12-14T13:44:18Z"
+  },
+  "notes": null,
+  "updated": "2026-12-14T13:45:26Z"
+}

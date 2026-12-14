@@ -1,0 +1,168 @@
+{
+  "slug": "carlsberg-india",
+  "name": "Carlsberg India Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "Kotak Mahindra Capital Company Limited",
+    "Citigroup Global Markets India Private Limited",
+    "J.P. Morgan India Private Limited"
+  ],
+  "exchanges": [],
+  "faceValue": 1.0,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null,
+    "mandateEnd": "17:00"
+  },
+  "applications": null,
+  "boaSubscription": null,
+  "openDate": "2026-12-17",
+  "closeDate": "2026-12-21",
+  "rhpDate": "2026-12-14",
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "company": {
+    "address": "4th Floor, Rectangle No. 1, Commercial Complex, D4 Saket, New Delhi - 110 017, India",
+    "phone": "+91 124 6923530",
+    "email": "cs@carlsberg.asia",
+    "website": "https://carlsbergindia.com/"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "carlsberg.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
+  },
+  "reservation": null,
+  "strengths": [],
+  "risks": [
+    {
+      "title": "We depend on entities forming part of the Carlsberg Group for various aspects of our business, including expansion of…",
+      "detail": null
+    },
+    {
+      "title": "Our industry is subject to extensive licensing and complex legal and tax regimes with changing laws, rules, and…",
+      "detail": null
+    },
+    {
+      "title": "We may not be able to adjust the sales prices of our products as a result of state or union territory regulations",
+      "detail": null
+    },
+    {
+      "title": "We derive a majority of our revenue from the sale of Tuborg Strong (sale of Tuborg Strong accounted for 69.69%…",
+      "detail": null
+    },
+    {
+      "title": "Advertising of alcobev products is restricted under Indian laws, which limits our ability to market our products",
+      "detail": null
+    },
+    {
+      "title": "We rely on third-party suppliers for raw materials and packing and other materials required for our production and…",
+      "detail": null
+    }
+  ],
+  "objects": [],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": [
+      {
+        "label": "H1 FY27",
+        "end": null,
+        "revenue": 5496.46,
+        "pat": 306.39,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "H1 FY26",
+        "end": null,
+        "revenue": 4466.66,
+        "pat": 290.76,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 8708.79,
+        "pat": 534.51,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 8906.5,
+        "pat": 437.94,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 7942.49,
+        "pat": 321.03,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": null
+      }
+    ]
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245667057.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/carlsberg-india-limited-rhp_106262.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245667057.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-14T13:44:14Z",
+    "checks": {
+      "financials": null,
+      "objects": "none found",
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "prefillVersion": 5,
+    "present": [
+      "financials",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "objects",
+      "issue"
+    ],
+    "failedSince": null
+  },
+  "notes": null,
+  "updated": "2026-12-14T13:45:26Z"
+}

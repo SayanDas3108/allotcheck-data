@@ -1,86 +1,73 @@
 {
  "run": {
-  "started": "2026-12-14T06:28:25Z",
-  "finished": "2026-12-14T10:29:19Z",
+  "started": "2026-12-14T13:41:32Z",
+  "finished": "2026-12-14T13:45:30Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-14T06:28:25Z",
-   "note": "24 filings read, 0 new IPOs"
+   "at": "2026-12-14T13:41:47Z",
+   "note": "25 filings read, 3 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-14T06:28:30Z",
-   "note": "0 issue prices read"
+   "at": "2026-12-14T13:45:22Z",
+   "note": "1 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-14T06:28:30Z",
-   "note": "0 DRHPs read, 0 left, 5 issues with a shareholder quota"
+   "at": "2026-12-14T13:45:25Z",
+   "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-14T06:28:32Z",
+   "at": "2026-12-14T13:45:26Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-14T06:28:32Z",
-   "note": "0 documents read, 0 company sites searched"
+   "at": "2026-12-14T13:45:29Z",
+   "note": "0 documents read, 1 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-14T06:28:32Z",
+   "at": "2026-12-14T13:45:29Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-14T06:29:05Z",
-   "note": "7 listing days added from BSE bhavcopy"
+   "at": "2026-12-14T13:45:30Z",
+   "note": "0 listing days added from BSE bhavcopy"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-14T10:29:19Z",
+   "at": "2026-12-14T13:45:30Z",
    "note": "2 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-14T10:29:19Z",
+   "at": "2026-12-14T13:45:30Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
+  "Dates read from the RHP cover: Carlsberg India Limited 2026-12-17 – 2026-12-21",
+  "Dates read from the RHP cover: Hotel Polo Towers Limited 2026-12-17 – 2026-12-21",
+  "Dates read from the RHP cover: UJIN PHARMA LIMITED 2026-12-17 – 2026-12-21",
+  "RHP read: Carlsberg India Limited",
+  "RHP read: Hotel Polo Towers Limited",
+  "UJIN PHARMA LIMITED: not saved (objects[2].amountCr: out of range)",
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
-  "BSE refused the browser: HTTP 403 from www.bseindia.com",
-  "company site unreadable (adroitindustries.com): SSLError",
-  "company site unreadable (manikaplastech.com): SSLError",
-  "company site unreadable (ompowertransmission.com): ConnectTimeout",
-  "company site unreadable (bcclweb.in): SSLError",
-  "company site unreadable (sudeeppharma.com): ConnectTimeout",
-  "company site unreadable (regaalresources.com): SSLError",
-  "company site unreadable (travelfoodservices.com): SSLError",
-  "company site unreadable (quadrantfuturetek.com): ConnectTimeout",
-  "Backfill: 0 IPOs added to history, 140 listing days, 181 skipped"
+  "RHP read: Jio Platforms Limited",
+  "Issue price TMC TRANSFORMERS (INDIA) LIMITED: ₹642",
+  "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
- "backfill": {
-  "days": 730,
-  "at": "2026-12-14T10:29:19Z",
-  "source": "SEBI + company Basis of Allotment + BSE bhavcopy",
-  "prospectuses": 182,
-  "visited": 174,
-  "added": 0,
-  "listingDaysAdded": 140,
-  "listingDays": 147,
-  "skipped": 181,
-  "complete": false
- },
- "generated": "2026-12-14T10:29:19Z",
+ "generated": "2026-12-14T13:45:30Z",
  "counts": {
-  "ipos": 24,
+  "ipos": 27,
   "listings": 1,
-  "needsReview": 0
+  "needsReview": 1
  }
 }

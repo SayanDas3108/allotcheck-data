@@ -1,57 +1,59 @@
 {
  "run": {
-  "started": "2026-12-13T23:41:22Z",
-  "finished": "2026-12-13T23:41:38Z",
+  "started": "2026-12-14T03:50:21Z",
+  "finished": "2026-12-14T03:51:14Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-13T23:41:26Z",
+   "at": "2026-12-14T03:50:28Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-13T23:41:33Z",
+   "at": "2026-12-14T03:50:35Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-13T23:41:37Z",
+   "at": "2026-12-14T03:50:42Z",
    "note": "0 DRHPs read, 0 left, 5 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-13T23:41:38Z",
+   "at": "2026-12-14T03:50:43Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-13T23:41:38Z",
-   "note": "0 documents read, 0 company sites searched"
+   "at": "2026-12-14T03:51:14Z",
+   "note": "1 documents read, 10 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-13T23:41:38Z",
+   "at": "2026-12-14T03:51:14Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-13T23:41:38Z",
+   "at": "2026-12-14T03:51:14Z",
    "note": "2 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-13T23:41:38Z",
+   "at": "2026-12-14T03:51:14Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
-  "BSE refused the browser: HTTP 403 from www.bseindia.com"
+  "BSE refused the browser: HTTP 403 from www.bseindia.com",
+  "Basis of Allotment had no table that adds up: Gujarat Victory Forgings Limited (https://www.gvfpl.com/wp-content/uploads/2026/12/Basis-of-Allotment-GVFL-IPO.pdf)",
+  "mahanadicoal.in refused us: HTTP 403 from www.mahanadicoal.in"
  ],
- "generated": "2026-12-13T23:41:38Z",
+ "generated": "2026-12-14T03:51:14Z",
  "counts": {
   "ipos": 24,
   "listings": 1,

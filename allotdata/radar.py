@@ -111,8 +111,34 @@ def parse(pages):
             "eligibility": quote, "eligibilityPage": page}
 
 
-def entries(st, records):
-    """Published radar entries: DRHPs with a quota, plus RHP/Prospectus records with one (same company once)."""
+VALIDITY_MONTHS = 12
+VALIDITY_SOURCE = ("SEBI (ICDR) Regulations, 2018, Regulation 44(1): a public issue may be opened within twelve months "
+                   "from the date of issuance of the observations by the Board")
+
+
+def _lapsed(entry, today):
+    """True once SEBI's observation on a DRHP is older than 12 months with no RHP (ICDR Reg. 44(1)). Unknown date = not lapsed."""
+    obs = entry.get("observationDate")
+    if entry.get("stage") != "DRHP filed" or not obs:
+        return False
+    y, m, d = (int(x) for x in obs.split("-"))
+    y2, m2 = (y + (m - 1 + VALIDITY_MONTHS) // 12, (m - 1 + VALIDITY_MONTHS) % 12 + 1)
+    import calendar
+    end = f"{y2:04d}-{m2:02d}-{min(d, calendar.monthrange(y2, m2)[1]):02d}"
+    return today > end
+
+
+def entries(st, records, today=None):
+    """
+    Published radar entries: DRHPs with a quota, plus RHP/Prospectus records with one (same company once).
+    v0.9: only issues not closed yet (DRHP/RHP filed, upcoming or open); a DRHP whose SEBI observation lapsed is dropped.
+    """
+    from datetime import date
+    today = today or date.today().isoformat()
+    return [e for e in _entries(st, records) if not (e.get("close") and e["close"] < today) and not _lapsed(e, today)]
+
+
+def _entries(st, records):
     from .normalize import nkey
     out, have = [], set()
     by_key = {nkey(r["name"]): r for r in records}
@@ -123,7 +149,8 @@ def entries(st, records):
             continue
         rec = by_key.get(k)
         out.append({"nkey": k, "company": row["company"], **{f: q.get(f) for f in ("parent", "parentListing", "sizeCr", "eligibility", "eligibilityPage")},
-                    "document": "DRHP", "documentDate": row["date"], "documentUrl": row.get("pdf") or row["url"], **stage(row, rec)})
+                    "document": "DRHP", "documentDate": row["date"], "documentUrl": row.get("pdf") or row["url"],
+                    "observationDate": row.get("observationDate"), **stage(row, rec)})
         have.add(k)
     for r in records:
         q = r.get("shareholderQuota")
@@ -145,6 +172,7 @@ def publish(st, store, path):
     with open(path, "w", encoding="utf-8") as f:
         json.dump({"schema": 1, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "notice": "Shareholder reservations quoted from SEBI offer documents. Facts only, not advice.",
+                   "validity": VALIDITY_SOURCE,
                    "entries": items}, f, ensure_ascii=False, separators=(",", ":"))
     return len(items)
 

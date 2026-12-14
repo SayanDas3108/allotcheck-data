@@ -47,10 +47,27 @@ class RadarTest(unittest.TestCase):
         recs = [{"name": "NLC India Renewables Limited", "rhpUrl": "r", "rhpDate": "2026-12-20", "shareholderQuota": q},
                 {"name": "Jio Platforms Limited", "rhpUrl": "j", "rhpDate": "2026-10-14", "openDate": "2026-10-20", "closeDate": "2026-10-22",
                  "shareholderQuota": dict(q, parent="Reliance Industries Limited")}]
-        out = radar.entries(st, recs)
+        out = radar.entries(st, recs, today="2026-10-21")
         self.assertEqual(["NLC India Renewables Limited", "Jio Platforms Limited"], [e["company"] for e in out])
         self.assertEqual(("DRHP", "RHP filed", "p1"), (out[0]["document"], out[0]["stage"], out[0]["documentUrl"]))
         self.assertEqual(("RHP", "Dates announced"), (out[1]["document"], out[1]["stage"]))
+
+    def test_closed_issues_drop_off(self):
+        q = {"parent": "Reliance Industries Limited", "parentListing": ["BSE", "NSE"], "eligibility": "E"}
+        recs = [{"name": "Jio Platforms Limited", "rhpUrl": "j", "rhpDate": "2026-10-14", "openDate": "2026-10-20", "closeDate": "2026-10-22",
+                 "shareholderQuota": q}]
+        self.assertEqual(1, len(radar.entries({"seen": {}}, recs, today="2026-10-22")))   # closing day: still shown
+        self.assertEqual([], radar.entries({"seen": {}}, recs, today="2026-10-23"))
+
+    def test_drhp_observation_lapses_after_12_months(self):
+        q = {"parent": "Coal India Limited", "parentListing": ["BSE", "NSE"], "eligibility": "E"}
+        st = {"seen": {"u": {"date": "2025-01-10", "company": "X Coalfields Limited", "kind": "DRHP", "url": "u", "pdf": "p", "quota": q,
+                             "observationDate": "2025-02-28"}}}
+        self.assertEqual(1, len(radar.entries(st, [], today="2026-02-28")))
+        self.assertEqual([], radar.entries(st, [], today="2026-03-01"))
+        del st["seen"]["u"]["observationDate"]   # SEBI's observation date not known: not hidden
+        self.assertEqual(1, len(radar.entries(st, [], today="2027-06-01")))
+        self.assertIn("Regulation 44(1)", radar.VALIDITY_SOURCE)
 
 
 if __name__ == "__main__":

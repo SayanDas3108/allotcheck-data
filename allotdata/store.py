@@ -283,6 +283,36 @@ def validate_listing(r: dict, i: int = 0) -> dict:
     return out
 
 
+DAY_FIELDS = ("issuePrice", "listingOpen", "dayHigh", "dayLow", "dayClose")
+
+
+def validate_listing_day(r: dict, i: int = 0) -> dict:
+    """One IPO's official listing day (v0.9 "subscription → listing history"): issue price from the SEBI-filed
+    Prospectus and BSE's bhavcopy for the first trading day (open, high, low, close). No subscription here: the phone
+    joins it with the category subscription it reads on the exchange's own pages. Official numbers only."""
+    name = _str(r.get("name"), f"listingDays[{i}].name", 200)
+    if not name:
+        raise Invalid(f"listingDays[{i}].name is required")
+    seg = (r.get("segment") or "MAINBOARD").upper()
+    if seg not in SEGMENTS:
+        raise Invalid(f"listingDays[{i}].segment")
+    d = _str(r.get("listedOn"), f"listingDays[{i}].listedOn", 10)
+    if not d or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+        raise Invalid(f"listingDays[{i}].listedOn: YYYY-MM-DD")
+    c = _str(r.get("closeDate"), f"listingDays[{i}].closeDate", 10)
+    if c and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c):
+        raise Invalid(f"listingDays[{i}].closeDate: YYYY-MM-DD")
+    out = {"name": name, "segment": seg, "listedOn": d, "closeDate": c}
+    for f in DAY_FIELDS:
+        out[f] = _num(r.get(f), f"listingDays[{i}].{f}", 0, 1e6)
+    for f in ("issuePrice", "listingOpen", "dayClose"):
+        if not out[f]:
+            raise Invalid(f"listingDays[{i}].{f} is required")
+    src = r.get("sources") or {}
+    out["sources"] = {k: _official(u, f"listingDays[{i}].sources.{k}") for k, u in src.items() if k in ("listing", "issuePrice")}
+    return out
+
+
 def _bse(v):
     """What the fetcher read on BSE's issue page (dates, band, lot, anchor notice, pre-anchor share count)."""
     if not v:
@@ -421,6 +451,27 @@ class Store:
             json.dump({"listings": out}, f, ensure_ascii=False, indent=1)
         return len(out)
 
+    @property
+    def listing_days_path(self) -> str:
+        return os.path.join(self.root, "data", "listing_days.json")
+
+    def listing_days(self) -> list:
+        if not os.path.exists(self.listing_days_path):
+            return []
+        return [validate_listing_day(r, i) for i, r in enumerate(_load(self.listing_days_path).get("listingDays") or [])]
+
+    def save_listing_days(self, rows: list) -> int:
+        clean = [validate_listing_day(r, i) for i, r in enumerate(rows)]
+        seen, out = set(), []
+        for r in sorted(clean, key=lambda x: x["listedOn"], reverse=True):
+            k = nkey(r["name"])
+            if k not in seen:
+                seen.add(k)
+                out.append(r)
+        with open(self.listing_days_path, "w", encoding="utf-8") as f:
+            json.dump({"listingDays": out}, f, ensure_ascii=False, indent=1)
+        return len(out)
+
     def build(self, status: dict | None = None) -> dict:
         """Writes public/v1/ipos.json, public/v1/history.json and public/status.json. Each section of a record is
         included only if its check passes (checks.py); failing sections are left out, never guessed."""
@@ -461,6 +512,8 @@ class Store:
             "notice": "Public IPO data compiled from offer documents. Not investment advice.",
             "ipos": out_ipos,
             "listings": [{k: v for k, v in r.items() if k != "sources"} for r in self.listings()],
+            # Listing day for every past IPO we could match in BSE's bhavcopy (with their source links).
+            "listingDays": self.listing_days(),
         }
         src_rules = os.path.join(self.root, "rules", "rules.json")
         if os.path.exists(src_rules):
@@ -474,7 +527,7 @@ class Store:
                 with open(os.path.join(self.root, "adapters", name), "rb") as fi, open(os.path.join(v1, name), "wb") as fo:
                     fo.write(fi.read())
         with open(os.path.join(v1, "history.json"), "w", encoding="utf-8") as f:
-            json.dump({"schema": SCHEMA, "generated": doc["generated"], "listings": self.listings()}, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"schema": SCHEMA, "generated": doc["generated"], "listings": self.listings(), "listingDays": doc["listingDays"]}, f, ensure_ascii=False, separators=(",", ":"))
         st = dict(status or self.read_status())
         st["generated"] = doc["generated"]
         st["counts"] = {"ipos": len(out_ipos), "listings": len(doc["listings"]), "needsReview": len(self.review_items())}

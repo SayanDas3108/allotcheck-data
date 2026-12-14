@@ -30,7 +30,7 @@ from allotdata import bhav, boa, bse, checks, company, odds, quota, radar, rhp, 
 from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, PoliteClient  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
-from allotdata.store import Invalid, Store, validate_listing  # noqa: E402
+from allotdata.store import Invalid, Store, validate_listing, validate_listing_day  # noqa: E402
 
 PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "objects", "financials", "company",
                   "registrarContact", "reservation", "strengths", "risks", "closeDate", "openDate")
@@ -519,17 +519,21 @@ class Run:
             return
         have = self.store.listings()
         names = {nkey(r["name"]) for r in have}
-        skipped, visited, added, out_of_time = [], 0, 0, False
+        days_have = self.store.listing_days()
+        day_names = {nkey(r["name"]) for r in days_have}
+        skipped, visited, added, days_added, out_of_time = [], 0, 0, 0, False
 
         def skip(row, reason, final=True):
             n = (tried.get(row["company"]) or {}).get("tries", 0) + 1
-            skipped.append({"name": row["company"], "prospectusDate": row["date"], "reason": reason, "final": final, "tries": n})
+            skipped.append({"name": row["company"], "prospectusDate": row["date"], "reason": reason, "final": final, "tries": n, "v": 2})
 
         for row in rows:
-            if row["kind"] != "Prospectus" or nkey(row["company"]) in names:
+            k = nkey(row["company"])
+            if row["kind"] != "Prospectus" or (k in names and k in day_names):
                 continue
             old = tried.get(row["company"])
-            if old and (old.get("final") or old.get("tries", 0) >= 3):
+            # v0.9: a skip from before listing days were kept ("v" < 2) is visited once more for its listing day.
+            if old and (old.get("final") or old.get("tries", 0) >= 3) and (k in day_names or old.get("v", 1) >= 2):
                 skipped.append(old)
                 continue
             if time.time() - t0 > budget_s:
@@ -554,6 +558,14 @@ class Run:
                     continue
                 if close > (date.today() - timedelta(days=3)).isoformat():
                     skip(row, "closed less than 3 days ago", final=False)
+                    continue
+                if k not in day_names:
+                    day = self._listing_day(row["company"], price, close, pdf_url)
+                    if day:
+                        days_have.append(day)
+                        day_names.add(k)
+                        days_added += 1
+                if k in names:
                     continue
                 domain = store_mod.company_host({"company": {"website": site}}) if site else None
                 if not domain:
@@ -590,10 +602,54 @@ class Run:
             except Exception as e:  # noqa: BLE001 - one bad document must not end the walk
                 skip(row, f"{type(e).__name__}: {e}"[:200], final=False)
         self.store.save_listings(have)
+        self.store.save_listing_days(days_have)
         self.backfill = {"days": days, "at": now_iso(), "source": "SEBI + company Basis of Allotment + BSE bhavcopy",
                          "prospectuses": sum(1 for r in rows if r["kind"] == "Prospectus"), "visited": visited,
-                         "added": added, "skipped": skipped, "complete": not out_of_time}
-        self.log(f"Backfill: {added} IPOs added to history, {len(skipped)} skipped")
+                         "added": added, "listingDaysAdded": days_added, "listingDays": len(days_have),
+                         "skipped": skipped, "complete": not out_of_time}
+        self.log(f"Backfill: {added} IPOs added to history, {days_added} listing days, {len(skipped)} skipped")
+
+    def _listing_day(self, name, price, close, prospectus_url, segment="MAINBOARD"):
+        """Official listing day from BSE's bhavcopy (first day the scrip trades after the close) + the Prospectus
+        issue price; None when it isn't in BSE's bhavcopy within 12 days (e.g. an NSE-only listing)."""
+        try:
+            hit = bhav.find_listing(self.client, name, date.fromisoformat(close) + timedelta(days=1), days=12)
+        except Blocked:
+            raise
+        if not hit or not hit.get("dayClose"):
+            return None
+        try:
+            return validate_listing_day({
+                "name": name, "segment": hit.get("segment") or segment, "listedOn": hit["date"], "closeDate": close,
+                "issuePrice": price, "listingOpen": hit["listingOpen"], "dayHigh": hit["dayHigh"], "dayLow": hit["dayLow"],
+                "dayClose": hit["dayClose"], "sources": {"listing": hit["source"], "issuePrice": prospectus_url},
+            })
+        except Invalid as e:
+            self.log(f"listing day rejected for {name}: {e}")
+            return None
+
+    def current_listing_days(self):
+        """Records closed 2+ days ago (issue price and close date from their RHP/Prospectus): their listing day."""
+        days_have = self.store.listing_days()
+        day_names = {nkey(r["name"]) for r in days_have}
+        added = 0
+        for rec in self.store.all():
+            price, close = rec.get("issuePrice"), rec.get("closeDate")
+            if not (price and close) or nkey(rec["name"]) in day_names:
+                continue
+            if close > (date.today() - timedelta(days=2)).isoformat() or close < (date.today() - timedelta(days=30)).isoformat():
+                continue
+            try:
+                day = self._listing_day(rec["name"], price, close, rec.get("prospectusUrl"), (rec.get("segment") or "MAINBOARD").upper())
+            except Blocked as e:
+                self.log(f"bhavcopy refused: {e}")
+                break
+            if day:
+                days_have.append(day)
+                day_names.add(nkey(day["name"]))
+                added += 1
+        self.store.save_listing_days(days_have)
+        return added
 
     # ---------- 4. bhavcopy -> history ----------
     def listings(self):
@@ -656,6 +712,12 @@ def main():
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"boa_listings failed: {type(e).__name__}: {e}")
+    try:
+        n = run.current_listing_days()
+        run.source("listing days", True, f"{n} listing days added from BSE bhavcopy")
+    except Exception as e:  # noqa: BLE001
+        failed = True
+        run.log(f"current_listing_days failed: {type(e).__name__}: {e}")
     if a.backfill:
         try:
             run.sebi_backfill(a.backfill)

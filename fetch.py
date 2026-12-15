@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import bhav, boa, bse, checks, company, odds, quota, radar, rhp, sebi  # noqa: E402
+from allotdata import bhav, boa, bse, checks, company, odds, preipo, quota, radar, rhp, sebi  # noqa: E402
 from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, PoliteClient  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
@@ -39,7 +39,7 @@ PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "ob
 RHP_BUDGET_S = 60 * 60
 MAX_DATES_PER_RUN = 30
 RADAR_BUDGET_S = 20 * 60
-PREFILL_VERSION = 5   # bump when an RHP parser is fixed: records read by an older version are read again
+PREFILL_VERSION = 6   # bump when an RHP parser is fixed: records read by an older version are read again
 MAX_PROSPECTUS_PER_RUN = 10
 MAX_BOA_PER_RUN = 12
 BOA_SEARCH_DAYS = 30
@@ -211,6 +211,12 @@ class Run:
                 for k in ("parentListing", "eligibility", "eligibilityPage"):
                     q[k] = rd.get(k)
                 rec["shareholderQuota"] = q
+            try:
+                rec["preIpo"] = preipo.parse_pdf(pdf, rec.get("rhpDate"), pages)
+            except Exception as e:  # noqa: BLE001 - optional section
+                self.log(f"Pre-IPO deals unreadable for {rec['name']}: {type(e).__name__}: {e}")
+            if (rec.get("preIpo") or {}).get("dropped") is not None:
+                rec["preIpo"].pop("dropped")
             res = checks.run(rec)
             rv = rec.setdefault("review", {})
             rv["prefilled"], rv["prefilledAt"], rv["checks"] = ("rhp" if rec.get("rhpUrl") else "prospectus"), now_iso(), res

@@ -27,7 +27,7 @@ ALLOWED_KEYS = {
     "slug", "name", "aliases", "status", "segment", "logo", "registrar", "registrarCode", "leadManagers",
     "exchanges", "faceValue", "issue", "objects", "financials", "kpis", "promoter", "rhpUrl", "sources",
     "updated", "review", "notes", "company", "registrarContact", "reservation", "strengths", "risks",
-    "applications", "bse", "shareholderQuota", "issuePrice", "prospectusUrl", "boaSubscription", "closeDate",
+    "applications", "bse", "shareholderQuota", "preIpo", "issuePrice", "prospectusUrl", "boaSubscription", "closeDate",
     "openDate", "rhpDate",
 }
 APP_CATEGORIES = {"QIB", "NII", "bNII", "sNII", "Retail", "Employee", "Shareholder", "Total"}
@@ -161,6 +161,7 @@ def validate(rec: dict) -> dict:
     out["prospectusUrl"] = _official(rec.get("prospectusUrl"), "prospectusUrl")
     out["bse"] = _bse(rec.get("bse"))
     out["shareholderQuota"] = _quota(rec.get("shareholderQuota"))
+    out["preIpo"] = _pre_ipo(rec.get("preIpo"))
     out["company"] = _contact(rec.get("company"), "company", address=True)
     out["registrarContact"] = _contact(rec.get("registrarContact"), "registrarContact")
     rs = rec.get("reservation") or {}
@@ -349,6 +350,30 @@ def _quota(v):
             "parentListing": [x for x in (v.get("parentListing") or []) if x in ("BSE", "NSE")],
             "eligibility": _str(v.get("eligibility"), "shareholderQuota.eligibility", 800),
             "eligibilityPage": None if v.get("eligibilityPage") is None else int(_num(v.get("eligibilityPage"), "shareholderQuota.eligibilityPage", 1, 5000))}
+
+
+def _pre_ipo(v):
+    """Pre-IPO share deals from the RHP (allotdata/preipo.py): dates, prices per share, type, RHP page. No names."""
+    if not v:
+        return None
+    deals = []
+    for i, d in enumerate(v.get("deals") or []):
+        f = f"preIpo.deals[{i}]"
+        day = _str(d.get("date"), f + ".date", 10)
+        if not day or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            raise Invalid(f + ".date: YYYY-MM-DD")
+        if d.get("type") not in ("primary", "secondary", "promoter"):
+            raise Invalid(f + ".type")
+        price = _num(d.get("price"), f + ".price", 0, 1e7)
+        if not price:
+            raise Invalid(f + ".price")
+        deals.append({"date": day, "price": price, "type": d["type"], "nature": _str(d.get("nature"), f + ".nature", 80),
+                      "page": int(_num(d.get("page"), f + ".page", 1, 5000))})
+    w = {k: _num((v.get("waca") or {}).get(k), f"preIpo.waca.{k}", 0, 1e7) for k in ("primary", "secondary", "all")}
+    page = v.get("wacaPage")
+    out = {"deals": deals[:40], "waca": w if any(w.values()) else None,
+           "wacaPage": None if page is None else int(_num(page, "preIpo.wacaPage", 1, 5000))}
+    return out if out["deals"] or out["waca"] else None
 
 
 def _contact(v, field, address=False):

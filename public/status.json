@@ -1,72 +1,69 @@
 {
  "run": {
-  "started": "2026-12-15T10:59:30Z",
-  "finished": "2026-12-15T11:02:14Z",
+  "started": "2026-12-15T11:04:12Z",
+  "finished": "2026-12-15T11:04:56Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-15T10:59:40Z",
-   "note": "25 filings read, 1 new IPOs"
+   "at": "2026-12-15T11:04:12Z",
+   "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-15T11:00:52Z",
+   "at": "2026-12-15T11:04:29Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-15T11:01:37Z",
-   "note": "1 DRHPs read, 0 left, 3 issues with a shareholder quota"
+   "at": "2026-12-15T11:04:29Z",
+   "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-15T11:01:38Z",
+   "at": "2026-12-15T11:04:30Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-15T11:02:14Z",
+   "at": "2026-12-15T11:04:56Z",
    "note": "5 views for open and upcoming IPOs"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-15T11:02:14Z",
+   "at": "2026-12-15T11:04:56Z",
    "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-15T11:02:14Z",
+   "at": "2026-12-15T11:04:56Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-15T11:02:14Z",
+   "at": "2026-12-15T11:04:56Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-15T11:02:14Z",
+   "at": "2026-12-15T11:04:56Z",
    "note": "2 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-15T11:02:14Z",
+   "at": "2026-12-15T11:04:56Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
-  "Dates read from the RHP cover: Anjali LabTech Limited 2026-12-18 – 2026-12-22",
-  "RHP read: Anjali LabTech Limited",
   "UJIN PHARMA LIMITED: not saved (objects[2].amountCr: out of range)",
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
-  "Shareholder quota in DRHP: IL JIN ELECTRONICS (INDIA) LIMITED (parent Amber Enterprises India Limited)",
   "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
- "generated": "2026-12-15T11:02:14Z",
+ "generated": "2026-12-15T11:04:56Z",
  "counts": {
   "ipos": 28,
   "listings": 1,

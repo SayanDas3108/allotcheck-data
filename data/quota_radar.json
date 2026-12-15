@@ -40,12 +40,16 @@
    "url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/il-jin-electronics-india-limited-drhp_105795.html",
    "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1794907751564.pdf",
    "quota": {
-    "parent": null,
-    "parentListing": [],
+    "parent": "Amber Enterprises India Limited",
+    "parentListing": [
+     "BSE",
+     "NSE"
+    ],
     "sizeCr": null,
-    "eligibility": null,
-    "eligibilityPage": null
-   }
+    "eligibility": "Eligible AEIL Shareholder(s): Individuals and HUFs (directly or in the name of karta) who are the public equity shareholders of the Promoter, Amber Enterprises India Limited (excluding such persons who are not eligible to invest in the Issue under applicable laws, rules, regulations and guidelines), as on the date of the filing of the Red Herring Prospectus",
+    "eligibilityPage": 13
+   },
+   "parser": 2
   },
   "https://www.sebi.gov.in/filings/public-issues/nov-2026/sitaram-denims-india-ltd-drhp_105736.html": {
    "date": "2026-11-13",

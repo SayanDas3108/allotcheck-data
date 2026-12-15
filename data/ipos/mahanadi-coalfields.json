@@ -44,6 +44,7 @@
     "eligibility": "Eligible Shareholders: Individuals and HUFs who are public equity shareholders of our Corporate Promoter, excluding such other persons not eligible to invest in the Offer under applicable laws, rules, regulations and guidelines and any depository receipt holder of our Corporate Promoter, as on the date of this Red Herring Prospectus",
     "eligibilityPage": 10
   },
+  "preIpo": null,
   "company": {
     "address": "Jagruti Vihar, Burla, Sambalpur 768020, Odisha, India",
     "phone": "+91 (0663) 254 2977",
@@ -159,7 +160,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:19:07Z",
+    "prefilledAt": "2026-12-15T05:23:08Z",
     "checks": {
       "financials": null,
       "objects": "none found",
@@ -170,7 +171,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "boaSearchedAt": "2026-12-15T02:00:20Z",
     "boaSearches": 5,
     "present": [
@@ -185,5 +186,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:24Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

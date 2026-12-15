@@ -1,64 +1,85 @@
 {
  "run": {
-  "started": "2026-12-15T01:59:47Z",
-  "finished": "2026-12-15T02:00:31Z",
+  "started": "2026-12-15T05:21:11Z",
+  "finished": "2026-12-15T05:23:50Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-15T01:59:53Z",
+   "at": "2026-12-15T05:21:17Z",
    "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-15T02:00:10Z",
+   "at": "2026-12-15T05:23:46Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-15T02:00:14Z",
+   "at": "2026-12-15T05:23:49Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-15T02:00:15Z",
+   "at": "2026-12-15T05:23:50Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-15T02:00:30Z",
-   "note": "1 documents read, 11 company sites searched"
+   "at": "2026-12-15T05:23:50Z",
+   "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-15T02:00:30Z",
+   "at": "2026-12-15T05:23:50Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-15T02:00:31Z",
+   "at": "2026-12-15T05:23:50Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-15T02:00:31Z",
+   "at": "2026-12-15T05:23:50Z",
    "note": "2 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-15T02:00:31Z",
+   "at": "2026-12-15T05:23:50Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
+  "RHP read: Carlsberg India Limited",
+  "RHP read: Hotel Polo Towers Limited",
+  "RHP read: APPL Containers Limited",
+  "RHP read: Sillverton Industries Limited",
+  "RHP read: Svatantra Microfin Limited",
   "UJIN PHARMA LIMITED: not saved (objects[2].amountCr: out of range)",
+  "RHP read: Veritas Finance Limited",
+  "RHP read: Social Worth Technologies Limited",
+  "RHP read: Atomberg Technologies Limited",
+  "RHP read: Oravel Stays Limited",
+  "RHP read: Gujarat Victory Forgings Limited",
+  "RHP read: Mehta Hitech Industries Limited",
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
+  "RHP read: Travelstack Tech Limited",
+  "RHP read: Swara Baby Products Limited",
+  "RHP read: Encube Ethicals Limited",
+  "RHP read: Integris Medtech Limited",
   "RHP read: Monomark Engineering (India) Limited",
+  "RHP read: Matangi Rubber Limited",
+  "RHP read: Foodlink F&B Holdings India Limited",
+  "RHP read: Mahanadi Coalfields Limited",
+  "RHP read: Crystal Crop Protection Limited",
+  "RHP read: SFC Environmental Technologies Ltd.",
+  "RHP read: BOMBAY COATED AND SPECIAL STEELS LIMITED",
+  "RHP read: BLS Polymers Limited",
   "RHP read: Jio Platforms Limited",
-  "BSE refused the browser: HTTP 403 from www.bseindia.com",
-  "Basis of Allotment had no table that adds up: Gujarat Victory Forgings Limited (https://www.gvfpl.com/wp-content/uploads/2026/12/Basis-of-Allotment-GVFL-IPO.pdf)",
-  "mahanadicoal.in refused us: HTTP 403 from www.mahanadicoal.in"
+  "Prospectus read: Paras Healthcare Limited",
+  "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
  "pendingListings": {}
 }

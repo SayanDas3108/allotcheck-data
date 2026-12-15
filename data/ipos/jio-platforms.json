@@ -47,6 +47,7 @@
     "eligibility": "Eligible RIL Shareholder(s): Individuals and HUFs (directly or in the name of karta) who are the public equity shareholders of the Promoter, Reliance Industries Limited (excluding such persons who are not eligible to invest in the Issue under applicable laws, rules, regulations and guidelines), as on the date of the filing of this Red Herring Prospectus",
     "eligibilityPage": 12
   },
+  "preIpo": null,
   "company": {
     "address": "Office-101, Saffron, Nr. Centre Point, Panchwati 5 Rasta, Ambawadi, Ahmedabad 380 006, Gujarat, India",
     "phone": "+91 22 7967 0000",
@@ -140,7 +141,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T02:00:06Z",
+    "prefilledAt": "2026-12-15T05:23:38Z",
     "checks": {
       "financials": null,
       "objects": "objects add up to 27500.00 cr, more than the fresh issue 500.00 cr",
@@ -151,7 +152,7 @@
       "shareholderQuota": null
     },
     "failedSince": "2026-12-13T09:19:27Z",
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -166,5 +167,5 @@
     "boaSearches": 5
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:20Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

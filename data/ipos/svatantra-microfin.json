@@ -32,6 +32,30 @@
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2026-03-31",
+        "price": 52.5,
+        "type": "primary",
+        "nature": "Rights issue",
+        "page": 141
+      },
+      {
+        "date": "2026-08-12",
+        "price": 68.6,
+        "type": "secondary",
+        "nature": null,
+        "page": 142
+      }
+    ],
+    "waca": {
+      "primary": 52.5,
+      "secondary": 68.6,
+      "all": null
+    },
+    "wacaPage": 142
+  },
   "company": {
     "address": "Sunshine Tower, Level 20, Senapati Bapat Marg, Elphinstone Road, Mumbai – 400 013, Maharashtra, India",
     "phone": "+91 22 6141 5900",
@@ -165,7 +189,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:18:09Z",
+    "prefilledAt": "2026-12-15T05:21:43Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -175,7 +199,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -188,5 +212,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:30Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

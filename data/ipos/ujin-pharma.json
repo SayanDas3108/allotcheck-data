@@ -27,6 +27,7 @@
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": null,
   "company": null,
   "registrarContact": null,
   "reservation": null,
@@ -56,5 +57,5 @@
   },
   "review": {},
   "notes": null,
-  "updated": "2026-12-15T02:00:30Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

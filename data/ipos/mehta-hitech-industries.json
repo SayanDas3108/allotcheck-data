@@ -27,6 +27,26 @@
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2026-12-01",
+        "price": 0.35,
+        "type": "promoter",
+        "nature": "Promoters' average cost",
+        "page": 149
+      },
+      {
+        "date": "2026-12-01",
+        "price": 2.16,
+        "type": "promoter",
+        "nature": "Promoters' average cost",
+        "page": 149
+      }
+    ],
+    "waca": null,
+    "wacaPage": null
+  },
   "company": {
     "address": "Plot No. 3, Road No. 1, GIDC, Kathwada, Ahmedabad- 382430, Gujarat, India",
     "phone": "+91 7486902560",
@@ -136,7 +156,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:18:34Z",
+    "prefilledAt": "2026-12-15T05:22:21Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -147,7 +167,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -160,5 +180,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:24Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

@@ -31,6 +31,30 @@
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796366471304.pdf",
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2025-04-23",
+        "price": 363.0,
+        "type": "primary",
+        "nature": "Private Placement",
+        "page": 184
+      },
+      {
+        "date": "2025-05-06",
+        "price": 363.0,
+        "type": "primary",
+        "nature": "Private Placement",
+        "page": 184
+      }
+    ],
+    "waca": {
+      "primary": null,
+      "secondary": null,
+      "all": 248.44
+    },
+    "wacaPage": 185
+  },
   "company": {
     "address": "301, Safal Pride, Opp. Saras Baug, Sion Trombay Road, Deonar, Mumbai– 400088, Maharashtra, India",
     "phone": null,
@@ -152,7 +176,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:19:02Z",
+    "prefilledAt": "2026-12-15T05:23:03Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -163,7 +187,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -178,5 +202,5 @@
     "boaSearches": 5
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:20Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

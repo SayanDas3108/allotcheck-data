@@ -82,6 +82,23 @@
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796811919748.pdf",
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2025-06-23",
+        "price": 1930.63,
+        "type": "primary",
+        "nature": "Preferential Allotment",
+        "page": 185
+      }
+    ],
+    "waca": {
+      "primary": 1930.63,
+      "secondary": null,
+      "all": null
+    },
+    "wacaPage": 186
+  },
   "company": {
     "address": "1st Floor, Metro Tower LSC, M.O.R Land, New Rajinder Nagar, New Delhi, 110 060 Delhi, India",
     "phone": "+91 124 4673710",
@@ -196,7 +213,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:18:54Z",
+    "prefilledAt": "2026-12-15T05:22:48Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -206,7 +223,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -222,5 +239,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-15T01:59:53Z"
+  "updated": "2026-12-15T05:22:48Z"
 }

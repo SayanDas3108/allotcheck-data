@@ -30,6 +30,23 @@
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2025-07-24",
+        "price": 431.4,
+        "type": "primary",
+        "nature": "Issue by way of Private Placement",
+        "page": 162
+      }
+    ],
+    "waca": {
+      "primary": 431.4,
+      "secondary": null,
+      "all": null
+    },
+    "wacaPage": 163
+  },
   "company": {
     "address": "Survey No.131-B,132,132P1, Near Khodiyar Mandir, Bhavnagar-Rajkot Highway, Shampara (Khodiyar), Shampara, Vartej, Bhavnagar - 364060, Gujarat, India",
     "phone": null,
@@ -118,7 +135,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:18:01Z",
+    "prefilledAt": "2026-12-15T05:21:31Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -128,7 +145,7 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -142,5 +159,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:15Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

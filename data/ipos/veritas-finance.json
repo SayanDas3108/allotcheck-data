@@ -32,6 +32,23 @@
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2024-07-09",
+        "price": 643.71,
+        "type": "secondary",
+        "nature": "Secondary acquisition",
+        "page": 151
+      }
+    ],
+    "waca": {
+      "primary": null,
+      "secondary": 643.71,
+      "all": null
+    },
+    "wacaPage": 152
+  },
   "company": {
     "address": "SKCL Central Square 1, South and North Wing, 7th Floor, Unit # C28 - C35, CIPET Road, Thiru Vi Ka Industrial Estate, Guindy, Chennai 600 032, Tamil Nadu, India",
     "phone": null,
@@ -146,7 +163,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:18:13Z",
+    "prefilledAt": "2026-12-15T05:21:53Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -156,7 +173,7 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -170,5 +187,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:30Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

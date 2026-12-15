@@ -31,6 +31,44 @@
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793595624852.pdf",
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2024-07-19",
+        "price": 225.0,
+        "type": "secondary",
+        "nature": null,
+        "page": 200
+      },
+      {
+        "date": "2025-07-16",
+        "price": 267.65,
+        "type": "secondary",
+        "nature": null,
+        "page": 200
+      },
+      {
+        "date": "2026-10-12",
+        "price": 343.0,
+        "type": "secondary",
+        "nature": null,
+        "page": 200
+      },
+      {
+        "date": "2026-10-13",
+        "price": 343.0,
+        "type": "secondary",
+        "nature": null,
+        "page": 200
+      }
+    ],
+    "waca": {
+      "primary": null,
+      "secondary": 324.38,
+      "all": null
+    },
+    "wacaPage": 201
+  },
   "company": {
     "address": "The Ambience Court, Hi-Tech Business Park, 21st Floor, Sector 19-D, Plot No. 2, Vashi, Navi Mumbai, Thane 400 705, Maharashtra, India",
     "phone": "+91 22 4482 2717",
@@ -128,7 +166,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:19:16Z",
+    "prefilledAt": "2026-12-15T05:23:24Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -138,7 +176,7 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -152,5 +190,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:30Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

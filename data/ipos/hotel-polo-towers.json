@@ -30,6 +30,26 @@
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2026-12-14",
+        "price": 0.14,
+        "type": "promoter",
+        "nature": "Promoters' average cost",
+        "page": 123
+      },
+      {
+        "date": "2026-12-14",
+        "price": 0.35,
+        "type": "promoter",
+        "nature": "Promoters' average cost",
+        "page": 123
+      }
+    ],
+    "waca": null,
+    "wacaPage": null
+  },
   "company": {
     "address": "Hotel Polo Towers, Polo Grounds, Shillong 793 001, Meghalaya, India",
     "phone": "+91 33 2443 3443",
@@ -198,7 +218,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-14T13:44:18Z",
+    "prefilledAt": "2026-12-15T05:21:27Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -208,7 +228,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -222,5 +242,5 @@
     "failedSince": "2026-12-14T13:44:18Z"
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:20Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

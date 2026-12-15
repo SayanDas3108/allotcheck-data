@@ -27,6 +27,107 @@
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796710017720.pdf",
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2026-06-07",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-06-17",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-06-18",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-06-19",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-06-20",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-06-22",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-06-23",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-06-24",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-06-25",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-07-02",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-07-06",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-07-07",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      },
+      {
+        "date": "2026-07-08",
+        "price": 493.33,
+        "type": "secondary",
+        "nature": null,
+        "page": 172
+      }
+    ],
+    "waca": {
+      "primary": null,
+      "secondary": 493.33,
+      "all": null
+    },
+    "wacaPage": 171
+  },
   "company": {
     "address": "803, B Wing, HDIL Kaledonia, Sahar Road, Andheri East, Mumbai City, Mumbai 400 069, Maharashtra, India",
     "phone": "+91 22 6228 8000",
@@ -157,7 +258,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:18:49Z",
+    "prefilledAt": "2026-12-15T05:22:42Z",
     "checks": {
       "financials": null,
       "objects": "none found",
@@ -168,7 +269,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "strengths",
@@ -183,5 +284,5 @@
     "boaSearches": 5
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:15Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

@@ -84,6 +84,15 @@
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796714004462.pdf",
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [],
+    "waca": {
+      "primary": 288.79,
+      "secondary": null,
+      "all": null
+    },
+    "wacaPage": 140
+  },
   "company": {
     "address": "Unit No. 401, 4th Floor, Southern Park, Saket District Center, Saket (South Delhi), South Delhi -110017; Tel. No: 011 42709020",
     "phone": null,
@@ -193,7 +202,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:18:59Z",
+    "prefilledAt": "2026-12-15T05:22:55Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -204,7 +213,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "boaSearchedAt": "2026-12-11T09:30:32Z",
     "boaSearches": 1,
     "present": [
@@ -219,5 +228,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-15T01:59:53Z"
+  "updated": "2026-12-15T05:22:56Z"
 }

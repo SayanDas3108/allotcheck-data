@@ -31,6 +31,51 @@
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795431548597.pdf",
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2026-10-22",
+        "price": 240.99,
+        "type": "primary",
+        "nature": "Conversion of IFC CCDs",
+        "page": 200
+      },
+      {
+        "date": "2026-10-26",
+        "price": 272.07,
+        "type": "primary",
+        "nature": "Preferential allotment (Pre-IPO Placement)",
+        "page": 200
+      },
+      {
+        "date": "2026-10-27",
+        "price": 272.07,
+        "type": "primary",
+        "nature": "Preferential allotment (Pre-IPO Placement)",
+        "page": 202
+      },
+      {
+        "date": "2026-11-12",
+        "price": 23.51,
+        "type": "promoter",
+        "nature": "Promoters' average cost",
+        "page": 153
+      },
+      {
+        "date": "2026-11-12",
+        "price": 55.26,
+        "type": "promoter",
+        "nature": "Promoters' average cost",
+        "page": 153
+      }
+    ],
+    "waca": {
+      "primary": 247.18,
+      "secondary": null,
+      "all": null
+    },
+    "wacaPage": 203
+  },
   "company": {
     "address": "206, 2nd Floor, Span Trade Centre Opp. Kochrab, Gandhi Ashram, Near Paldi Char Rasta, Ashram Road, Ellisbridge, Ahmedabad 380 006, Gujarat, India",
     "phone": "+91 11 4900 7100",
@@ -150,7 +195,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:19:12Z",
+    "prefilledAt": "2026-12-15T05:23:14Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -161,7 +206,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -176,5 +221,5 @@
     "boaSearches": 5
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:15Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

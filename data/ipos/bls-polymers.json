@@ -29,6 +29,15 @@
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793334662133.pdf",
   "bse": null,
   "shareholderQuota": null,
+  "preIpo": {
+    "deals": [],
+    "waca": {
+      "primary": null,
+      "secondary": 14.93,
+      "all": null
+    },
+    "wacaPage": 152
+  },
   "company": {
     "address": "604, Indra Prakash, 21, Barakhamba Road, New Delhi – 110 001, Delhi, India",
     "phone": "+91 114 352 6312",
@@ -142,7 +151,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-13T09:19:23Z",
+    "prefilledAt": "2026-12-15T05:23:33Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -153,7 +162,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 5,
+    "prefillVersion": 6,
     "present": [
       "financials",
       "objects",
@@ -167,5 +176,5 @@
     "boaSearches": 5
   },
   "notes": null,
-  "updated": "2026-12-15T02:00:15Z"
+  "updated": "2026-12-15T05:23:50Z"
 }

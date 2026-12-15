@@ -53,7 +53,8 @@ class RadarTest(unittest.TestCase):
 
     def test_stage_follows_our_records(self):
         self.assertEqual("DRHP filed", radar.stage({}, None)["stage"])
-        self.assertEqual({"stage": "RHP filed", "rhpDate": "2026-12-01"}, radar.stage({}, {"rhpUrl": "u", "rhpDate": "2026-12-01"}))
+        self.assertEqual({"stage": "RHP filed", "rhpDate": "2026-12-01"}, radar.stage({}, {"rhpUrl": "u", "rhpDate": "2026-12-03", "shareholderQuota": {"recordDate": "2026-12-01"}}))
+        self.assertIsNone(radar.stage({}, {"rhpUrl": "u", "rhpDate": "2026-12-03"})["rhpDate"])   # SEBI's listing day isn't the RHP date
         s = radar.stage({}, {"rhpUrl": "u", "rhpDate": "2026-12-01", "openDate": "2026-12-09", "closeDate": "2026-12-11"})
         self.assertEqual(("Dates announced", "2026-12-09", "2026-12-11"), (s["stage"], s["open"], s["close"]))
 

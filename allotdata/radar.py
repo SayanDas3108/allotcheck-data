@@ -197,10 +197,13 @@ def publish(st, store, path):
 
 
 def stage(entry, record):
-    """Where the issue is: 'DRHP filed' → 'RHP filed' (our record has an RHP) → 'Dates announced' (bid dates known)."""
+    """Where the issue is: 'DRHP filed' → 'RHP filed' (our record has an RHP) → 'Dates announced' (bid dates known).
+    rhpDate = the date printed on the RHP (eligibility is "as on" that date), never the day SEBI listed it; None when
+    it couldn't be read."""
     if record:
+        printed = (record.get("shareholderQuota") or {}).get("recordDate")
         if record.get("openDate") and record.get("closeDate"):
-            return {"stage": "Dates announced", "open": record["openDate"], "close": record["closeDate"], "rhpDate": record.get("rhpDate")}
+            return {"stage": "Dates announced", "open": record["openDate"], "close": record["closeDate"], "rhpDate": printed}
         if record.get("rhpUrl"):
-            return {"stage": "RHP filed", "rhpDate": record.get("rhpDate")}
+            return {"stage": "RHP filed", "rhpDate": printed}
     return {"stage": "DRHP filed"}

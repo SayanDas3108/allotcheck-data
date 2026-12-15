@@ -38,6 +38,7 @@
     },
     "wacaPage": 171
   },
+  "analysts": [],
   "company": {
     "address": "Survey No. 26 1/2 Part B, Village - Khandiwada, Vadodara- Halol Highway, Taluka - Waghodiya, Vadodara- 391510, Gujarat, India",
     "phone": "+91 74350 00215",
@@ -104,7 +105,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:22:25Z",
+    "prefilledAt": "2026-12-15T05:51:57Z",
     "checks": {
       "financials": "fewer than 2 periods",
       "objects": null,
@@ -129,5 +130,5 @@
     "boaSearches": 2
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

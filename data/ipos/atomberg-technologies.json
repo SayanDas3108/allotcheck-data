@@ -65,6 +65,35 @@
     },
     "wacaPage": 207
   },
+  "analysts": [
+    {
+      "source": "kc",
+      "name": "KC Securities (Kantilal Chhaganlal)",
+      "raNo": "INH000001428",
+      "verdict": "LONG_TERM",
+      "original": "Subscribe for Long-Term Investors",
+      "date": "2026-12-11",
+      "url": "https://kcsecurities.com/ipo-report/atomberg-technologies-ipo/"
+    },
+    {
+      "source": "canara",
+      "name": "Canara Bank Securities",
+      "raNo": "INH000001253",
+      "verdict": "SUBSCRIBE",
+      "original": "SUBSCRIBE",
+      "date": "2026-12-11",
+      "url": "https://www.canmoney.in/Reports/RR1112202655d7e.pdf"
+    },
+    {
+      "source": "sushil",
+      "name": "Sushil Finance",
+      "raNo": "INH000000867",
+      "verdict": "NEUTRAL",
+      "original": "CAUTIOUS",
+      "date": "2026-12-10",
+      "url": "https://www.sushilfinance.com/blogs/IPO-Note/Atomberg-Technologies-Limited-IPO"
+    }
+  ],
   "company": {
     "address": "3rd Floor, Tower B, 247 Embassy Park, LBS Marg, Vikhroli West, Mumbai, 400 083, Maharashtra, India",
     "phone": "+91 022 6590 7575",
@@ -246,5 +275,5 @@
     ]
   },
   "notes": "issue.totalShares 10,66,50,971 = BSE 'Issue Size – No. of Shares' read on 10 Dec 2026 before the anchor allocation (matches RHP fresh issue + OFS).",
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

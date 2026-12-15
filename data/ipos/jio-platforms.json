@@ -48,6 +48,7 @@
     "eligibilityPage": 12
   },
   "preIpo": null,
+  "analysts": [],
   "company": {
     "address": "Office-101, Saffron, Nr. Centre Point, Panchwati 5 Rasta, Ambawadi, Ahmedabad 380 006, Gujarat, India",
     "phone": "+91 22 7967 0000",
@@ -141,7 +142,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:23:38Z",
+    "prefilledAt": "2026-12-15T05:52:06Z",
     "checks": {
       "financials": null,
       "objects": "objects add up to 27500.00 cr, more than the fresh issue 500.00 cr",
@@ -167,5 +168,5 @@
     "boaSearches": 5
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

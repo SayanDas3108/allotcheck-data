@@ -32,6 +32,7 @@
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
+  "analysts": [],
   "company": {
     "address": "4th Floor, Rectangle No. 1, Commercial Complex, D4 Saket, New Delhi - 110 017, India",
     "phone": "+91 124 6923530",
@@ -165,5 +166,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

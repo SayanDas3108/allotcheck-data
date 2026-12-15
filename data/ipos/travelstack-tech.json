@@ -54,6 +54,7 @@
     },
     "wacaPage": 170
   },
+  "analysts": [],
   "company": {
     "address": "H-294, Plot 2A, First Floor, Kehar Singh Estate, Saidulajab, Lane no. 2, Saket, Delhi – 110030, India",
     "phone": "+91-11-41170189",
@@ -191,5 +192,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

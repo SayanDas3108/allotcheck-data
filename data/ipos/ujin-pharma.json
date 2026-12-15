@@ -28,6 +28,7 @@
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
+  "analysts": [],
   "company": null,
   "registrarContact": null,
   "reservation": null,
@@ -57,5 +58,5 @@
   },
   "review": {},
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

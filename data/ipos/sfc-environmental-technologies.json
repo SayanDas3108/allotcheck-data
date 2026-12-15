@@ -69,6 +69,7 @@
     },
     "wacaPage": 201
   },
+  "analysts": [],
   "company": {
     "address": "The Ambience Court, Hi-Tech Business Park, 21st Floor, Sector 19-D, Plot No. 2, Vashi, Navi Mumbai, Thane 400 705, Maharashtra, India",
     "phone": "+91 22 4482 2717",
@@ -190,5 +191,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

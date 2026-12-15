@@ -50,6 +50,7 @@
     "waca": null,
     "wacaPage": null
   },
+  "analysts": [],
   "company": {
     "address": "Hotel Polo Towers, Polo Grounds, Shillong 793 001, Meghalaya, India",
     "phone": "+91 33 2443 3443",
@@ -242,5 +243,5 @@
     "failedSince": "2026-12-14T13:44:18Z"
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

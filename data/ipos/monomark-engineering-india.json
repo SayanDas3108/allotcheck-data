@@ -38,6 +38,7 @@
     },
     "wacaPage": 144
   },
+  "analysts": [],
   "company": {
     "address": "165-167, New RIICO Ind. Area, Chanderiya, Distt. Chittorgarh, Rajasthan, India – 312001",
     "phone": null,
@@ -127,7 +128,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:22:52Z",
+    "prefilledAt": "2026-12-15T05:52:01Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -153,5 +154,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

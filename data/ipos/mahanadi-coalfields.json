@@ -45,6 +45,7 @@
     "eligibilityPage": 10
   },
   "preIpo": null,
+  "analysts": [],
   "company": {
     "address": "Jagruti Vihar, Burla, Sambalpur 768020, Odisha, India",
     "phone": "+91 (0663) 254 2977",
@@ -186,5 +187,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

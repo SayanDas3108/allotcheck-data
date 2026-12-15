@@ -28,6 +28,7 @@
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
+  "analysts": [],
   "company": {
     "address": "1st Floor, Tower B, Paras Twin Towers, Golf Course Road, Sector 54, Gurugram – 122 002, Haryana, India",
     "phone": "+91 124 430 2163",
@@ -149,5 +150,5 @@
     "boaSearches": 4
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

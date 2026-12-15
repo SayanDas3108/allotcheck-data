@@ -56,6 +56,17 @@
     },
     "wacaPage": 142
   },
+  "analysts": [
+    {
+      "source": "sushil",
+      "name": "Sushil Finance",
+      "raNo": "INH000000867",
+      "verdict": "NEUTRAL",
+      "original": "CAUTIOUS",
+      "date": "2026-12-11",
+      "url": "https://www.sushilfinance.com/blogs/IPO-Note/Svatantra-Microfin-Limited-IPO"
+    }
+  ],
   "company": {
     "address": "Sunshine Tower, Level 20, Senapati Bapat Marg, Elphinstone Road, Mumbai – 400 013, Maharashtra, India",
     "phone": "+91 22 6141 5900",
@@ -212,5 +223,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

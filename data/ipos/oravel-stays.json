@@ -34,6 +34,17 @@
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
+  "analysts": [
+    {
+      "source": "canara",
+      "name": "Canara Bank Securities",
+      "raNo": "INH000001253",
+      "verdict": "SUBSCRIBE",
+      "original": "SUBSCRIBE",
+      "date": "2026-12-11",
+      "url": "https://www.canmoney.in/Reports/RR11122026aa9dd.pdf"
+    }
+  ],
   "company": {
     "address": "Ground Floor-001, Mauryansh Elanza, Shyamal Cross Road, Nr. Parekh Hospital, Satelite, Ahmedabad 380 015, Gujarat, India",
     "phone": "+91 79459 20571",
@@ -200,5 +211,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

@@ -53,6 +53,7 @@
     },
     "wacaPage": 175
   },
+  "analysts": [],
   "company": {
     "address": "9th KM, Bhopa Road, Muzaffarnagar-251001, Uttar Pradesh, India.",
     "phone": "+91-9762401790",
@@ -215,5 +216,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

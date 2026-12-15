@@ -46,6 +46,7 @@
     },
     "wacaPage": 145
   },
+  "analysts": [],
   "company": null,
   "registrarContact": {
     "phone": "+91 40 6716 2222/ 1800 309 400",
@@ -178,5 +179,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

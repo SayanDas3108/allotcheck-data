@@ -31,6 +31,7 @@
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
+  "analysts": [],
   "company": {
     "address": "Block No. 1147, Old RS No. 1558, Village Manjusar, Lamdapura, Savli, Vadodara- 391 775, Gujarat, India.",
     "phone": "+91 6358289578",
@@ -172,5 +173,5 @@
     "boaSearches": 5
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

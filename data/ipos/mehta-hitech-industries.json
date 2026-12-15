@@ -47,6 +47,7 @@
     "waca": null,
     "wacaPage": null
   },
+  "analysts": [],
   "company": {
     "address": "Plot No. 3, Road No. 1, GIDC, Kathwada, Ahmedabad- 382430, Gujarat, India",
     "phone": "+91 7486902560",
@@ -180,5 +181,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-15T05:23:50Z"
+  "updated": "2026-12-15T05:52:51Z"
 }

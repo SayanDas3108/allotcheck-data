@@ -1,0 +1,231 @@
+ 
+13 
+ 
+Term 
+Description 
+Client ID 
+Client identification number maintained with one of the Depositories in relation to demat 
+account 
+Collecting 
+Depository 
+Participant(s) 
+/ 
+CDP/ 
+DP/ 
+Depository Participant 
+A depository participant as defined under the Depositories Act, 1996, and registered with 
+SEBI and who is eligible to procure Bids at the Designated CDP Locations in terms of the 
+SEBI ICDR Master Circular and other applicable circulars, issued by SEBI, as per the list 
+available on the respective websites of BSE and NSE (www.bseindia.com and 
+www.nseindia.com), as updated from time to time 
+Cut-off Price 
+Issue Price, finalised by our Company, in consultation with the BRLMs, in accordance with 
+the SEBI ICDR Regulations, which shall be any price within the Price Band. 
+ 
+Only Retail Individual Bidders Bidding in the Retail Portion, Eligible Employees Bidding 
+in the Employee Reservation Portion and Eligible AEIL Shareholders Bidding in the AEIL 
+Shareholders Reservation Portion are entitled to Bid at the Cut-off Price. QIBs, including 
+Anchor Investors, and Non-Institutional Bidders are not entitled to Bid at the Cut-off Price 
+Demographic Details 
+Details of the Bidders including the Bidder’s address, name of the Bidder’s father / 
+husband, investor status, occupation, PAN, demat account and bank account details and 
+UPI ID, where applicable 
+Designated CDP Locations  
+Such locations of the CDPs where Bidders can submit the ASBA Forms.  
+ 
+The details of such Designated CDP Locations, along with names and contact details of the 
+Collecting Depository Participants eligible to accept ASBA Forms are available on the 
+respective websites of the Stock Exchanges (www.bseindia.com and www.nseindia.com) 
+as updated from time to time 
+Designated Date 
+The date on which funds are transferred from the Escrow Account(s) and the amounts 
+blocked are transferred from the ASBA Accounts, as the case may be, to the Public Issue 
+Account(s) or the Refund Account(s), as appropriate, and/or the instructions are issued to 
+the SCSBs (in case of UPI Bidders using the UPI Mechanism, instructions issued through 
+the Sponsor Bank(s)) for the transfer of the relevant amounts blocked in the ASBA 
+Accounts to the Public Issue Account and/or are unblocked, as applicable, in terms of the 
+Red Herring Prospectus and the Prospectus, after the finalisation of the Basis of Allotment 
+in consultation with the Designated Stock Exchange in terms of the Red Herring 
+Prospectus, following which the Board of Directors may Allot Equity Shares to successful 
+Bidders in the Issue 
+Designated Intermediary(ies) 
+In relation to ASBA Forms submitted by RIBs, Eligible Employees Bidding in the 
+Employee Reservation Portion and Eligible AEIL Shareholders Bidding in the AEIL 
+Shareholders Reservation Portion (not using the UPI Mechanism) by authorising an SCSB 
+to block the Bid Amount in the ASBA Account, Designated Intermediaries shall mean 
+SCSBs. 
+ 
+In relation to ASBA Forms submitted by UPI Bidders where the Bid Amount will be 
+blocked upon acceptance of UPI Mandate Request by such UPI Bidders using the UPI 
+Mechanism, Designated Intermediaries shall mean Syndicate, Sub-Syndicate / agents, 
+Registered Brokers, CDPs, SCSBs and RTAs. 
+ 
+In relation to ASBA Forms submitted by QIBs and Non-Institutional Bidders (not using 
+the UPI Mechanism), Designated Intermediaries shall mean the Syndicate, Sub-Syndicate 
+Members / agents, SCSBs, Registered Brokers, the CDPs and RTAs 
+Designated RTA Locations  
+Such locations of the RTAs where Bidders can submit the ASBA Forms to RTAs. 
+ 
+The details of such Designated RTA Locations, along with names and contact details of the 
+RTAs eligible to accept ASBA Forms are available on the respective websites of the Stock 
+Exchanges (www.bseindia.com and www.nseindia.com) and updated from time to time 
+Designated SCSB Branches 
+Such branches of the SCSBs which shall collect the ASBA Forms, a list of which is 
+available 
+on 
+the 
+website 
+of 
+SEBI 
+at 
+http://www.sebi.gov.in/sebiweb/other/OtherAction.do?doRecognised=yes or at such other 
+website as may be prescribed by SEBI from time to time 
+Designated Stock Exchange 
+[●]  
+Draft Abridged Prospectus 
+The memorandum dated November 6, 2026, containing such salient features of this Draft 
+Red Herring Prospectus as specified by SEBI under the SEBI ICDR Regulations 
+Draft Red Herring Prospectus / 
+DRHP 
+This draft red herring prospectus dated November 6, 2026, issued in accordance with the 
+SEBI ICDR Regulations, which does not contain complete particulars of the price at which 
+the Equity Shares will be Allotted and the size of the Issue, including any addenda or 
+corrigenda thereto 
+Eligible AEIL Shareholder(s)  
+Individuals and HUFs (directly or in the name of karta) who are the public equity 
+shareholders of the Promoter, Amber Enterprises India Limited (excluding such persons 
+ 
+14 
+ 
+Term 
+Description 
+who are not eligible to invest in the Issue under applicable laws, rules, regulations and 
+guidelines), as on the date of the filing of the Red Herring Prospectus  
+Eligible Employees 
+Permanent employees, working in India or outside India (excluding such employees who 
+are not eligible to invest in the Issue under applicable laws), of our Company or Promoter 
+or our Subsidiaries, subject to compliance with applicable laws in the jurisdictions where 
+our Subsidiaries or their employees are based and as may be decided by our Board; or a 
+Director of our Company (excluding such Directors who are not eligible to invest in the 
+Issue under applicable laws), whether whole-time or not, as on the date of the filing of the 
+Red Herring Prospectus with the RoC and who continues to be a permanent employee of 
+our Company or Promoter or our Subsidiaries or a Director of our Company, until 
+submission of the Bid cum Application Form, but not including (i) Promoter; (ii) Directors 
+who either themselves or through their relatives or through any body corporate, directly or 
+indirectly, hold more than 10.00% of the outstanding Equity Shares of our Company; or 
+(iii) permanent employees of the Company or Promoter or such Subsidiaries whose 
+applicable laws in such jurisdictions, may, in the opinion of our Board, require our 
+Company to undertake additional filings and compliances. 
+ 
+The maximum Bid Amount under the Employee Reservation Portion by an Eligible 
+Employee shall not exceed ₹5.00 lakhs (net of the Employee Discount, if any). However, 
+the initial Allotment to an Eligible Employee in the Employee Reservation Portion shall 
+not exceed ₹2.00 lakhs (net of the Employee Discount, if any). The unsubscribed portion, 
+if any, in the Employee Reservation Portion shall be added to the Net Issue. In case of 
+under-subscription in the Net Issue, spill-over to the extent of such under-subscription shall 
+be permitted from the Employee Reservation Portion 
+Eligible FPIs 
+FPIs from such jurisdictions outside India where it is not unlawful to make an offer / 
+invitation under the Issue and in relation to whom the Bid cum Application Form and the 
+Red Herring Prospectus constitutes an invitation to purchase the Equity Shares offered 
+thereby 
+Eligible NRI(s) 
+NRI(s) from jurisdictions outside India where it is not unlawful to make an offer or 
+invitation under the Issue and in relation to whom the ASBA Form and the Red Herring 
+Prospectus will constitute an invitation to subscribe to or to purchase the Equity Shares  
+Escrow Account(s) 
+Account(s) opened with the Escrow Collection Bank(s) and in whose favour the Anchor 
+Investors will transfer money through direct credit / NEFT / RTGS / NACH in respect of 
+the Bid Amount when submitting a Bid 
+Escrow Collection Bank(s) 
+The bank(s) which are clearing members and registered with SEBI as bankers to an issue 
+under the Securities and Exchange Board of India (Bankers to an Issue) Regulations, 1994 
+and with whom the Escrow Account(s) will be opened, in this case being [●] 
+Employee Discount 
+Our Company, in consultation with the BRLMs, may offer a discount of up to [●]% of the 
+Issue Price (equivalent of ₹[●] per Equity Share) to Eligible Employee(s) Bidding in the 
+Employee Reservation Portion, subject to necessary approvals as may be required, and 
+which shall be announced at least two Working Days prior to the Bid / Issue Opening Date 
+Employee Reservation Portion 
+The portion of the Issue being up to [●] Equity Shares of face value of ₹5.00 each 
+aggregating up to ₹[●] lakhs which shall not exceed 5.00% of the post-Issue Equity Share 
+capital of our Company, available for allocation to Eligible Employees, on a proportionate 
+basis 
+First Bidder 
+Bidder whose name shall be mentioned in the Bid cum Application Form or the Revision 
+Form and in case of joint Bids, whose name shall also appear as the first holder of the 
+beneficiary account held in joint names 
+Floor Price 
+The lower end of the Price Band, subject to any revision(s) thereto, at or above which the 
+Issue Price and the Anchor Investor Issue Price will be finalised and below which no Bids 
+will be accepted 
+Fresh Issue / Issue 
+The initial public offering of up to [●] Equity Shares of face value of ₹5.00 each (including 
+a premium of ₹[●] per Equity Share) aggregating up to ₹2,50,000.00 lakhs. 
+ 
+Our Company, in consultation with the BRLMs, may consider a Pre-IPO Placement of 
+Specified Securities, aggregating up to ₹50,000.00 lakhs, as may be permitted under 
+applicable law, at its discretion, prior to filing of the Red Herring Prospectus with the RoC. 
+The Pre-IPO Placement, if undertaken, will be at a price to be decided by our Company, in 
+consultation with the BRLMs. If the Pre-IPO Placement is completed, the amount raised 
+pursuant to the Pre-IPO Placement will be reduced from the Fresh Issue, subject to 
+compliance with Rule 19(2)(b) of the Securities Contracts (Regulation) Rules, 1957, as 
+amended. The Pre-IPO Placement, if undertaken, shall not exceed 20% of the size of the 
+Fresh Issue. Our Company shall appropriately intimate the subscribers to the Pre-IPO 
+Placement, prior to allotment pursuant to the Pre-IPO Placement, that there is no guarantee 
+that our Company may proceed with the Issue, or the Issue may be successful and will 
+ 
+563 
+Particulars 
+Details of capital issue undertaken 
+Issue closing date 
+NIS 15.87 (adjusted – 5.18242) 
+Stated objects of the issue 
+N/A 
+Status of compliance with stated objects 
+N/A 
+ 
+Further, as on the date of this Draft Red Herring Prospectus, our Promoter is listed on NSE and BSE, and the details 
+of the last issue undertaken by our Promoter is provided below: 
+ 
+Particulars 
+Details of capital issue undertaken 
+Year of issue 
+2025 
+Type of issue 
+Qualified institutions placement 
+Number of equity shares 
+12,57,861 equity shares of face value of ₹10.00 each 
+Issue price 
+₹7,950.00 
+Issue opening date 
+September 16, 2025 
+Issue closing date 
+September 22, 2025 
+Stated objects of the issue 
+(i) Repayment / pre-payment, in part or in full, of certain outstanding borrowings 
+availed by Amber Enterprises India Limited and its subsidiaries, namely PICL 
+(India) Private Limited, Sidwal Refrigeration Industries Private Limited and IL 
+JIN Electronics (India) Limited; and (ii) general corporate purposes 
+Status of compliance with stated objects 
+Complied 
+ 
+Underwriting commission, brokerage and selling commission paid on previous issues of the Equity Shares 
+ 
+Since this is the initial public issue of Equity Shares, no sum has been paid or is payable as commission or brokerage 
+for subscribing to or procuring or agreeing to procure subscription for any of the Equity Shares in the five years 
+preceding the date of this Draft Red Herring Prospectus.  
+ 
+Capital issue during the previous three years by our Company 
+ 
+Other than as disclosed in “Capital Structure” on page 121, our Company has not undertaken a capital issue in the 
+last three years preceding the date of this Draft Red Herring Prospectus. 
+ 
+Capital issue during the previous three years by listed group companies, subsidiaries or associates of our 
+Company 
+ 
+As on the date of this Draft Red Herring Prospectus, there have been no capital issuances during the previous three 
+years from the date of this Draft Red Herring Prospectus by our listed group companies, subsidiaries or associates.  
+ 
+ 
+ 

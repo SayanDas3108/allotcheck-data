@@ -131,6 +131,7 @@ class Run:
             self.source("sebi_drhp", False, str(e))
             rows = []
         todo = [r for r in rows + st.get("backlog", []) if r["kind"] == "DRHP" and r["url"] not in st["seen"]]
+        todo += [r for r in st["seen"].values() if radar.unread(r)]
         start, read = clock(), 0
         for row in todo:
             if clock() - start > budget_s:
@@ -144,7 +145,7 @@ class Run:
             except Exception as e:  # noqa: BLE001 - one bad PDF must not stop the run
                 self.log(f"DRHP unreadable for {row['company']}: {type(e).__name__}: {e}")
                 hit = None
-            st["seen"][row["url"]] = {**row, "pdf": pdf_url, "quota": hit}
+            st["seen"][row["url"]] = {**row, "pdf": pdf_url, "quota": hit, "parser": radar.PARSER}
             read += 1
             if hit:
                 self.log(f"Shareholder quota in DRHP: {row['company']} (parent {hit.get('parent')})")

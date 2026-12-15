@@ -54,6 +54,11 @@ _PARENT_IN_DEF = re.compile(r"shareholders of (?:our|the) (?:Corporate )?(?:Prom
 _PARENT_ANY = re.compile(r"(?:our|the) (?:Corporate )?Promoter,?\s*(?:namely,?\s*)?" + _CO)
 
 
+# Page number and repeated table heading at the top of a definitions page.
+_PAGE_HEAD = re.compile(r"^\s*\d{1,4}\s+(?:Term(?:\(s\))?\s+Description\s+)?")
+_PROMOTER_LISTED = re.compile(r"\bour (?:Corporate )?Promoter is listed on (?:the )?((?:BSE|NSE)(?: and (?:the )?(?:BSE|NSE))?)\b")
+
+
 def _flat(s):
     return re.sub(r"\s+", " ", s or "").strip()
 
@@ -76,7 +81,9 @@ def _listing(text, parent):
                 out.add("NSE")
         if out:
             return sorted(out)
-    return []
+    # "as on the date of this Draft Red Herring Prospectus, our Promoter is listed on NSE and BSE"
+    m = _PROMOTER_LISTED.search(text)
+    return sorted(set(re.findall(r"BSE|NSE", m.group(1)))) if m else []
 
 
 def parse(pages):
@@ -88,8 +95,10 @@ def parse(pages):
         return None
     quote, page = None, None
     for k, p in enumerate(flat):
-        d = _DEF.search(p)
-        if d:
+        # A definition can run over the page break (IL JIN DRHP, pages 13-14): the next page is joined on.
+        follow = _PAGE_HEAD.sub("", flat[k + 1]) if k + 1 < len(flat) else ""
+        d = _DEF.search(p + " " + follow)
+        if d and d.start() < len(p):
             quote = _flat(d.group(1)) + ": " + _flat(d.group(2))[:700]
             page = k + 1
             break
@@ -109,6 +118,16 @@ def parse(pages):
         size = round(v * {"million": 0.1, "crore": 1.0, "lakh": 0.01}[m.group(2).lower()], 2)
     return {"parent": parent, "parentListing": _listing(text, parent), "sizeCr": size,
             "eligibility": quote, "eligibilityPage": page}
+
+
+# Raised when [parse] learns to read more: documents with a reservation but no parent found are read once more then.
+PARSER = 2
+
+
+def unread(row):
+    """A DRHP with a shareholders' reservation whose parent an older reader didn't find."""
+    q = row.get("quota")
+    return bool(q) and not q.get("parent") and row.get("parser", 1) < PARSER
 
 
 VALIDITY_MONTHS = 12

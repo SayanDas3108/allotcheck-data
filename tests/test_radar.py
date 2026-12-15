@@ -20,6 +20,23 @@ class RadarTest(unittest.TestCase):
         self.assertTrue(q["eligibility"].endswith("as on the date of the Red Herring Prospectus"))
         self.assertEqual(11, q["eligibilityPage"])
 
+    def test_definition_over_a_page_break(self):
+        """Real text of IL JIN's DRHP (Nov 2026), pages 13-14 and the promoter's listing sentence (page 563)."""
+        with open(os.path.join(HERE, "fixtures", "radar_iljin_drhp_2026-11.txt"), encoding="utf-8") as f:
+            q = radar.parse(f.read().split("\f"))
+        self.assertEqual("Amber Enterprises India Limited", q["parent"])
+        self.assertEqual(["BSE", "NSE"], q["parentListing"])
+        self.assertEqual(1, q["eligibilityPage"])            # the page it starts on
+        self.assertTrue(q["eligibility"].startswith("Eligible AEIL Shareholder(s): Individuals and HUFs"))
+        self.assertRegex(q["eligibility"], r"Red Herring Prospectus$")
+        self.assertNotIn("Term Description", q["eligibility"])
+
+    def test_documents_without_a_parent_are_read_again_once(self):
+        self.assertTrue(radar.unread({"quota": {"parent": None}}))
+        self.assertFalse(radar.unread({"quota": {"parent": None}, "parser": radar.PARSER}))
+        self.assertFalse(radar.unread({"quota": {"parent": "Coal India Limited"}}))
+        self.assertFalse(radar.unread({"quota": None}))
+
     def test_no_reservation_no_entry(self):
         self.assertIsNone(radar.parse(["Retail Individual Investors Portion", "Employee Reservation Portion"]))
 

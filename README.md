@@ -24,10 +24,12 @@ tries Cloudflare → GitHub Pages → its own cache.
 | 3 | BSE issue pages (Playwright, headless) | **BSE answers HTTP 403 to GitHub's runners**, so this step stops and is logged each run; live data stays on the phone |
 | 3b | Basis of Allotment | The registrar's post-issue advert (SEBI ICDR format) → category-wise applications received, valid counts and minimum-bid ratio where the table is complete, shares reserved, minimum bid, final subscription. Found via the BSE issue page link, else on the **company's own website as declared on its RHP/Prospectus cover**. Published only when the table adds up and the document names the company |
 | 4 | BSE bhavcopy (public CSV download; works from GitHub) | Listing-day open/high/low → `history.json` (with the Basis of Allotment subscription and the Prospectus price) |
+| 3c | RHP "Basis for Offer Price" + promoters' average cost | `preIpo` (`allotdata/preipo.py`): primary issues, secondary transfers, WACA, promoters' cost, each with date, price, type and RHP page; only when price × shares matches the stated total |
+| 3d | SEBI-registered research analysts' own pages (`allotdata/analysts.py`: Canara Bank Securities INH000001253, KC Securities INH000001428, Sushil Finance INH000000867; numbers checked on SEBI's register 15 Dec 2026) | `analysts`: name, SEBI number, verdict word(s), date, link, for open and upcoming IPOs. No report text. A site that refuses us or whose terms forbid automated access is skipped |
 | 4b | Backfill (`--backfill N`) | SEBI Final Offer Documents for the last N days (browser walk of the list) → Prospectus → company's Basis of Allotment → BSE bhavcopy. History rows only; every skipped IPO is logged with its reason in `data/backfill.json` |
 | 5 | Build | `checks.py` gates every section. One GitHub Issue (`needs-review`) per IPO lists the core sections (financials, objects of the issue, issue size) whose heading is in the document but whose content wasn't read; sections the document doesn't have yet (e.g. amounts still "[●]") open nothing. Closed automatically when fixed |
 
-Hosts fetched: `www.sebi.gov.in`, `www.bseindia.com` (pages refused; bhavcopy download only), and each company's own
+Hosts fetched: `www.sebi.gov.in`, `www.canmoney.in`, `kcsecurities.com`, `www.sushilfinance.com` (analyst views), `www.bseindia.com` (pages refused; bhavcopy download only), and each company's own
 domain from its SEBI-filed cover (only that domain, robots.txt obeyed). Approved but refused from servers, so unused:
 `nsearchives.nseindia.com` (NSE archive: HTTP/2 protocol error / timeout to GitHub and to a PC). Registrar sites
 (KFintech `ipo.kfintech.com` behind a bot-defence script, MUFG Intime and Bigshare refuse non-browser clients) are not used.

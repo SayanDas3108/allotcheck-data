@@ -116,3 +116,12 @@ class PoliteClient:
         with open(meta, "w") as f:
             json.dump({"t": time.time(), "url": url}, f)
         return content if binary else content.decode("utf-8", "replace")
+
+    def find(self, url: str, ttl: float = 6 * 3600):
+        """Like get(), but None when the page doesn't exist (404/410)."""
+        try:
+            return self.get(url, ttl=ttl)
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code in (404, 410):
+                return None
+            raise

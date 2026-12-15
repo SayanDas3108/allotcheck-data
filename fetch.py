@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import bhav, boa, bse, checks, company, odds, preipo, quota, radar, rhp, sebi  # noqa: E402
+from allotdata import analysts, bhav, boa, bse, checks, company, odds, preipo, quota, radar, rhp, sebi  # noqa: E402
 from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, PoliteClient  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
@@ -463,6 +463,22 @@ class Run:
             self._save(rec)
         self.source("basisOfAllotment", True, f"{read} documents read, {searched} company sites searched")
 
+    # ---------- 3b. views of SEBI-registered research analysts (name, number, verdict, date, link; no report text) ----------
+    def analyst_views(self):
+        today = now_iso()[:10]
+        records = self.store.all()
+        found, read, notes = analysts.collect(self.client, records, today, self.log, blocked=Blocked)
+        n = 0
+        for rec in records:
+            if not analysts.wanted(rec, today):
+                continue
+            new = analysts.merge(rec.get("analysts"), found.get(nkey(rec["name"]), []), read)
+            n += len(new)
+            if new != (rec.get("analysts") or []):
+                rec["analysts"] = new
+                self._save(rec)
+        self.source("analystViews", len(read) > 0 or not notes, "; ".join([f"{n} views for open and upcoming IPOs"] + notes))
+
     # ---------- 4a. history from the Basis of Allotment + BSE bhavcopy (no BSE pages needed) ----------
     def _boa_listing(self, name, price, close, sub, sources):
         """A history row: issue price (Prospectus), final subscription (Basis of Allotment), listing day (BSE
@@ -707,6 +723,10 @@ def main():
             run.log(f"{step.__name__} failed: {type(e).__name__}: {e}")
     if not a.no_bse:
         run.bse_pages(a.backfill)
+    try:
+        run.analyst_views()
+    except Exception as e:  # noqa: BLE001 - never hold up the official data
+        run.log(f"analyst_views failed: {type(e).__name__}: {e}")
     try:
         run.basis_of_allotment()
     except Exception as e:  # noqa: BLE001

@@ -12,6 +12,7 @@ import re
 import shutil
 from datetime import datetime, timezone
 
+from . import analysts
 from . import SCHEMA
 from .normalize import nkey, slug as make_slug
 
@@ -27,7 +28,7 @@ ALLOWED_KEYS = {
     "slug", "name", "aliases", "status", "segment", "logo", "registrar", "registrarCode", "leadManagers",
     "exchanges", "faceValue", "issue", "objects", "financials", "kpis", "promoter", "rhpUrl", "sources",
     "updated", "review", "notes", "company", "registrarContact", "reservation", "strengths", "risks",
-    "applications", "bse", "shareholderQuota", "preIpo", "issuePrice", "prospectusUrl", "boaSubscription", "closeDate",
+    "applications", "bse", "shareholderQuota", "preIpo", "analysts", "issuePrice", "prospectusUrl", "boaSubscription", "closeDate",
     "openDate", "rhpDate",
 }
 APP_CATEGORIES = {"QIB", "NII", "bNII", "sNII", "Retail", "Employee", "Shareholder", "Total"}
@@ -162,6 +163,7 @@ def validate(rec: dict) -> dict:
     out["bse"] = _bse(rec.get("bse"))
     out["shareholderQuota"] = _quota(rec.get("shareholderQuota"))
     out["preIpo"] = _pre_ipo(rec.get("preIpo"))
+    out["analysts"] = _analysts(rec.get("analysts"))
     out["company"] = _contact(rec.get("company"), "company", address=True)
     out["registrarContact"] = _contact(rec.get("registrarContact"), "registrarContact")
     rs = rec.get("reservation") or {}
@@ -374,6 +376,29 @@ def _pre_ipo(v):
     out = {"deals": deals[:40], "waca": w if any(w.values()) else None,
            "wacaPage": None if page is None else int(_num(page, "preIpo.wacaPage", 1, 5000))}
     return out if out["deals"] or out["waca"] else None
+
+
+def _analysts(v):
+    """Views of SEBI-registered research analysts (allotdata/analysts.py): only a known source, its registered name and
+    number, a verdict with the note's own few words, the date and a link on the analyst's own site."""
+    out = []
+    for i, a in enumerate(v or []):
+        f = f"analysts[{i}]"
+        s = analysts.SOURCES.get(a.get("source"))
+        if not s or a.get("raNo") != s["raNo"] or a.get("name") != s["name"]:
+            raise Invalid(f + ": not a verified SEBI-registered source")
+        if a.get("verdict") not in analysts.VERDICTS:
+            raise Invalid(f + ".verdict")
+        day = _str(a.get("date"), f + ".date", 10)
+        if not day or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
+            raise Invalid(f + ".date: YYYY-MM-DD")
+        words = _str(a.get("original"), f + ".original", analysts.MAX_ORIGINAL)
+        url = _https(a.get("url"), f + ".url")
+        host = re.sub(r"^https://([^/:?#]+).*$", r"\1", url or "").lower()
+        if not words or not (host == s["host"] or host.endswith("." + s["host"])):
+            raise Invalid(f + ": needs the note's words and a link on " + s["host"])
+        out.append({"source": a["source"], "name": s["name"], "raNo": s["raNo"], "verdict": a["verdict"], "original": words, "date": day, "url": url})
+    return out
 
 
 def _contact(v, field, address=False):

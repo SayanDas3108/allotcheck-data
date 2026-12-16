@@ -13,14 +13,23 @@ _LABELS = [
     ("NII", re.compile(r"non[\s-]*institutional", re.I)),
     ("Employee", re.compile(r"eligible\s+employee|employee\s+reservation", re.I)),
     ("Shareholder", re.compile(r"eligible\s+shareholder|shareholder\s+reservation", re.I)),
-    ("QIB", re.compile(r"qualified\s+institutional", re.I)),
-    ("Anchor", re.compile(r"^\W*(?:[A-H]\.\s*)?anchor\s+investors?\s*$|^\s*[A-H]\.\s*anchor\s+investors?", re.I | re.M)),
+    ("QIB", re.compile(r"qualified\s+institutional|\bQIBs?\b", re.I)),
+    ("Anchor", re.compile(r"^\W*(?:[A-H]\W{0,3}|\d\W{1,3})?anchor\s+investors?\W*$|^\s*[A-H]\.\s*anchor\s+investors?", re.I | re.M)),
     ("Total", re.compile(r"^\s*(grand\s+)?total\s*$", re.I | re.M)),
 ]
-_BIG = re.compile(r"(?:above|more\s+than)\s*[`₹]?\s*(?:1\.00\s*million|10(?:\.00)?\s*lakhs?)(?!\s*(?:and\s+)?up\s*to)", re.I)
-_SMALL = re.compile(r"(?:0\.20\s*million|2(?:\.00)?\s*lakhs?)\s*(?:and\s+)?up\s*to", re.I)
-_AMOUNT = re.compile(r"[`₹]?\s*\d+(?:\.\d+)?\s*(?:lakhs?|million|crores?)\b", re.I)
+_BIG = re.compile(r"(?:above|more\s+than)\s*[`₹]?\s*(?:1\.00\s*million|10(?:\.00)?\s*lakhs?|1,000,000|10,00,000)(?!\s*(?:and\s+)?(?:up\s*)?to)", re.I)
+_SMALL = re.compile(r"(?:0\.20\s*million|2(?:\.00)?\s*lakhs?|200,000|2,00,000)(?:/-)?\s*(?:and\s+)?(?:up\s*)?to\b", re.I)
+# "`10 lakhs", "₹0.20 million", "`200,000/-" in a label, and a footnote digit right after it ("... Bidders 1").
+_AMOUNT = re.compile(r"[`₹]?\s*\d+(?:\.\d+)?\s*(?:lakhs?|million|crores?)\b|[`₹]\s*[\d,]+/-|\A\s*(?:Bidders|Investors)\s+\d(?=\s*[\n(])", re.I)
 _RATIO = re.compile(r"(?<![\d.,])(\d{1,7})\s*:\s*(\d{1,9})(?![\d.])")
+
+
+_LIG = {"ﬁ": "fi", "ﬂ": "fl", "ﬀ": "ff", "ﬃ": "ffi", "ﬄ": "ffl"}
+
+
+def clean(text):
+    """The PDFs' ligatures: "Qualiﬁ ed" / "Oﬀ er" -> "Qualified" / "Offer" (MUFG's documents put a space after them)."""
+    return re.sub(r"([ﬁﬂﬀﬃﬄ])(?: (?=[a-z]))?", lambda m: _LIG[m.group(1)], text)
 
 
 def _int(s):
@@ -28,7 +37,8 @@ def _int(s):
 
 
 def _summary_block(text):
-    m = re.search(r"details\s+of\s+the\s+applications\s+received.{0,400}?before\s+(?:technical\s+)?rejections?\)?:?", text, re.I | re.S)
+    text = clean(text)
+    m = re.search(r"details\s+of\s*the\s+applications\s+received.{0,400}?before\s+(?:technical\s+)?rejections?\)?:?", text, re.I | re.S)
     if not m:
         return None
     end = re.search(r"^\s*TOTAL\s*$.{0,200}", text[m.end():], re.I | re.M | re.S)
@@ -80,12 +90,62 @@ _SECTION = re.compile(r"^[A-H]\.\s*Allotment to (.+?)\(after\s+(?:technical\s+)?
 _TOTAL_ROW = re.compile(r"^\s*(?:TOTAL|Total)\s*$", re.M)
 
 
+def _adds_up(rows, key):
+    """The categories' column [key] adds up to the printed total. (Denta Water's advert, Jan 2025: the shares do, the
+    application counts are 30 off.)"""
+    total = next((r for r in rows if r["category"] == "Total"), None)
+    parts = [r for r in rows if r["category"] != "Total"]
+    return bool(total and len(parts) >= 3) and sum(r[key] for r in parts) == total[key]
+
+
+def price_matches(text, price, scanned=False):
+    """The advert is this issue's own: it says "... Issue / Offer Price of ₹[price]". A lead manager's site can carry
+    another company's advert that also names the manager. [scanned]: the rupee sign is often read as a digit."""
+    want = f"{price:g}"
+    for m in re.finditer(r"price\s+(?:of|i\.e\.?,?|at)?\s*(?:rs\.?|[^\w\s]{0,2})\s*(\d[\d,]*(?:\.\d+)?)", clean(text), re.I):
+        got = f"{float(m.group(1).replace(',', '')):g}"
+        if got == want or (scanned and len(got) == len(want) + 1 and got.endswith(want)):
+            return True
+    return False
+
+
+def _consistent(r):
+    """The printed times = shares applied ÷ shares reserved (rounding or truncation to the printed decimals allowed)."""
+    if not r.get("times") or not r.get("reserved"):
+        return True
+    x = r["sharesApplied"] / r["reserved"]
+    return abs(x - r["times"]) <= max(0.0101, x * 0.005)
+
+
+def ocr(pdf, pages=2):
+    """Text of a scanned advert, read with Tesseract (None when it isn't installed). Columns become lines, like the text
+    layer of the other documents. [parse] accepts it only when the table adds up and every "times" figure agrees."""
+    import os
+    import shutil
+    import subprocess
+
+    import fitz
+    exe = shutil.which("tesseract") or next((x for x in (r"C:\Program Files\Tesseract-OCR\tesseract.exe",) if os.path.exists(x)), None)
+    if not exe:
+        return None
+    out = []
+    doc = fitz.open(stream=pdf, filetype="pdf")
+    for i in range(min(pages, doc.page_count)):
+        page = doc[i]
+        zoom = min(4.0, 6500 / max(page.rect.width, page.rect.height))
+        png = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom)).tobytes("png")
+        r = subprocess.run([exe, "stdin", "stdout", "-l", "eng", "--psm", "4"], input=png, capture_output=True, timeout=300)
+        out.append(r.stdout.decode("utf-8", "replace"))
+    return re.sub(r"[ |\t]+(?=[\d`₹(])", "\n", "\n".join(out))
+
+
 def parse_tables(text):
     """{category: {"valid": n, "ratio": "a : b"}} from the Retail / sNII / bNII allotment tables.
 
     A table is used only when it is clean: no bid-price table inside, at least one "a:b" ratio row, and a TOTAL row
     after the first ratio row (header cells like "% of Total" come before it). The first ratio row is the minimum
     application, i.e. the official chance for one minimum bid."""
+    text = clean(text)
     out = {}
     secs = list(_SECTION.finditer(text))
     for i, m in enumerate(secs):
@@ -135,6 +195,8 @@ def parse(text):
             a, b = (int(x) for x in ra.split(" : "))
             if 0 < a <= b:
                 r["ratio"] = ra
+    if any(not _consistent(r) for r in rows):
+        return None               # "No. of times subscribed" isn't shares applied ÷ shares reserved: a digit was misread
     total = next((r for r in rows if r["category"] == "Total"), None)
     parts = [r for r in rows if r["category"] != "Total"]
     if not total or not parts or sum(r["applied"] for r in parts) != total["applied"]:
@@ -166,12 +228,17 @@ def subscription(text):
     """Final subscription in times, as the Basis of Allotment prints it: the headline "resulting in X times
     subscription" (anchors excluded) and each category's "No. of times subscribed". Combined NII = (sNII + bNII
     shares applied) ÷ (sNII + bNII shares reserved), both from the same table. None unless the table adds up."""
-    if parse(text) is None:
+    table = parse_received(text)
+    if not table or any(not _consistent(r) for r in table) or not any(_adds_up(table, k) for k in ("applied", "sharesApplied")):
         return None
-    m = re.search(r"resulting\s+in\s+(?:about\s+)?(\d+(?:\.\d+)?)\s*times\s+subscription", text, re.I)
+    m = re.search(r"resulting\s+in\s+(?:about\s+)?(\d+(?:\.\d+)?)\s*times?\s+(?:subscription|[\d.,:\s]{0,60}subscription)", clean(text), re.I)
     if not m:
         return None
-    rows = {r["category"]: r for r in parse_received(text)}
+    rows = {r["category"]: r for r in table}
+    demand = [r for r in table if r["category"] not in ("Total", "Anchor") and r["reserved"]]
+    net = sum(r["sharesApplied"] for r in demand) / sum(r["reserved"] for r in demand) if demand else 0
+    if not net * 0.45 <= float(m.group(1)) <= net * 1.05:
+        return None               # the headline is measured on the whole issue or on the part without anchors, never beyond
     t = lambda c: (rows.get(c) or {}).get("times")
     out = {"overall": float(m.group(1)), "qib": t("QIB"), "retail": t("Retail"), "employee": t("Employee"),
            "snii": t("sNII"), "bnii": t("bNII"), "nii": t("NII")}

@@ -552,6 +552,19 @@ def _contact_after(text, start, span=700):
     return {"phone": _clean(tel.group(1)) if tel else None, "email": mail.group(1) if mail else None, "website": site}
 
 
+def website_of(cover, name):
+    """A website printed on the cover that carries the company's own name ("Glass Wall Systems" -> glasswallsystems.in),
+    for covers whose contact block isn't read. Lead managers' and the registrar's sites never match."""
+    words = [w for w in re.findall(r"[a-z0-9]+", name.lower()) if w not in ("limited", "ltd", "the", "india", "of", "and", "private")]
+    if not words:
+        return None
+    for host in re.findall(r"\bwww\.([\w-]+(?:\.[\w-]+)+)", cover.lower()):
+        label = host.split(".")[0].replace("-", "")
+        if (len(words[0]) >= 5 and label.startswith(words[0])) or (len(words) > 1 and label.startswith(words[0] + words[1][:4])):
+            return "https://www." + host
+    return None
+
+
 def parse_company_contact(cover: str):
     """Registered office address, phone, e-mail and website from the RHP cover pages."""
     m = re.search(r"Registered (?:and Corporate )?Office\s*:\s*(.+?)\s*(?:Corporate Office\s*:|Contact Person|Tel(?:ephone)?\.?\s*:|E-?mail)", cover, re.I | re.S)

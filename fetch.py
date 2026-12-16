@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import analysts, bhav, boa, bse, checks, company, greymarket, odds, preipo, quota, radar, rhp, sebi  # noqa: E402
+from allotdata import analysts, bhav, boa, boahistory, bse, checks, company, greymarket, mufg, odds, preipo, quota, radar, rhp, sebi  # noqa: E402
 from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, PoliteClient  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
@@ -78,6 +78,7 @@ class Run:
     def __init__(self, store, client):
         self.store, self.client = store, client
         prev = store.read_status()
+        self.mufg_ids = {}
         self.pending = dict(prev.get("pendingListings") or {})
         self.status = {"run": {"started": now_iso(), "finished": None, "ok": False}, "sources": {}, "log": []}
         self.backfill = None
@@ -407,6 +408,41 @@ class Run:
         self.status["backfill"] = {k: (len(v) if k == "skipped" else v) for k, v in self.backfill.items()}
 
     # ---------- 3b. Basis of Allotment -> official application counts ----------
+    def mufg_page(self):
+        """The IPOs on MUFG Intime's public page (number -> name): its "Basis Of Allotment" link is per number."""
+        path = os.path.join(HERE, "data", "mufg_ids.json")
+        try:
+            found = mufg.options(mufg.read_page())
+            self.mufg_ids = mufg.remember(path, found, now_iso()[:10])
+            self.source("mufg", bool(found), f"{len(found)} IPOs on the page, {len(self.mufg_ids)} known")
+        except Exception as e:  # noqa: BLE001 - the rest of the run goes on without the registrar's documents
+            self.mufg_ids = mufg.load(path)
+            self.source("mufg", False, f"page not read: {type(e).__name__}: {e}"[:200])
+
+    def boa_history(self):
+        """Final subscription of listed IPOs from their Basis of Allotment (allotdata/boahistory.py) -> odds archive."""
+        arch_path, state_path = os.path.join(HERE, "data", "odds_archive.json"), os.path.join(HERE, "data", "boa_history.json")
+        arch = boahistory.load(arch_path) or {"entries": {}}
+        state, days = boahistory.load(state_path), self.store.listing_days()
+
+        def website(day):
+            rec = self.store.find(day["name"]) or {}
+            site = (rec.get("company") or {}).get("website")
+            if site:
+                return site
+            url = (day.get("sources") or {}).get("issuePrice")
+            if not url:
+                return None
+            cover = "\n".join(_pages(self.client.get(url, ttl=365 * 86400, binary=True, cache=False), 4))
+            return (rhp.parse_company_contact(cover) or {}).get("website") or rhp.website_of(cover, day["name"])
+
+        added = boahistory.collect(self.client, days, arch["entries"], state, self.mufg_ids, now_iso()[:10], _pages, website, self.log)
+        boahistory.save(arch_path, arch)
+        boahistory.save(state_path, state)
+        left = len(boahistory.missing(days, arch["entries"]))
+        self.source("subscriptionHistory", True, f"{len(days) - left} of {len(days)} listed IPOs have a final subscription "
+                    f"(+{added['MUFG']} from MUFG, +{added['company']} from company sites)")
+
     def basis_of_allotment(self):
         """Official application counts from the registrar's Basis of Allotment (SEBI ICDR advert): category-wise
         applications received (before rejections), clean valid counts and the minimum-bid ratio. Where it is found:
@@ -427,6 +463,11 @@ class Run:
                 info["boaTried"] = info["allotmentNoticeUrl"]
             domain = store_mod.company_host(rec)
             due = not rv.get("boaSearchedAt") or rv["boaSearchedAt"][:10] < now_iso()[:10]
+            if due and rec.get("issuePrice") and (rv.get("boaSearches") or 0) < BOA_SEARCH_DAYS:
+                docs = mufg.documents(self.mufg_ids, rec["name"])
+                cands += [(u, "MUFG Intime") for u in docs]
+                if docs and not domain:
+                    rv["boaSearchedAt"], rv["boaSearches"] = now_iso(), (rv.get("boaSearches") or 0) + 1
             if domain and (rec.get("issuePrice") or rec.get("prospectusUrl")) and due \
                     and (rv.get("boaSearches") or 0) < BOA_SEARCH_DAYS:
                 rv["boaSearchedAt"], rv["boaSearches"] = now_iso(), (rv.get("boaSearches") or 0) + 1
@@ -757,6 +798,7 @@ def main():
         run.grey_market()
     except Exception as e:  # noqa: BLE001 - never hold up the official data
         run.log(f"grey_market failed: {type(e).__name__}: {e}")
+    run.mufg_page()
     try:
         run.basis_of_allotment()
     except Exception as e:  # noqa: BLE001
@@ -774,6 +816,11 @@ def main():
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"current_listing_days failed: {type(e).__name__}: {e}")
+    try:
+        run.boa_history()
+    except Exception as e:  # noqa: BLE001
+        failed = True
+        run.log(f"boa_history failed: {type(e).__name__}: {e}")
     if a.backfill and bse_on:
         try:
             run.sebi_backfill(a.backfill)

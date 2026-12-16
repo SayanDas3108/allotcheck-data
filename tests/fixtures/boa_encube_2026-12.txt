@@ -1,0 +1,2401 @@
+Our Company was originally incorporated as 'Encube Ethicals Private Limited' as a private limited company under the Companies Act, 1956, at Mumbai, Maharashtra, pursuant to a certificate of incorporation dated September 7, 1995, issued by the Additional Registrar of Companies, Maharashtra. Subsequently, our Company was converted to a public limited company 
+and the name of our Company changed to 'Encube Ethicals Limited' pursuant to a Shareholders' resolution dated May 22, 2026, and a fresh certificate of incorporation dated June 29, 2026, was issued by the Registrar of Companies, Central Processing Centre. For further details in relation to change in name and registered office of our Company, see “History and 
+Certain Corporate Matters” beginning on page 289 of the prospectus dated December 7, 2026 ("Prospectus").
+Corporate Identity Number: U24230MH1995PLC092485
+Registered and Corporate Office: 803, B Wing, HDIL Kaledonia, Sahar Road, Andheri East, Mumbai City, Mumbai 400 069, Maharashtra, India; Tel: +91 22 6228 8000; Website: www.encubeethicals.com; Contact person: Parineeta S Poonja (Company Secretary and Compliance Officer); E-mail: compliance.cs@encubeethicals.com
+THIS IS A PUBLIC ANNOUNCEMENT FOR INFORMATION PURPOSES ONLY. THIS IS NOT A PROSPECTUS ANNOUNCEMENT AND DOES NOT CONSTITUTE AN INVITATION OR OFFER TO ACQUIRE, PURCHASE OR SUBSCRIBE TO SECURITIES. 
+NOT FOR RELEASE, PUBLICATION OR DISTRIBUTION, DIRECTLY OR INDIRECTLY, OUTSIDE INDIA. 
+Initial public offer of equity shares on the main board of BSE Limited ("BSE") and National Stock Exchange of India Limited ("NSE", and together with BSE, the "Stock Exchanges") in compliance with Chapter II of the 
+Securities and Exchange Board of India (Issue of Capital and Disclosure Requirements) Regulations, 2018, as amended (“SEBI ICDR Regulations”).
+(Please scan this QR code 
+to view the Prospectus)
+ET_Size: 32-9x50cm
+Continued on next page...
+RISK TO INVESTORS
+(For details refer to section titled “Risk Factors” on page 21 of the Prospectus)
+THE PROMOTER OF OUR COMPANY IS MEHUL MADHUSUDAN SHAH
+INITIAL PUBLIC OFFERING OF 43,086,594 EQUITY SHARES OF FACE VALUE OF `1 EACH (“EQUITY SHARES”) OF ENCUBE ETHICALS LIMITED ( “OUR COMPANY” OR “THE COMPANY”) FOR CASH AT A PRICE OF `657* PER EQUITY SHARE (INCLUDING A SHARE PREMIUM OF `656 PER EQUITY SHARE) (“OFFER 
+PRICE”) AGGREGATING TO `28,300 MILLION* (THE “OFFER”) THROUGH AN OFFER FOR SALE OF 27,861,690 EQUITY SHARES OF FACE VALUE OF `1 EACH AGGREGATING TO `18,300 MILLION* BY MEHUL MADHUSUDAN SHAH (THE “PROMOTER SELLING SHAREHOLDER”) AND 15,224,904 EQUITY SHARES OF 
+FACE VALUE OF `1 EACH AGGREGATING TO `10,000 MILLION* BY FRONTIER INVESTMENT HOLDINGS PTE. LTD. (THE “INVESTOR SELLING SHAREHOLDER”, AND TOGETHER WITH THE PROMOTER SELLING SHAREHOLDER, THE “SELLING SHAREHOLDERS”, AND SUCH EQUITY SHARES SO OFFERED, THE 
+“OFFERED SHARES”, AND SUCH OFFER, THE “OFFER FOR SALE”). THE OFFER INCLUDED A RESERVATION OF 133,779 EQUITY SHARES OF FACE VALUE OF `1 EACH AGGREGATING TO `80 MILLION (CONSTITUTING 0.04% OF THE POST OFFER PAID-UP EQUITY SHARE CAPITAL OF OUR COMPANY) FOR 
+SUBSCRIPTION BY ELIGIBLE EMPLOYEES (DEFINED HEREINAFTER) (THE “EMPLOYEE RESERVATION PORTION”). THE OFFER LESS THE EMPLOYEE RESERVATION PORTION IS HEREINAFTER REFERRED TO AS THE “NET OFFER”. THE OFFER AND NET OFFER CONSTITUTED 14.13% AND 14.09% OF THE POST-
+OFFER PAID-UP EQUITY SHARE CAPITAL OF OUR COMPANY, RESPECTIVELY. OUR COMPANY, IN CONSULTATION WITH THE BRLMs, OFFERED A DISCOUNT OF 8.98% TO THE OFFER PRICE (EQUIVALENT TO `59 PER EQUITY SHARE) TO ELIGIBLE EMPLOYEES (AS DEFINED HEREINAFTER) BIDDING IN THE 
+EMPLOYEE RESERVATION PORTION (“EMPLOYEE DISCOUNT”).
+*A discount of `59 per Equity Share was offered to Eligible Employees Bidding in the Employee Reservation Portion.
+1.  Dependence on Global Generics and Global CDMO business verticals: We derive a substantial portion of our revenue from operations from our 
+Global Generics and Global CDMO business verticals. Any downturn or reduction in demand in either of these businesses could have an adverse effect 
+on our business, results of operations, cash flows and financial condition. The table below sets forth details of our revenue from operations by business 
+vertical for the periods / years indicated:
+ Revenue from operations
+ Particulars 
+Six months period 
+Six months period 
+Fiscal 2026 
+Fiscal 2025 
+Fiscal 2024
+  
+ended September 
+ended September 
+  
+30, 2026 
+30, 2025
+  
+(` million) 
+% 
+(` million) 
+% 
+(` million) 
+% 
+(` million) 
+% 
+(` million) 
+%
+ Global  
+6,327 
+59.44% 
+4,120 
+48.36% 
+8,617 
+46.61% 
+5,437 
+40.43% 
+3,513 
+32.36%
+ Generics
+ Global CDMO 
+3,388 
+31.83% 
+3,390 
+39.79% 
+7,828 
+42.34% 
+6,430 
+47.81% 
+5,902 
+54.35%
+ India Branded   
+771 
+7.24% 
+828 
+9.72% 
+1,658 
+8.97% 
+1,318 
+9.80% 
+1,146 
+10.55%
+ Formulations
+ Other operating  
+159 
+1.49% 
+181 
+2.13% 
+384 
+2.08% 
+263 
+1.96% 
+298 
+2.74%
+ revenue*
+ Total revenue  
+10,645 
+100.00% 
+8,519 
+100.00% 
+18,487 
+100.00% 
+13,448 
+100.00% 
+10,859 
+100.00%
+ from 
+ operations
+*Other operating revenue primarily comprises government grants, export incentives, freight and insurance, miscellaneous income, and proceeds from sale 
+of scrap and raw materials.
+2.  Concentration outside India, majorly United States and Europe: We manufacture a significant portion of our products for geographies outside 
+India, which accounted for 79.59%, 70.76%, 74.00%, 68.59% and 71.39% of our total revenue from operations in the six months period ended 
+September 30, 2026 and September 30, 2025 and Fiscals 2026, 2025 and 2024, respectively, with a concentration in the United States and Europe. 
+Our Global Generics and Global CDMO business verticals are dependent on the demand and sale of our products outside India. As of September 30, 
+2026, we manufactured our products for over 50 countries within our Global CDMO business vertical. Any failure to effectively tailor our products, 
+development activities, regulatory strategy and customer support capabilities to the requirements of such markets can result in reduced customer 
+demand, loss of business opportunities and reduced market share for our customers’ products. In addition, our performance in these jurisdictions may 
+be adversely affected by competition from market participants who may have better relationships with distributors, customers and pharmacies, access 
+to market intelligence, and other competitive advantages.
+3.  Subject to regulatory inspections, strict technical specifications and quality requirements: Our manufacturing facilities are subject to periodic 
+inspections and audits by regulatory authorities and our customers. If we are not in compliance with the requirements prescribed by such regulatory 
+authorities, we may be subject to regulatory actions. Any manufacturing and/or quality control failure may subject us to regulatory action and/or 
+termination of customer contracts, which could adversely affect our reputation, business, results of operations, cash flows and financial condition.
+4.  Subject to quality control standards: Our manufacturing processes and products are subject to stringent quality standards and specifications, 
+typically specified by our customers through their respective agreements. In addition, certain customer agreements contain quality-related remedies 
+and indemnity obligations which may require us to compensate customers for losses, indemnify them against third-party liabilities, bear the cost of 
+alternative procurement arrangements and may result in termination of the relevant agreements in the event of quality failures attributable to us. Any 
+quality control concerns in relation to products manufactured by us could result in the cancellation of purchase orders, breaches of relevant 
+agreements, and termination of agreements by our customers and distributors, which could have an adverse effect on our business, results of 
+operations, financial condition and cash flows.
+5.  Dependence on key customers: We derive a significant portion of our revenue from certain key customers. Set out below are details of revenue 
+contribution by our top customers for the periods/years indicated:
+ Particulars 
+Six months period  
+Six months period  
+Fiscal 2026 
+Fiscal 2025 
+Fiscal 2024
+  
+ended September  
+ended September  
+  
+30, 2026 
+30, 2025
+  
+(`  
+% of total 
+(` 
+% of total 
+(` 
+% of total 
+(`  
+% of total 
+(`  
+% of total
+  
+million) 
+ revenue  
+ million) 
+revenue 
+ million) 
+revenue  
+million) 
+revenue  
+million) 
+revenue
+  
+ 
+from 
+ 
+from 
+ 
+from 
+ 
+from 
+ 
+ from
+  
+ 
+operations 
+ 
+operations 
+ 
+operations 
+ 
+operations 
+ 
+operations
+ Largest  
+1,442 
+13.55% 
+1,073 
+12.60% 
+2,321 
+12.55% 
+1,817 
+13.51% 
+1,448 
+13.33%
+ customer
+ Top five  
+4,707 
+44.22% 
+3,708 
+43.53% 
+7,918 
+42.83% 
+5,726 
+42.58% 
+4,840 
+44.57%
+ customers
+ Top ten  
+6,424 
+60.35% 
+5,142 
+60.36% 
+11,045 
+59.74% 
+7,906 
+58.79% 
+6,699 
+61.69%
+ customers
+Note: The largest customer, the top five customers and the top ten customers are the largest customer, the top five customers and the top ten 
+customers for each of the respective periods/ years and may not necessarily be the same customers.
+ 
+Any decrease in revenue from, or loss of, any of our key customers may adversely affect our business, results of operations, cash flows and financial 
+condition.
+6. High Research & Development Expenses: The development of new products and the commercialization of approved products may require us to 
+incur high research and development expenses. Set out below are details of our research and development expenditure recognized as an expense for 
+the periods/years indicated:
+ Particulars 
+Six months period  
+Six months period 
+Fiscal 2026 
+Fiscal 2025 
+Fiscal 2024
+  
+ended September  
+ended September 
+  
+30, 2026 
+30, 2025
+  
+(`  
+% of total 
+(`  
+% of total 
+(` 
+% of total 
+(`  
+% of total 
+(`  
+% of total
+  
+million) 
+ revenue 
+million) 
+revenue  
+ million) 
+revenue 
+million) 
+revenue 
+million) 
+revenue 
+  
+ 
+ from 
+ 
+from 
+ 
+from 
+ 
+from 
+ 
+from
+  
+ 
+operations 
+ 
+operations 
+ 
+operations 
+ 
+operations 
+ 
+operations
+ Research and  
+662 
+6.22% 
+636 
+7.47% 
+1,376 
+7.44% 
+929 
+6.91% 
+1,200 
+11.05%
+ development
+ expenditure 
+ recognised 
+ as an expense
+ 
+As a result of certain factors, our ongoing investments in new product launches and research and development could result in higher costs without a 
+proportionate increase in revenues. There can be no assurance that our research and development investments will yield satisfactory results or that 
+products currently in development will receive necessary regulatory approvals on a timely basis, or at all. Our research and development efforts may 
+not result in the successful development of new products, and if any products, once developed, approved or acquired, cannot be successfully or timely 
+commercialized, our results of operations could be adversely affected.
+7.  Dependence on our Goa Facility: Our Goa Facility contributed 89.22%, 83.48%, 85.12%, 81.96% and 86.55% of our revenue from operations in the 
+six months period ended September 30, 2026 and September 30, 2025 and Fiscals 2026, 2025 and 2024, respectively. Any disruption, slowdown or 
+shutdown of our facilities, particularly our Goa Facility, could have a material adverse effect on our business, financial condition, cash flows and results 
+of operations.
+8. Dependence on suppliers: Our top ten suppliers contributed 33.66%, 32.64%, 35.40%, 31.24% and 35.02% of our total purchases of raw materials 
+and packaging materials in the six months period ended September 30, 2026 and September 30, 2025 and Fiscals 2026, 2025 and 2024, respectively. 
+We procure these supplies through third-party suppliers on the basis of purchase orders and do not typically enter into any long-term agreements. In 
+the absence of long-term contracts, our suppliers may not be obligated to supply their products to us and/or may choose to sell their products to our 
+competitors or others. Any inability to procure the required quality and quantity, at competitive prices could adversely affect our business, results of 
+operations, cash flows and financial condition.
+9.  Competition risk: We operate in a highly competitive industry and compete with several major pharmaceutical companies, certain of which may have 
+substantially greater financial, marketing, technical or other resources than we do, that may allow our competitors to respond to changes in market 
+demand faster with new, alternative or emerging technologies. Our inability to respond to increased competition or pricing pressure could result in loss 
+of market share, revenue and profitability.
+10.  Concentration of revenue from the United States: We derive a significant portion of our revenue from the United States. Set out below are details of 
+the United States for the period indicated
+ Particulars 
+Six months period  
+Six months period  
+Fiscal 2026 
+Fiscal 2025 
+Fiscal 2024
+  
+ended September  
+ended September 
+  
+30, 2026 
+30, 2025
+  
+(`  
+% of total 
+(`  
+% of total 
+(`  
+% of total 
+(`  
+% of total 
+(`  
+% of total
+  
+million) 
+ revenue  
+million) 
+revenue 
+million) 
+revenue 
+million) 
+revenue  
+million) 
+revenue 
+  
+ 
+from  
+ 
+ from 
+ 
+from 
+ 
+from 
+ 
+from
+  
+ 
+operations 
+ 
+operations 
+ 
+operations 
+ 
+operations 
+ 
+operations
+ Revenue 
+7,569 
+71.11% 
+5,323 
+62.49% 
+11,961 
+64.70% 
+7,734 
+57.51% 
+6,362 
+58.59%
+ attributable to 
+ the United 
+ States
+Note: The above data is based on country of consumption and may not necessarily align with the Restated Consolidated Financial Information.
+ 
+Our ability to serve customers on commercially viable terms could be limited by efforts in the United States and certain other jurisdictions to introduce or 
+expand tariffs on imported manufactured goods. While topical generic pharmaceutical products are currently exempt from tariffs imposed by the United 
+States, there can be no assurance that such exemptions will continue. The imposition of tariffs by the United States could adversely affect our 
+business, results of operations, cash flows and financial condition.
+11. The details of Price/Earnings, Earnings per share, Return on Net Worth, Net Asset Value Per Equity Share, for our Company and peer group 
+are as follows:
+ Name of the  
+Standalone / 
+Total  
+Face  
+Closing  
+P/E  
+ 
+EPS 
+ 
+RoNW 
+Net asset  
+ company 
+consolidated 
+revenue 
+value  price of each 
+ratio 
+Basic  Diluted 
+(%) 
+value per 
+  
+ 
+ from 
+(` per   equity share  
+ (x) 
+ (` per   
+(`per  
+ 
+share (`)
+  
+ 
+operations 
+equity  
+ as on 
+ 
+equity   
+equity 
+  
+ 
+(` in million) 
+share) 
+November 
+ 
+share)  
+share)
+  
+ 
+ 
+ 
+26, 2026
+ Our Company 
+Consolidated 
+18,487 
+1 
+657.00^ 
+45.75^ 
+14.38  
+14.36 
+25.21% 
+64.29
+ Listed industry peers
+ Dr. Reddy’s Laboratories  
+Consolidated 
+3,37,002 
+1 
+1,388.00 
+27.57 
+50.41  
+50.35 
+11.75% 
+453.98
+ Limited
+ Lupin Limited 
+Consolidated 
+2,79,580 
+2 
+2,006.00 
+17.23 
+116.75  
+116.44 
+26.90% 
+489.98
+ Zydus Lifesciences Limited 
+Consolidated 
+2,71,484 
+1 
+1,192.50 
+23.81 
+50.09  
+50.09 
+19.74% 
+269.43
+ Aurobindo Pharma Limited 
+Consolidated 
+3,36,531 
+1 
+1,812.00 
+30.03 
+60.34  
+60.34 
+9.94% 
+652.39
+ Glenmark Pharmaceuticals  
+Consolidated 
+1,69,825 
+1 
+2,743.00 
+56.86 
+48.26  
+48.24 
+14.07% 
+372.33
+ Limited
+ Alembic Pharmaceuticals  
+Consolidated 
+73,449 
+2 
+1,019.20 
+29.69 
+34.33  
+34.33 
+12.42% 
+288.70
+ Limited
+ Rubicon Research Limited 
+Consolidated 
+17,540 
+1 
+1,850.75 
+120.89 
+15.52  
+15.31 
+26.97% 
+77.10
+ Gland Pharma Limited 
+Consolidated 
+64,307 
+1 
+3,368.85 
+54.09 
+62.35  
+62.28 
+10.53% 
+625.62
+ OneSource Specialty   
+Consolidated 
+14,216 
+1 
+1,546.75 
+NA 
+(6.44)  
+(6.44) 
+(1.26%) 
+508.22
+ Pharma Limited
+^Determined based on the Cap Price. For further details and relevant footnotes, please refer to page 137 of the Prospectus.
+12.   Average Return on Net Worth for Fiscals 2026, 2025 and 2024 is 20.83%. Return on Net Worth for six month period ended September 
+30, 2026 and September 30, 2025 is 13.42% and 11.41%, not annualised respectively.
+13.  Details of weighted average cost of acquisition of equity shares of our Promoter (also the Promoter Selling Shareholder) and Investor 
+Selling Shareholder
+ Name  
+Number of Equity Shares of face  
+Weighted average cost of acquisition of Equity Shares 
+  
+ 
+value of `1 each held  
+of face value of `1 each (in ` per Equity Share)
+ Mehul Madhusudan Shah 
+183,888,592 
+0.08
+ Frontier Investment Holdings Pte. Ltd. 
+45,789,990 
+199.31
+As certified by Manian & Rao, Chartered Accountants (FRN: 001983S), by way of their certificate dated December 7, 2026.
+14.  Weighted average cost of acquisition of all equity shares transacted in three years, 18 months and one year immediately preceding the 
+Prospectus
+ Period 
+Weighted Average Cost of 
+Cap Price is ‘X’ times the   
+Range of acquisition price: 
+  
+Acquisition of Equity 
+Weighted Average Cost of  
+Lowest Price – Highest 
+  
+ Shares (in `)* 
+Acquisition 
+Price  (in `)*
+ Last one year preceding the  
+18.95 
+34.67 
+Nil-657.00
+ date of the Prospectus 
+ Last 18 months preceding the  
+18.95  
+34.66 
+Nil-657.00
+ date of the Prospectus 
+ Last three years preceding the  
+18.97  
+34.63 
+Nil-657.00
+ date of the Prospectus
+*As certified by Manian & Rao, Chartered Accountants (FRN: 001983S), by way of their certificate dated December 7, 2026.
+Note: Effect of sub-division and bonus issuance has been given while calculating weighted average cost of acquisition and the range of acquisition price.
+15. Weighted average cost of acquisition, Floor Price and Cap Price:
+ Types of transactions 
+Weighted average cost  At Floor Price At Cap Price
+  
+of acquisition (` per  
+ (i.e. ` 625) 
+ (i.e.` 657)
+  
+Equity Share) 
+ 
+ Weighted average cost of acquisition of Primary Issuances 
+NA 
+NA 
+NA
+ Weighted average cost of acquisition of Secondary Transactions 
+NA 
+NA 
+NA
+ Since there were no Primary Issuance or Secondary Transactions of equity shares of our Company during the 18 
+ months preceding the date of filing of the Prospectus, where either issuance or acquisition/ sale is equal to or more 
+ than five per cent of the fully diluted paid-up share capital of our Company (calculated based on the pre-Offer capital 
+ before such transaction/s and excluding ESOPs granted but not vested), the information has been disclosed for the 
+ price per share of our Company basis the last five primary or secondary transactions of equity shares (secondary 
+ transactions where our Promoter (also the Promoter Selling Shareholder), members of the Promoter Group, Investor 
+ Selling Shareholder or Shareholder(s) having the right to nominate directors on our Board were a party to the 
+ transaction), not older than three years prior to the date of the Prospectus irrespective of the size of transactions: 
+ Based on primary issuances 
+NA 
+NA 
+NA
+ Based on secondary transactions 
+657.00 
+1.05 times 
+1.00 times
+As certified by Manian & Rao, Chartered Accountants (FRN: 001983S), pursuant to certificate dated December 7, 2026.
+16.  Performance of BRLMs’ Past Issues: The 3 BRLMs associated with the Offer have handled 119 public issues in the past three years, out of 
+which 31 issues closed below the IPO price on listing date:
+ Name of BRLM 
+Total Issues 
+Issues closed below IPO price on listing date
+ JM Financial Limited 
+33 
+10
+ Axis Capital Limited 
+25 
+6
+ Kotak Mahindra Capital Company Limited  
+13 
+5
+ Common Issues handled by the BRLMs* 
+48 
+10
+ Total 
+119 
+31
+* Issues handled where there are common BRLMs
+(TO BE LISTED ON THE MAIN BOARD OF BSE AND NSE)
+ENCUBE ETHICALS LIMITED
+Our Company has filed the Prospectus dated December 7, 2026 with the Registrar of Companies Mumbai-I at Mumbai, and the Equity Shares (as defined below) are proposed to be listed on the main board platform of BSE Limited (“BSE”) and National Stock Exchange of India Limited (“NSE”) and 
+trading is expected to commence on December 10, 2026.
+BASIS OF ALLOTMENT
+ANCHOR INVESTOR OFFER PRICE : `657 PER EQUITY SHARE OF FACE VALUE OF `1 EACH 
+OFFER PRICE: `657 PER EQUITY SHARE OF FACE VALUE OF `1 EACH
+THE OFFER PRICE IS 657 TIMES THE FACE VALUE OF THE EQUITY SHARES
+
+...continued from previous page.
+Size: 32-9x50cm
+CONCEPT
+BID/ OFFER PROGRAMME
+ANCHOR INVESTOR BID/ OFFER OPENED AND CLOSED ON WEDNESDAY, DECEMBER 02, 2026 
+BID/ OFFER OPENED ON THURSDAY, DECEMBER 3, 2026  |  BID/ OFFER CLOSED ON MONDAY, DECEMBER 7, 2026
+This was an Offer in terms of Rule 19(2)(b) of the Securities Contracts (Regulation) Rules, 1957, as amended (“SCRR”) read with Regulation 31 of the SEBI ICDR Regulations. This 
+Offer was being made through the Book Building Process in compliance with Regulation 6(1) of the SEBI ICDR Regulations wherein in terms of Regulation 32(1) of the SEBI ICDR 
+Regulations, not more than 50% of the Net Offer was made available for allocation on a proportionate basis to QIBs (such portion the “QIB Portion”) provided that our Company, in 
+consultation with the BRLMs, allocated 60% of the QIB Portion to Anchor Investors on a discretionary basis in accordance with the SEBI ICDR Regulations (“Anchor Investor 
+Portion”), of which 40% was reserved as under: (i) 33.33% for domestic Mutual Funds; and (ii) 6.67% for Life Insurance Companies and Pension Funds, subject to valid Bids being 
+received from domestic Mutual Funds, Life Insurance Companies and Pension Funds, at or above the price at which Equity Shares was allocated to the Anchor Investors (“Anchor 
+Investor Allocation Price”), in accordance with the SEBI ICDR Regulations. Further, 5% of the Net QIB Portion (as defined hereinafter) was available for allocation on a proportionate 
+basis to Mutual Funds only and the remainder of the Net QIB Portion was available for allocation on a proportionate basis to all QIBs (other than Anchor Investors) including Mutual 
+Funds, subject to valid Bids being received at or above the Offer Price. Further, not less than 15% of the Net Offer was made available for allocation to Non-Institutional Bidders 
+(“NIBs”), of which (a) one third portion was reserved for NIBs with application size of more than `0.20 million and up to `1 million; and (b) two-thirds of the portion was reserved for NIBs 
+with application size of more than `1 million, provided that the unsubscribed portion in either of such sub-categories was allocated to Bidders in the other sub-category of NIBs in 
+accordance with SEBI ICDR Regulations, subject to valid Bids being received at or above the Offer Price and not less than 35% of the Net Offer was available for allocation to Retail 
+Individual Bidders (“RIBs”) in accordance with the SEBI ICDR Regulations, subject to valid Bids having been received from them at or above the Offer Price (“Retail Portion”). 
+Further, Equity Shares were allocated on a proportionate basis to Eligible Employees (as defined hereinafter) bidding under the Employee Reservation Portion, subject to valid Bids 
+having been received from them at or above the Offer Price (net of Employee Discount). All Bidders (except Anchor Investors) were required to mandatorily utilise the Application 
+Supported by Blocked Amount (“ASBA”) process by providing details of their respective ASBA accounts and UPI ID (in case of UPI Bidders using the UPI Mechanism), in which case 
+the corresponding Bid Amounts were blocked by the SCSBs or under the UPI Mechanism, as applicable to participate in the Offer. Anchor Investors were not permitted to participate in 
+the Anchor Investor Portion of the Offer through the ASBA process. For details, see “Offer Procedure” beginning on page 513 of the Prospectus. 
+The bidding for Anchor Investor opened and closed on December 02, 2026. The Company received 86 applications from 54 Anchor Investors for 13,889,480 Equity Shares (including 
+22 domestic mutual funds through 53 Mutual Fund schemes). The Anchor Investor Offer Price was finalized at `657 per Equity Share. A total of 12,885,843 Equity Shares were 
+allocated under the Anchor Investor Portion aggregating to ` 8,465,998,851.00
+The Offer received 5,282,666 applications for 2,616,956,078 Equity Shares (prior to rejections) resulting in 60.74 times subscription. The details of the applications received in the Offer 
+from various categories are as under (before rejections):
+ Sr.  
+Category 
+No. of Applications 
+No. of Equity  
+Shares reserved 
+No. of times 
+Amount
+ No. 
+ 
+applied* 
+Shares applied 
+ as per Prospectus 
+Subscribed 
+(`)
+ A 
+Retail Individual Bidders 
+4,752,207 
+128,947,236 
+15,033,486 
+8.58 
+84,717,669,300.00 
+ B 
+Non-Institutional Bidders – More than 
+295,214 
+95,304,968 
+2,147,641 
+44.38 
+62,613,989,526.00 
+ 
+ 
+`0.20 million and up to ` 1 million
+ C 
+Non-Institutional Bidders – more than ` 1 million 
+213,511 
+334,784,230 
+4,295,282 
+77.94 
+219,952,585,908.00 
+ D 
+Qualified Institutional Bidders 
+377 
+2,043,192,492 
+8,590,563 
+237.84 
+1,342,377,467,244.00 
+ 
+ 
+(excluding Anchor Investors) 
+ E 
+Eligible Employees 
+21,271 
+837,672 
+133,779 
+6.26 
+500,655,122.00 
+ F 
+Anchor Investors 
+86 
+13,889,480 
+12,885,843 
+1.08 
+9,125,388,360.00 
+   
+Total 
+5,282,666 
+2,616,956,078 
+43,086,594 
+60.74 
+1,719,287,755,460.00
+*This includes 15,029 applications for 405,306 Equity Shares from Retail Individual Bidders and 3 applications from Non-Institutional Bidders for 1,012 Equity shares which were not in 
+book but excludes bids (UPI Mandates) not accepted by investors.
+Final Demand
+A summary of the final demand as at different Bid prices is as under
+ 
+Sr. no. 
+Bid Price 
+ No. of Equity Shares  
+% to Total 
+ Cumulative Total  
+Cumulative % of Total
+ 
+1 
+625 
+                      238,436  
+0.01 
+                        238,436  
+0.01
+ 
+2 
+626 
+                          8,272  
+0.00 
+                        246,708  
+0.01
+ 
+3 
+627 
+                          8,118  
+0.00 
+                        254,826  
+0.01
+ 
+4 
+628 
+                          1,650  
+0.00 
+                        256,476  
+0.01
+ 
+5 
+629 
+                          2,970  
+0.00 
+                        259,446  
+0.01
+ 
+6 
+630 
+                        37,444  
+0.00 
+                        296,890  
+0.01
+ 
+7 
+631 
+                          2,464  
+0.00 
+                        299,354  
+0.01
+ 
+8 
+632 
+                             484  
+0.00 
+                        299,838  
+0.01
+ 
+9 
+633 
+                             924  
+0.00 
+                        300,762  
+0.01
+ 
+10 
+634 
+                             506  
+0.00 
+                        301,268  
+0.01
+ 
+11 
+635 
+                        16,126  
+0.00 
+                        317,394  
+0.01
+ 
+12 
+636 
+                          1,694  
+0.00 
+                        319,088  
+0.01
+ 
+13 
+637 
+                          3,916  
+0.00 
+                        323,004  
+0.01
+ 
+14 
+638 
+                          1,232  
+0.00 
+                        324,236  
+0.01
+ 
+15 
+639 
+                          4,004  
+0.00 
+                        328,240  
+0.01
+ 
+16 
+640 
+                        39,248  
+0.00 
+                        367,488  
+0.01
+ 
+17 
+641 
+                          9,284  
+0.00 
+                        376,772  
+0.01
+ 
+18 
+642 
+                          1,188  
+0.00 
+                        377,960  
+0.01
+ 
+19 
+643 
+                          2,310  
+0.00 
+                        380,270  
+0.01
+ 
+20 
+644 
+                          1,364  
+0.00 
+                        381,634  
+0.01
+ 
+21 
+645 
+                        16,786  
+0.00 
+                        398,420  
+0.02
+ 
+22 
+646 
+                             924  
+0.00 
+                        399,344  
+0.02
+ 
+23 
+647 
+                          5,632  
+0.00 
+                        404,976  
+0.02
+ 
+24 
+648 
+                          3,234  
+0.00 
+                        408,210  
+0.02
+ 
+25 
+649 
+                          8,184  
+0.00 
+                        416,394  
+0.02
+ 
+26 
+650 
+                        59,818  
+0.00 
+                        476,212  
+0.02
+ 
+27 
+651 
+                          5,434  
+0.00 
+                        481,646  
+0.02
+ 
+28 
+652 
+                          8,294  
+0.00 
+                        489,940  
+0.02
+ 
+29 
+653 
+                          9,328  
+0.00 
+                        499,268  
+0.02
+ 
+30 
+654 
+                        17,864  
+0.00 
+                        517,132  
+0.02
+ 
+31 
+655 
+                      153,692  
+0.01 
+                        670,824  
+0.03
+ 
+32 
+656 
+                      189,552  
+0.01 
+                        860,376  
+0.03
+ 
+33 
+657 
+            2,496,006,678  
+95.21 
+              2,496,867,054  
+95.24
+ 
+34 
+CUT-OFF 
+               124,760,702  
+4.76 
+              2,621,627,756  
+100.00
+ 
+  
+TOTAL 
+            2,621,627,756  
+100.00
+The Basis of Allotment was finalized in consultation with the Designated Stock Exchange, being NSE on Tuesday, December 08, 2026.
+A.  Allotment to Retail Individual Bidders (After Rejections) (including ASBA Applications)
+ 
+The Basis of Allotment to the Retail Individual Bidders, who have bid at cut-off or at the Offer Price of `657 per Equity Share, was finalized in consultation with NSE. This category has 
+been subscribed to the extent of 8.27 times (after rejections). The total number of Equity Shares Allotted in Retail Individual Bidders category is 15,033,486 Equity Shares to 683,340 
+successful applicants. The category-wise details of the Basis of Allotment are as under (Sample):
+ Sr. 
+Category 
+No. of Applications 
+% of Total 
+Total No. of Equity  
+% to Total 
+No. of Equity Shares 
+Ratio 
+Total No. of Equity 
+ No 
+ 
+Received 
+ 
+Shares applied 
+ 
+Allotted per Bidder 
+ 
+Shares allotted 
+ 
+1 
+22 
+4,235,429 
+92.63 
+93,179,438 
+74.98 
+22 
+68:455 
+13,924,966
+ 
+2 
+44 
+168,114 
+3.68 
+7,397,016 
+5.95 
+22 
+68:455 
+552,706
+ 
+3 
+66 
+53,740 
+1.18 
+3,546,840 
+2.85 
+22 
+68:455 
+176,682
+ 
+4 
+88 
+25,107 
+0.55 
+2,209,416 
+1.78 
+22 
+68:455 
+82,544
+ 
+5 
+110 
+21,687 
+0.47 
+2,385,570 
+1.92 
+22 
+68:455 
+71,302
+ 
+6 
+132 
+9,251 
+0.20 
+1,221,132 
+0.98 
+22 
+68:455 
+30,426
+ 
+7 
+154 
+10,814 
+0.24 
+1,665,356 
+1.34 
+22 
+68:455 
+35,552
+ 
+8 
+176 
+3,464 
+0.08 
+609,664 
+0.49 
+22 
+68:455 
+11,396
+ 
+9 
+198 
+2,669 
+0.06 
+528,462 
+0.43 
+22 
+68:455 
+8,778
+ 10 
+220 
+6,889 
+0.15 
+1,515,580 
+1.22 
+22 
+68:455 
+22,638
+ 11 
+242 
+1,977 
+0.04 
+478,434 
+0.39 
+22 
+68:455 
+6,490
+ 12 
+264 
+1,883 
+0.04 
+497,112 
+0.40 
+22 
+68:455 
+6,182
+ 13 
+286 
+31,575 
+0.69 
+9,030,450 
+7.27 
+22 
+68:455 
+103,818
+ 14 
+0 
+50387 Allottees from Serial no 2 to 13 Additional 1(one) share 
+ 
+1 
+6:50387 
+6
+  
+ 
+TOTAL 
+4,572,599 
+100.00 
+124,264,470 
+100.00 
+  
+  
+15,033,486
+B. Allotment to Non-Institutional Bidders (more than `0.20 million and up to `1 million) (After Rejections) (including ASBA Applications)
+ 
+The Basis of Allotment to the Non-Institutional Bidders (more `0.20 million and up to `1 million), who have bid at the Offer Price of `657 per Equity Share, was finalized in 
+consultation with NSE. This category has been subscribed to the extent of 43.40 times (After Rejections). The total number of Equity Shares allotted in this category is 2,147,641 
+Equity Shares to 6,972 successful applicants. The category-wise details of the Basis of Allotment are as under (Sample):
+ Sr. 
+Category 
+No. of Applications 
+% of Total 
+Total No. of Equity  
+% to Total 
+No. of Equity Shares 
+Ratio 
+Total No. of Equity 
+ No 
+ 
+Received 
+ 
+Shares applied 
+ 
+allotted per Bidder 
+ 
+Shares allotted 
+ 
+1 
+308 
+272343 
+94.30 
+83,881,644 
+90.00 
+308 
+12:497 
+2,025,100
+ 
+2 
+330 
+4898 
+1.70 
+1,616,340 
+1.73 
+308 
+118:4898 
+36,344
+ 
+3 
+352 
+1266 
+0.44 
+445,632 
+0.48 
+308 
+31:1266 
+9,548
+ 
+4 
+374 
+650 
+0.23 
+243,100 
+0.26 
+308 
+16:650 
+4,928
+ 
+5 
+396 
+623 
+0.22 
+246,708 
+0.26 
+308 
+15:623 
+4,620
+ 
+6 
+418 
+291 
+0.10 
+121,638 
+0.13 
+308 
+7:291 
+2,156
+ 
+7 
+440 
+839 
+0.29 
+369,160 
+0.40 
+308 
+20:839 
+6,160
+ 
+8 
+462 
+677 
+0.23 
+312,774 
+0.34 
+308 
+16:677 
+4,928
+ 
+9 
+484 
+219 
+0.08 
+105,996 
+0.11 
+308 
+5:219 
+1,540
+ 10 
+506 
+192 
+0.07 
+97,152 
+0.10 
+308 
+5:192 
+1,540
+ 11 
+528 
+142 
+0.05 
+74,976 
+0.08 
+308 
+3:142 
+924
+ 12 
+550 
+246 
+0.09 
+135,300 
+0.15 
+308 
+6:246 
+1,848
+ 13 
+572 
+90 
+0.03 
+51,480 
+0.06 
+308 
+2:90 
+616
+ 14 
+594 
+199 
+0.07 
+118,206 
+0.13 
+308 
+5:199 
+1,540
+ 15 
+616 
+991 
+0.34 
+610,456 
+0.66 
+308 
+24:991 
+7,392
+ 16 
+638 
+83 
+0.03 
+52,954 
+0.06 
+308 
+2:83 
+616
+ 17 
+660 
+296 
+0.10 
+195,360 
+0.21 
+308 
+7:296 
+2,156
+ 18 
+682 
+105 
+0.04 
+71,610 
+0.08 
+308 
+3:105 
+924
+ 19 
+704 
+78 
+0.03 
+54,912 
+0.06 
+308 
+2:78 
+616
+ 20 
+726 
+106 
+0.04 
+76,956 
+0.08 
+308 
+3:106 
+924
+ 21 
+748 
+2149 
+0.74 
+1,607,452 
+1.72 
+308 
+52:2149 
+16,016
+ 22 
+770 
+339 
+0.12 
+261,030 
+0.28 
+308 
+8:339 
+2,464
+ 23 
+792 
+78 
+0.03 
+61,776 
+0.07 
+308 
+2:78 
+616
+ 24 
+814 
+32 
+0.01 
+26,048 
+0.03 
+308 
+1:32 
+308
+ 25 
+836 
+26 
+0.01 
+21,736 
+0.02 
+308 
+1:26 
+308
+ 26 
+858 
+25 
+0.01 
+21,450 
+0.02 
+308 
+1:25 
+308
+ 27 
+880 
+81 
+0.03 
+71,280 
+0.08 
+308 
+2:81 
+616
+ 28 
+902 
+45 
+0.02 
+40,590 
+0.04 
+308 
+1:45 
+308
+ 29 
+924 
+215 
+0.07 
+198,660 
+0.21 
+308 
+5:215 
+1,540
+ 30 
+946 
+22 
+0.01 
+20,812 
+0.02 
+308 
+1:22 
+308
+ 56 
+1,518 
+672 
+0.23 
+1,020,096 
+1.09 
+308 
+16:672 
+4,928
+ 57 
+0 
+397 Allottees from Serial no 2 to 56 Additional 1(one) share   
+ 
+1 
+265:397 
+265
+ 
+  
+TOTAL 
+288,812 
+100.00 
+93,198,622 
+100.00 
+  
+  
+2,147,641
+C.  Allotment to Non-Institutional Bidders (more than `1.00 million) (After Rejections) (including ASBA Applications)
+ 
+The Basis of Allotment to the Non-Institutional Bidders (more than `1.00 million), who have bid at the Offer Price of `657 per Equity Share, was finalized in consultation with NSE. 
+This category has been subscribed to the extent of 77.25 times (After Rejections). The total number of Equity Shares allotted in this category is 4,295,282 Equity Shares to 13,945 
+successful applicants. The category-wise details of the Basis of Allotment are as under: (Sample)
+ Sr. 
+Category 
+No. of Applications 
+% of Total 
+Total No. of Equity  
+% to Total 
+No. of Equity Shares 
+Ratio 
+Total No. of Equity 
+ No 
+ 
+Received 
+ 
+Shares applied 
+ 
+allotted per Bidder 
+ 
+Shares allotted 
+ 
+1 
+1,540 
+204931 
+96.83 
+315,593,740 
+95.11 
+308 
+17:258 
+4,159,232
+ 
+2 
+1,562 
+1862 
+0.88 
+2,908,444 
+0.88 
+308 
+123:1862 
+37,884
+ 
+3 
+1,584 
+960 
+0.45 
+1,520,640 
+0.46 
+308 
+63:960 
+19,404
+ 
+4 
+1,606 
+556 
+0.26 
+892,936 
+0.27 
+308 
+37:556 
+11,396
+ 
+5 
+1,628 
+136 
+0.06 
+221,408 
+0.07 
+308 
+9:136 
+2,772
+ 
+6 
+1,650 
+311 
+0.15 
+513,150 
+0.15 
+308 
+20:311 
+6,160
+ 
+7 
+1,672 
+125 
+0.06 
+209,000 
+0.06 
+308 
+8:125 
+2,464
+ 
+8 
+1,694 
+178 
+0.08 
+301,532 
+0.09 
+308 
+12:178 
+3,696
+ 
+9 
+1,716 
+66 
+0.03 
+113,256 
+0.03 
+308 
+4:66 
+1,232
+ 10 
+1,738 
+73 
+0.03 
+126,874 
+0.04 
+308 
+5:73 
+1,540
+ 11 
+1,760 
+119 
+0.06 
+209,440 
+0.06 
+308 
+8:119 
+2,464
+ 12 
+1,782 
+79 
+0.04 
+140,778 
+0.04 
+308 
+5:79 
+1,540
+ 13 
+1,804 
+40 
+0.02 
+72,160 
+0.02 
+308 
+3:40 
+924
+ 14 
+1,826 
+71 
+0.03 
+129,646 
+0.04 
+308 
+5:71 
+1,540
+ 15 
+1,848 
+127 
+0.06 
+234,696 
+0.07 
+308 
+8:127 
+2,464
+ 16 
+1,870 
+33 
+0.02 
+61,710 
+0.02 
+308 
+2:33 
+616
+ 17 
+1,892 
+19 
+0.01 
+35,948 
+0.01 
+308 
+1:19 
+308
+ 18 
+1,914 
+16 
+0.01 
+30,624 
+0.01 
+308 
+1:16 
+308
+ 19 
+1,936 
+27 
+0.01 
+52,272 
+0.02 
+308 
+2:27 
+616
+ 20 
+1,958 
+15 
+0.01 
+29,370 
+0.01 
+308 
+1:15 
+308
+ 21 
+1,980 
+84 
+0.04 
+166,320 
+0.05 
+308 
+6:84 
+1,848
+ 22 
+2,002 
+35 
+0.02 
+70,070 
+0.02 
+308 
+2:35 
+616
+ 23 
+2,024 
+55 
+0.03 
+111,320 
+0.03 
+308 
+4:55 
+1,232
+ 24 
+2,046 
+26 
+0.01 
+53,196 
+0.02 
+308 
+2:26 
+616
+ 25 
+2,068 
+33 
+0.02 
+68,244 
+0.02 
+308 
+2:33 
+616
+ 26 
+2,090 
+17 
+0.01 
+35,530 
+0.01 
+308 
+1:17 
+308
+ 27 
+2,112 
+19 
+0.01 
+40,128 
+0.01 
+308 
+1:19 
+308
+ 28 
+2,134 
+23 
+0.01 
+49,082 
+0.01 
+308 
+2:23 
+616
+ 29 
+2,156 
+53 
+0.03 
+114,268 
+0.03 
+308 
+3:53 
+924
+ 30 
+2,178 
+11 
+0.01 
+23,958 
+0.01 
+308 
+1:11 
+308
+ 31 
+2,200 
+161 
+0.08 
+354,200 
+0.11 
+308 
+11:161 
+3,388
+ 32 
+2,222 
+31 
+0.01 
+68,882 
+0.02 
+308 
+2:31 
+616
+ 33 
+2,244 
+16 
+0.01 
+35,904 
+0.01 
+308 
+1:16 
+308
+ 34 
+2,266 
+48 
+0.02 
+108,768 
+0.03 
+308 
+3:48 
+924
+ 35 
+2,288 
+36 
+0.02 
+82,368 
+0.02 
+308 
+2:36 
+616
+ 74 
+15,224 
+19 
+0.01 
+289,256 
+0.09 
+308 
+1:19 
+308
+ 75 
+2,354 
+4 
+0.00 
+9,416 
+0.00 
+308 
+0:4 
+0
+ 76 
+2,398 
+4 
+0.00 
+9,592 
+0.00 
+308 
+0:4 
+0
+  277 
+143,000 
+1 
+0.00 
+143,000 
+0.04 
+308 
+0:1 
+0
+  278 
+152,240 
+1 
+0.00 
+152,240 
+0.05 
+308 
+0:1 
+0
+  279 
+0 
+ All applicants from Serial no 75 to 278 for 1 (one) lot of 308 shares 
+ 
+308 
+19:414 
+5,852
+  280 
+0 
+13945 Allottees from Serial no 1 to 279 Additional 1(one) share 
+ 
+1 
+4:251 
+222
+  
+ 
+TOTAL 
+211,634 
+100 
+331,816,606 
+100  
+  
+ 
+4,295,282 
+D.  Allotment to Employee Reservation (After Rejections) (including ASBA Applications)
+ 
+The Basis of Allotment to the Eligible Employee Portion, who have bid at the Offer Price of `657* per Equity Share (Net of employee discount i.e. 59 per equity share), was finalized 
+`
+in consultation with NSE. This category has been subscribed to the extent of 1.33 times. The total number of Equity Shares allotted in this category is 133,779 Equity Shares to 888 
+successful Eligible employees. The category-wise details of the Basis of Allotment are as under:
+ 
+**A discount of 59 per Equity Share was offered to Eligible Employees Bidding in the Employee Reservation Portion
+`
+ Sr. 
+Category 
+No. of Applications 
+% of Total 
+Total No. of Equity  
+% to Total 
+No. of Equity Shares 
+Ratio 
+Total No. of Equity 
+ No 
+ 
+Received 
+ 
+Shares applied 
+ 
+allotted per Bidder 
+ 
+Shares allotted 
+ 
+1 
+22 
+182 
+20.11 
+4,004 
+2.72 
+22 
+165:182 
+3,630
+ 
+2 
+44 
+93 
+10.28 
+4,092 
+2.78 
+40 
+1:1 
+3,720
+ 
+3 
+66 
+51 
+5.64 
+3,366 
+2.29 
+60 
+1:1 
+3,060
+ 
+4 
+88 
+72 
+7.96 
+6,336 
+4.30 
+80 
+1:1 
+5,760
+ 
+5 
+110 
+58 
+6.41 
+6,380 
+4.33 
+100 
+1:1 
+5,800
+ 
+6 
+132 
+35 
+3.87 
+4,620 
+3.14 
+120 
+1:1 
+4,200
+ 
+7 
+154 
+28 
+3.09 
+4,312 
+2.93 
+140 
+1:1 
+3,920
+ 
+8 
+176 
+32 
+3.54 
+5,632 
+3.82 
+160 
+1:1 
+5,120
+ 
+9 
+198 
+10 
+1.11 
+1,980 
+1.34 
+180 
+1:1 
+1,800
+ 10 
+220 
+32 
+3.54 
+7,040 
+4.78 
+200 
+1:1 
+6,400
+ 11 
+242 
+13 
+1.44 
+3,146 
+2.14 
+220 
+1:1 
+2,860
+ 12 
+264 
+14 
+1.55 
+3,696 
+2.51 
+240 
+1:1 
+3,360
+ 13 
+286 
+27 
+2.98 
+7,722 
+5.24 
+260 
+1:1 
+7,020
+ 14 
+308 
+8 
+0.88 
+2,464 
+1.67 
+280 
+1:1 
+2,240
+ 15 
+330 
+145 
+16.02 
+47,850 
+32.49 
+299 
+1:1 
+43,355
+ 16 
+352 
+17 
+1.88 
+5,610 
+3.81 
+299 
+1:1 
+5,083
+ 17 
+374 
+3 
+0.33 
+990 
+0.67 
+299 
+1:1 
+897
+ 18 
+396 
+3 
+0.33 
+990 
+0.67 
+299 
+1:1 
+897
+ 19 
+418 
+6 
+0.66 
+1,980 
+1.34 
+299 
+1:1 
+1,794
+ 20 
+440 
+2 
+0.22 
+660 
+0.45 
+299 
+1:1 
+598
+ 21 
+462 
+2 
+0.22 
+660 
+0.45 
+299 
+1:1 
+598
+ 22 
+484 
+6 
+0.66 
+1,980 
+1.34 
+299 
+1:1 
+1,794
+ 23 
+506 
+6 
+0.66 
+1,980 
+1.34 
+299 
+1:1 
+1,794
+ 24 
+528 
+1 
+0.11 
+330 
+0.22 
+299 
+1:1 
+299
+ 25 
+550 
+4 
+0.44 
+1,320 
+0.90 
+299 
+1:1 
+1,196
+ 26 
+572 
+1 
+0.11 
+330 
+0.22 
+299 
+1:1 
+299
+ 27 
+594 
+2 
+0.22 
+660 
+0.45 
+299 
+1:1 
+598
+ 28 
+616 
+1 
+0.11 
+330 
+0.22 
+299 
+1:1 
+299
+ 29 
+638 
+1 
+0.11 
+330 
+0.22 
+299 
+1:1 
+299
+ 30 
+660 
+1 
+0.11 
+330 
+0.22 
+299 
+1:1 
+299
+ 31 
+682 
+1 
+0.11 
+330 
+0.22 
+299 
+1:1 
+299
+ 32 
+704 
+1 
+0.11 
+330 
+0.22 
+299 
+1:1 
+299
+ 33 
+748 
+4 
+0.44 
+1,320 
+0.90 
+299 
+1:1 
+1,196
+ 34 
+792 
+1 
+0.11 
+330 
+0.22 
+299 
+1:1 
+299
+ 35 
+836 
+42 
+4.64 
+13,860 
+9.41 
+299 
+1:1 
+12,558
+ 36 
+0 
+All applicants from Serial no 15 to 35 for Additional 1(one) share 
+ 
+1 
+139:250 
+139
+ 
+  
+TOTAL 
+905 
+100.00 
+147,290 
+100.00 
+  
+  
+133,779
+E.  Allotment to QIBs (After Rejections) (Excluding Anchor Investors)
+ 
+Allotment to QIBs (excluding Anchor Investors), who have bid at the Offer Price of `657 per Equity Share or above, has been done on a proportionate basis in consultation with NSE. 
+This category has been subscribed to the extent of 237.84 times of Net QIB portion. As per the SEBI Regulations, Mutual Funds were allotted 5% of the Equity Shares of Net QIB 
+portion available i.e.4,29,529 Equity Shares and other QIBs and unsatisfied demand of Mutual Funds were allotted the remaining available Equity Shares i.e. 81,61,034 Equity 
+Shares on a proportionate basis. The total number of Equity Shares allotted in the QIB category is 8,590,563 Equity Shares, which were allotted to 377 successful Applicants. The 
+category-wise details of the Basis of Allotment are as under:
+ 
+CATEGORY 
+FIS/BANKS 
+MF'S 
+IC'S 
+NBFC'S 
+AIF 
+FPC 
+VC'S 
+TOTAL
+ ALLOTMENT 
+3,032,009 
+1,142,066 
+286,436 
+926,194 
+344,424 
+2,858,741 
+693 
+8,590,563 
+F. Allotment to Anchor Investors (After Rejections)
+ 
+The Company, in consultation with the BRLMs, have allocated 12,885,843 Equity Shares to 54 Anchor Investors (through 86 Anchor Investor Application Forms) (including 22 
+domestic Mutual Funds through 53 schemes) at an Anchor Offer Price at `657 per Equity Share in accordance with SEBI ICDR Regulations. This represents 60% of the QIB portion.
+ 
+CATEGORY 
+FIS/BANKS 
+MF'S 
+IC'S 
+NBFC'S 
+AIF 
+FPC 
+OTHERS 
+TOTAL
+ 
+ALLOTMENT 
+- 
+6,122,920 
+1,006,284 
+228,294 
+837,960 
+4,690,385 
+- 
+12,885,843
+The Company at its meeting held on December 08, 2026 has taken on record the Basis of Allotment of Equity Shares approved by the Designated Stock Exchange, being NSE and has 
+allotted the Equity Shares to various successful Bidders. The Allotment Advice-Cum-Refund Intimation and/or notices have been dispatched to the address of the investors as 
+registered with the depositories. Further, instructions to the SCSBs have been issued for unblocking of funds and transfer to the Public Offer Account on December 08, 2026 and the 
+payments to non-syndicate brokers have beenreleased on December 09, 2026. In case the same is not received within ten days, investors may contact the Registrar to the Offer at the 
+address given below. The Equity Shares allotted to the successful allottees have been uploaded on December 09, 2026 for credit into the respective beneficiary accounts subject to 
+validation of the account details with the depositories concerned. The Company has filed the Listing application with BSE and NSE on December 9, 2026. The Company has received 
+the listing and trading approval from BSE & NSE, and trading will commence on December 10, 2026.
+Note: All capitalized terms used and not defined herein shall have the respective meanings assigned to them in the Prospectus.
+INVESTORS PLEASE NOTE
+These details of the Allotment made was hosted on the website of Registrar to the Offer, MUFG Intime India Private Limited (Formerly Link Intime India Private Limited) at 
+www.in.mpms.mufg.com.
+All future correspondence in this regard may kindly be addressed to the Registrar to the Offer quoting full name of the First/ Sole Bidder, Serial number of the Bid cum Application form 
+number, Bidders DP ID, Client ID, PAN, date of submission of Bid cum Application Form, address of the Bidder, number of Equity Shares bid for, name of the Member of the Syndicate, 
+place where the bid was submitted and payment details and a copy of the Acknowledgment Slip received from the Designated Intermediary at the address given below:
+MUFG Intime India Private Limited (Formerly Link Intime India Private Limited)
+C-101, Embassy 247, L.B.S. Marg, Vikhroli (West), Mumbai 400 083, Maharashtra, India; Tel: +91 81081 14949; 
+E-mail: encubeethicals.ipo@in.mpms.mufg.com; Investor Grievance E-mail: encubeethicals.ipo@in.mpms.mufg.com
+Website: www.in.mpms.mufg.com; Contact Person: Shanti Gopalkrishnan; SEBI Registration No.: INR000004058
+ 
+For ENCUBE ETHICALS LIMITED
+ 
+On behalf of the Board of Directors
+ 
+Sd/-
+Place: Mumbai, Maharashtra 
+Parineeta S Poonja
+Date: December 9, 2026 
+Company Secretary and Compliance Officer
+THE LEVEL OF SUBSCRIPTION SHOULD NOT BE TAKEN TO BE INDICATIVE OF THE MARKET PRICE OF THE EQUITY SHARES ON LISTING OR THE BUSINESS 
+PROSPECTS OF ENCUBE ETHICALS LIMITED.
+ENCUBE ETHICALS LIMITED has filed the Prospectus dated December 7, 2026 with the RoC. The Prospectus is made available on the website of the SEBI at www.sebi.gov.in as well 
+as on the website of the BRLMs i.e., JM Financial Limited at www.jmfl.com; Axis Capital Limited at www.axiscapital.co.in and Kotak Mahindra Capital Company Limited at 
+https://investmentbank.kotak.com, the website of the NSE at www.nseindia.com and the website of the BSE at www.bseindia.com and the website of the Company at 
+www.encubeethicals.com. Any potential investor should note that investment in equity shares involves a high degree of risk and should refer to the Prospectus, including the section 
+titled “Risk Factors” beginning on page 21 of the Prospectus. Potential investors should not rely on the DRHP filed with SEBI and the Stock Exchanges for making any investment 
+decision and should instead rely on the Prospectus, as filed with the Registrar of Companies, Mumbai - I at Mumbai, the SEBI and the Stock Exchanges for making investment 
+decisions.
+This announcement does not constitute an invitation or offer of securities for sale in any jurisdiction. The Equity Shares have not been, and will not be, registered under the United States 
+Securities Act of 1933, as amended ("U.S. Securities Act") or any state securities laws in the United States, and unless so registered, may not be offered or sold within the United 
+States, except pursuant to an exemption from, or in a transaction not subject to, the registration requirements of the U.S. Securities Act and applicable United States state securities 
+laws. Accordingly, the Equity Shares are being offered and sold (i) within the United States only to persons reasonably believed to be “qualified institutional buyers” (as defined in Rule 
+144A under the U.S. Securities Act) in transactions exempt from, or not subject to, the registration requirements of the U.S. Securities Act, and (ii) outside the United States in "offshore 
+transactions" as defined in and in compliance with Regulation S under the U.S. Securities Act and the applicable laws of the jurisdiction where those offers and sales occur. There will be 
+no public offering in the United States.

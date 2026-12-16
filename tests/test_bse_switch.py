@@ -20,7 +20,7 @@ DAY = {"name": "Matangi Rubber Limited", "segment": "MAINBOARD", "listedOn": "20
 LISTING = {"name": "Matangi Rubber Limited", "segment": "MAINBOARD", "listedOn": "2026-12-08", "issuePrice": 172, "listingOpen": 173,
            "dayHigh": 181.6, "dayLow": 164.35, "overall": 216.06, "sources": {"listing": BHAV}}
 STEPS = ("sebi_rhps", "cover_dates", "prefill", "prospectus_prices", "quota_radar", "analyst_views", "grey_market",
-         "basis_of_allotment", "odds")
+         "mufg_page", "basis_of_allotment", "boa_history", "odds")
 BSE_STEPS = ("bse_pages", "boa_listings", "current_listing_days", "listings")
 
 

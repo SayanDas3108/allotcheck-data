@@ -1,5 +1,218 @@
 {
  "entries": {
+  "AASTHASPINTEX": {
+   "closeDate": "2026-07-01",
+   "issuePrice": 136.0,
+   "key": "AASTHASPINTEX",
+   "listedOn": "2026-07-06",
+   "lot": 110,
+   "name": "Aastha Spintex Limited",
+   "ratios": {},
+   "segment": "MAINBOARD",
+   "sizeCr": 170.0,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 9.14,
+    "nii": 8.33,
+    "overall": 5.07,
+    "qib": 3.53,
+    "retail": 2.59,
+    "snii": 6.71
+   },
+   "url": "https://aasthaspintex.com/pdf/RHP/BasisOfAllotment-Aastha_Final.pdf"
+  },
+  "ANTHEMBIOSCIENCES": {
+   "closeDate": "2025-07-16",
+   "issuePrice": 570.0,
+   "key": "ANTHEMBIOSCIENCES",
+   "listedOn": "2025-07-21",
+   "lot": 26,
+   "name": "Anthem Biosciences Limited",
+   "ratios": {
+    "Retail": "217 : 878",
+    "bNII": "59 : 587",
+    "sNII": "6 : 172"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 3395.79,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 50.82,
+    "nii": 44.32,
+    "overall": 47.58,
+    "qib": 193.17,
+    "retail": 6.0,
+    "snii": 31.31
+   },
+   "url": "https://anthembio.com/wp-content/uploads/2026/01/Anthem-Biosciences-Basis-of-Allottment.pdf"
+  },
+  "BLUESTONEJEWELLERYANDLIFESTYLE": {
+   "closeDate": "2025-08-13",
+   "issuePrice": 517.0,
+   "key": "BLUESTONEJEWELLERYANDLIFESTYLE",
+   "listedOn": "2025-08-19",
+   "name": "Bluestone Jewellery and Lifestyle Limited-IPO",
+   "ratios": {},
+   "segment": "MAINBOARD",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 0.72,
+    "nii": 0.59,
+    "overall": 1.95,
+    "qib": 4.23,
+    "retail": 1.38,
+    "snii": 0.34
+   },
+   "url": "https://kinclimg3.bluestone.com/static/ir/rfd/BLUESTONE_JEWELLERY_BOA_.pdf"
+  },
+  "CRYSTALCROPPROTECTION": {
+   "closeDate": "2026-11-20",
+   "issuePrice": 272.0,
+   "key": "CRYSTALCROPPROTECTION",
+   "listedOn": "2026-11-26",
+   "lot": 55,
+   "name": "Crystal Crop Protection Limited",
+   "ratios": {
+    "Retail": "51 : 403",
+    "sNII": "7 : 184"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 455.97,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 45.37,
+    "nii": 39.49,
+    "overall": 17.84,
+    "qib": 15.72,
+    "retail": 9.94,
+    "snii": 27.73
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11972/BasisOfAllotment.pdf"
+  },
+  "DENTAWATERANDINFRASOLUTIONS": {
+   "closeDate": "2025-01-24",
+   "issuePrice": 294.0,
+   "key": "DENTAWATERANDINFRASOLUTIONS",
+   "listedOn": "2025-01-29",
+   "name": "Denta Water and Infra Solutions Limited",
+   "ratios": {},
+   "segment": "MAINBOARD",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 554.328,
+    "nii": 505.15,
+    "overall": 154.4,
+    "qib": 234.508,
+    "retail": 89.3602,
+    "snii": 406.8071
+   },
+   "url": "https://denta.co.in/wp-content/uploads/2025/09/BasisOfAllotment-Denta-1.pdf"
+  },
+  "ENCUBEETHICALS": {
+   "closeDate": "2026-12-07",
+   "issuePrice": 657.0,
+   "key": "ENCUBEETHICALS",
+   "listedOn": "2026-12-10",
+   "lot": 22,
+   "name": "Encube Ethicals Limited",
+   "ratios": {
+    "Retail": "68 : 455",
+    "bNII": "17 : 258",
+    "sNII": "12 : 497"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 2830.79,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 77.94,
+    "nii": 66.75,
+    "overall": 60.74,
+    "qib": 237.84,
+    "retail": 8.58,
+    "snii": 44.38
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11977/BasisOfAllotment.pdf"
+  },
+  "FOODLINKFBHOLDINGS": {
+   "closeDate": "2026-11-30",
+   "issuePrice": 191.0,
+   "key": "FOODLINKFBHOLDINGS",
+   "listedOn": "2026-12-03",
+   "lot": 78,
+   "name": "Foodlink F&B Holdings India Limited",
+   "ratios": {
+    "Retail": "53 : 302",
+    "bNII": "1 : 1"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 360.76,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 2.86,
+    "nii": 3.03,
+    "overall": 2.23,
+    "qib": 1.75,
+    "retail": 7.6,
+    "snii": 3.39
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11973/BasisOfAllotment.pdf"
+  },
+  "GAJAALTERNATIVEASSETMANAGEMENT": {
+   "closeDate": "2026-08-21",
+   "issuePrice": 160.0,
+   "key": "GAJAALTERNATIVEASSETMANAGEMENT",
+   "listedOn": "2026-08-26",
+   "lot": 93,
+   "name": "GAJA ALTERNATIVE ASSET MANAGEMENT LIMITED",
+   "ratios": {
+    "Retail": "77 : 779",
+    "bNII": "17 : 262"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 550.0,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 76.55,
+    "nii": 66.15,
+    "overall": 23.5,
+    "qib": 45.65,
+    "retail": 11.75,
+    "snii": 45.35
+   },
+   "url": "https://gajacapital.com/assets/pdf/gaja-basis-of-allotment_r1.pdf"
+  },
+  "HEXAWARETECHNOLOGIES": {
+   "closeDate": "2025-02-14",
+   "issuePrice": 708.0,
+   "key": "HEXAWARETECHNOLOGIES",
+   "listedOn": "2025-02-19",
+   "lot": 21,
+   "name": "Hexaware Technologies IPO",
+   "ratios": {
+    "Retail": "1 : 1",
+    "bNII": "1 : 1",
+    "sNII": "1 : 1"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 8759.41,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 0.24,
+    "nii": 0.22,
+    "overall": 2.27,
+    "qib": 9.55,
+    "retail": 0.11,
+    "snii": 0.16
+   },
+   "url": "https://cdn.hexaware.com/wp-content/uploads/2025/02/HEXAWARE-Basis-of-allotment-1.pdf"
+  },
   "INTEGRISMEDTECH": {
    "closeDate": "2026-12-08",
    "issuePrice": 473.0,
@@ -22,6 +235,44 @@
     "snii": 3.1337
    },
    "url": "https://integrismedtech.com/wp-content/uploads/2026/12/Integris-Medtech-Limited_BOA-Ad.pdf"
+  },
+  "KUSUMGAR": {
+   "closeDate": "2026-07-10",
+   "issuePrice": 419.0,
+   "key": "KUSUMGAR",
+   "listedOn": "2026-07-15",
+   "name": "KUSUMGAR LIMITED",
+   "ratios": {},
+   "segment": "MAINBOARD",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 189.51,
+    "nii": 174.99,
+    "overall": 95.58,
+    "qib": 298.28,
+    "retail": 28.16,
+    "snii": 145.95
+   },
+   "url": "https://www.kusumgar.com/wp-content/uploads/2026/07/BasisOfAllotment_Kusumgar.pdf"
+  },
+  "LEAP": {
+   "closeDate": "2026-08-11",
+   "issuePrice": 159.0,
+   "key": "LEAP",
+   "listedOn": "2026-08-14",
+   "name": "LEAP India Limited",
+   "ratios": {},
+   "segment": "MAINBOARD",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 14.57,
+    "nii": 13.39,
+    "overall": 6.5,
+    "qib": 17.68,
+    "retail": 1.84,
+    "snii": 11.04
+   },
+   "url": "https://www.leapindia.net/sites/default/files/2026-08/LEAP%20INDIA%20LIMITED_BOA_.pdf"
   },
   "MATANGIRUBBER": {
    "closeDate": "2026-12-03",
@@ -46,6 +297,101 @@
     "snii": 389.68
    },
    "url": "https://matangirubber.com/wp-content/uploads/2026/12/Basis-of-Allotment-.pdf"
+  },
+  "SFCENVIRONMENTALTECHNOLOGIES": {
+   "closeDate": "2026-10-29",
+   "issuePrice": 330.0,
+   "key": "SFCENVIRONMENTALTECHNOLOGIES",
+   "listedOn": "2026-11-03",
+   "name": "SFC Environmental Technologies Ltd.",
+   "ratios": {},
+   "segment": "MAINBOARD",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 14.53,
+    "nii": 12.85,
+    "overall": 6.97,
+    "qib": 18.8,
+    "retail": 2.74,
+    "snii": 9.51
+   },
+   "url": "https://sfcenvironment.com/wp-content/uploads/2026/11/BasisOfAllotment-SFC-.pdf"
+  },
+  "SHIPROCKET": {
+   "closeDate": "2026-08-14",
+   "issuePrice": 97.0,
+   "key": "SHIPROCKET",
+   "listedOn": "2026-08-19",
+   "lot": 154,
+   "name": "Shiprocket Limited",
+   "ratios": {
+    "Retail": "21 : 815",
+    "sNII": "121 : 8233"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 1617.59,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 103.76,
+    "nii": 93.27,
+    "overall": 56.86,
+    "qib": 125.05,
+    "retail": 48.7,
+    "snii": 72.28
+   },
+   "url": "https://sr-website-01.shiprocket.in/sr-website/Shiprocket-BoA-MhZhl9.pdf"
+  },
+  "SUDEEPPHARMA": {
+   "closeDate": "2025-11-25",
+   "issuePrice": 593.0,
+   "key": "SUDEEPPHARMA",
+   "listedOn": "2025-11-28",
+   "lot": 25,
+   "name": "Sudeep Pharma Limited",
+   "ratios": {
+    "Retail": "3 : 37",
+    "bNII": "13 : 352"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 895.0,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 135.5818,
+    "nii": 117.42,
+    "overall": 65.9626,
+    "qib": 212.6475,
+    "retail": 15.7459,
+    "snii": 81.1008
+   },
+   "url": "https://www.sudeeppharma.com/wp-content/uploads/2025/11/Basis-of-Allotment-Advertisement.pdf"
+  },
+  "SWARABABYPRODUCTS": {
+   "closeDate": "2026-12-04",
+   "issuePrice": 111.0,
+   "key": "SWARABABYPRODUCTS",
+   "listedOn": "2026-12-09",
+   "lot": 135,
+   "name": "Swara Baby Products Limited",
+   "ratios": {
+    "Retail": "1 : 1",
+    "bNII": "1 : 1",
+    "sNII": "1 : 1"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 631.81,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 0.4274,
+    "nii": 0.42,
+    "overall": 1.0108,
+    "qib": 3.5745,
+    "retail": 0.3719,
+    "snii": 0.3916
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11976/BasisOfAllotment.pdf"
   }
  }
 }

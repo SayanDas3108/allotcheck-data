@@ -1,73 +1,73 @@
 {
  "run": {
-  "started": "2026-12-16T14:15:47Z",
-  "finished": "2026-12-16T14:17:39Z",
+  "started": "2026-12-16T14:20:39Z",
+  "finished": "2026-12-16T14:23:04Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-16T14:15:47Z",
+   "at": "2026-12-16T14:20:39Z",
    "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-16T14:16:08Z",
+   "at": "2026-12-16T14:21:03Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-16T14:16:08Z",
+   "at": "2026-12-16T14:21:03Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-16T14:16:09Z",
+   "at": "2026-12-16T14:21:03Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-16T14:16:29Z",
+   "at": "2026-12-16T14:21:24Z",
    "note": "5 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-16T14:17:36Z",
-   "note": "18 IPOs with a GMP, 0 with an unlisted price (unofficial); gmpwatch: no list"
+   "at": "2026-12-16T14:23:02Z",
+   "note": "23 IPOs with a GMP, 2 with an unlisted price (unofficial)"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-16T14:17:39Z",
+   "at": "2026-12-16T14:23:04Z",
    "note": "4 IPOs on the page, 14 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-16T14:17:39Z",
+   "at": "2026-12-16T14:23:04Z",
    "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-16T14:17:39Z",
+   "at": "2026-12-16T14:23:04Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-16T14:17:39Z",
+   "at": "2026-12-16T14:23:04Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-16T14:17:39Z",
+   "at": "2026-12-16T14:23:04Z",
    "note": "20 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-16T14:17:39Z",
+   "at": "2026-12-16T14:23:04Z",
    "note": "21 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-16T14:17:39Z",
+   "at": "2026-12-16T14:23:04Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -79,7 +79,7 @@
   "RHP read: Jio Platforms Limited",
   "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
- "generated": "2026-12-16T14:17:39Z",
+ "generated": "2026-12-16T14:23:04Z",
  "counts": {
   "ipos": 30,
   "listings": 1,

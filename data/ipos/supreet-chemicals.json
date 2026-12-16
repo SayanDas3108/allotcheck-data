@@ -1,0 +1,162 @@
+{
+  "slug": "supreet-chemicals",
+  "name": "Supreet Chemicals Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "IIFL Capital Services Limited"
+  ],
+  "exchanges": [],
+  "faceValue": 2.0,
+  "issue": {
+    "freshCr": 400.0,
+    "ofsCr": 0.0,
+    "totalCr": 400.0,
+    "anchorShares": null,
+    "totalShares": null,
+    "mandateEnd": "17:00"
+  },
+  "applications": null,
+  "boaSubscription": null,
+  "openDate": "2026-12-22",
+  "closeDate": "2026-12-24",
+  "rhpDate": "2026-12-16",
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2026-12-04",
+        "price": 142.0,
+        "type": "primary",
+        "nature": null,
+        "page": 123
+      }
+    ],
+    "waca": {
+      "primary": 142.0,
+      "secondary": null,
+      "all": null
+    },
+    "wacaPage": 124
+  },
+  "analysts": [],
+  "company": {
+    "address": "Plot No. A1/5401 and 5402, Fourth Phase, G.I.D.C., Pardi, Vapi, Gujarat – 396 195, India",
+    "phone": "+91 2602422624",
+    "email": "cs@supreetgroup.com",
+    "website": "https://www.supreetchemicals.com"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "supreetchemicals.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
+  },
+  "reservation": null,
+  "strengths": [],
+  "risks": [],
+  "objects": [
+    {
+      "text": "Financing the capital expenditure requirements of our Company towards Manufacturing Facility 4 (“Proposed Greenfield Project”)",
+      "amountCr": 272.5
+    },
+    {
+      "text": "Repayment or prepayment, in full or in part, of all or a portion of certain outstanding borrowings availed by our Company",
+      "amountCr": 65.0
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 106.26,
+        "pat": 25.25,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 289.68
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 407.29,
+        "pat": 58.22,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 386.7
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 362.55,
+        "pat": 51.92,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 401.41
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 239.76,
+        "pat": 25.59,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 161.79
+      }
+    ]
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797404225618.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/supreet-chemicals-limited-rhp_106294.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797404225618.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-16T11:27:19Z",
+    "checks": {
+      "financials": null,
+      "objects": null,
+      "issue": null,
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "prefillVersion": 6,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation",
+      "issue"
+    ],
+    "absent": [],
+    "failedSince": null
+  },
+  "notes": null,
+  "updated": "2026-12-16T11:29:57Z"
+}

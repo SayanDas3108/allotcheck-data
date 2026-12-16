@@ -1,0 +1,227 @@
+{
+  "slug": "krishna-buildspace",
+  "name": "Krishna Buildspace Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "Mefcom Capital Markets Limited"
+  ],
+  "exchanges": [],
+  "faceValue": 10.0,
+  "issue": {
+    "freshCr": null,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null,
+    "mandateEnd": "17:00"
+  },
+  "applications": null,
+  "boaSubscription": null,
+  "openDate": "2026-12-22",
+  "closeDate": "2026-12-24",
+  "rhpDate": "2026-12-16",
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2025-11-20",
+        "price": 81.0,
+        "type": "primary",
+        "nature": null,
+        "page": 171
+      },
+      {
+        "date": "2026-12-16",
+        "price": 15.59,
+        "type": "promoter",
+        "nature": "Promoters' average cost",
+        "page": 139
+      },
+      {
+        "date": "2026-12-16",
+        "price": 15.87,
+        "type": "promoter",
+        "nature": "Promoters' average cost",
+        "page": 139
+      }
+    ],
+    "waca": {
+      "primary": 81.0,
+      "secondary": null,
+      "all": null
+    },
+    "wacaPage": 172
+  },
+  "analysts": [],
+  "company": {
+    "address": "510-Zion Prime, Thaltej Shilaj Road, Before Shilaj Railway Crossing, Thaltej, Ahmedabad - 380059, Gujarat, India.",
+    "phone": "+91 79 3518 8376",
+    "email": "cs@krishna.build",
+    "website": "https://www.krishna.build"
+  },
+  "registrarContact": {
+    "phone": "+91 81081 14949",
+    "email": "krishnabuildspace@in.mpms.mufg.com",
+    "website": null
+  },
+  "reservation": null,
+  "strengths": [
+    {
+      "title": "Established track record with strong in-house capabilities",
+      "detail": "With over 27 years of operational experience, we have established a track record of successfully executing a diverse mix of construction projects."
+    },
+    {
+      "title": "Diversified Order Book and strengthened pre-qualification credentials",
+      "detail": null
+    },
+    {
+      "title": "Strong financial performance and healthy balance sheet",
+      "detail": "Our business growth over the six months period ended September 30, 2026 and during the last three Fiscals has contributed significantly to our financial strength."
+    },
+    {
+      "title": "Financial KPIs",
+      "detail": null
+    },
+    {
+      "title": "Operational KPIs",
+      "detail": null
+    },
+    {
+      "title": "Notes",
+      "detail": null
+    }
+  ],
+  "risks": [
+    {
+      "title": "Majority of our projects have been awarded through competitive bidding process. Failure to complete our projects…",
+      "detail": null
+    },
+    {
+      "title": "Our business is primarily dependent on tenders from public sector undertakings (“PSUs”), which account for…",
+      "detail": "We derive a substantial portion of our business from contracts awarded by PSUs."
+    },
+    {
+      "title": "We are subject to proceedings initiated by the State of Gujarat, through its Road & Building divisions at Navsari in…",
+      "detail": null
+    },
+    {
+      "title": "We have experienced negative net cash flow from operating and investing activities in the past years",
+      "detail": null
+    },
+    {
+      "title": "We have not yet placed orders in relation to the capital expenditure to be incurred which we intend to fund through…",
+      "detail": "Our Company is planning to undertake capital expenditure requirements of our Company towards purchase of equipment."
+    },
+    {
+      "title": "There are outstanding legal proceedings involving our Company and Promoters. Any adverse decision in such proceedings…",
+      "detail": "There are outstanding legal proceedings involving our Company and Promoters."
+    }
+  ],
+  "objects": [
+    {
+      "text": "Funding working capital requirements of our Company",
+      "amountCr": 80.0
+    },
+    {
+      "text": "Funding capital expenditure requirements towards purchase of equipment/machineries",
+      "amountCr": 5.17
+    },
+    {
+      "text": "General corporate purposes",
+      "amountCr": null
+    }
+  ],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": [
+      {
+        "label": "H1 FY27",
+        "end": null,
+        "revenue": 157.99,
+        "pat": 13.56,
+        "assets": 247.54,
+        "netWorth": 95.4,
+        "borrowings": 89.33
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 255.81,
+        "pat": 24.48,
+        "assets": 227.49,
+        "netWorth": 81.62,
+        "borrowings": 77.4
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 183.29,
+        "pat": 14.88,
+        "assets": 149.04,
+        "netWorth": 46.07,
+        "borrowings": 59.46
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 172.08,
+        "pat": 11.09,
+        "assets": 125.59,
+        "netWorth": 29.8,
+        "borrowings": 52.17
+      }
+    ]
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797404463504.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/krishna-buildspace-limited-rhp_106295.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797404463504.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-16T11:27:16Z",
+    "checks": {
+      "financials": null,
+      "objects": null,
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": "heading length 5",
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "prefillVersion": 6,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ],
+    "failedSince": "2026-12-16T11:27:16Z"
+  },
+  "notes": null,
+  "updated": "2026-12-16T11:29:57Z"
+}

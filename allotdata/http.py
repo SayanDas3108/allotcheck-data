@@ -44,6 +44,20 @@ class PoliteClient:
     def _cache_path(self, url: str) -> str:
         return os.path.join(self.cache_dir, hashlib.sha256(url.encode()).hexdigest()[:32])
 
+    def forget(self, host: str) -> int:
+        """Deletes every cached copy that came from [host]."""
+        n = 0
+        for f in os.listdir(self.cache_dir):
+            if not f.endswith(".json"):
+                continue
+            meta = os.path.join(self.cache_dir, f)
+            if urlparse(_read_json(meta).get("url") or "").hostname == host:
+                for p in (meta, meta[:-5]):
+                    if os.path.exists(p):
+                        os.remove(p)
+                n += 1
+        return n
+
     def _allowed(self, url: str) -> bool:
         p = urlparse(url)
         base = f"{p.scheme}://{p.netloc}"

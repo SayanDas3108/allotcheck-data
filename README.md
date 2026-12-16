@@ -9,6 +9,7 @@ each with its source, link and time; a test fails if one reaches an official fil
 | `/v1/ipos.json` | IPO master: dates, band, lot, full issue size (pre-anchor), registrar, lead managers, objects, financials, strengths/risks, reservation, fresh/OFS, shareholder quota, documents, official issue price, listings |
 | `/v1/history.json` | Listed IPOs: official issue price, BSE listing-day open/high/low, final subscription, with source links |
 | `/v1/gmp.json` | **Unofficial**: GMP by day per IPO and unlisted-share dealer quotes by day, from third-party sites (`allotdata/greymarket.py`). Never part of the official data, never used for sorting, odds or history. Off switch: `rules/rules.json` → `"features": {"greyMarket": false}` |
+| `rules.json` → `features.bseAutomation` | Switch for everything automated with BSE (missing = **on**). `false`: the phones stop reading BSE; this service reads no bhavcopy and no BSE page, empties `listings` / `listingDays` and its stored BSE figures. After switching back on, run `fetch.py --backfill 730` once. (Old versions stay in the git history.) |
 | `/status.json` | Last run: time, ok, each source's state, counts, needs-review count |
 
 The app's privacy policy is `public/privacy/index.html` (https://allotcheck-data.pages.dev/privacy), built from the app repo's `docs/PRIVACY.md` by `tools/privacy_page.py`; the fetcher never touches it.

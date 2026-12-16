@@ -740,7 +740,14 @@ def main():
         except Exception as e:  # noqa: BLE001 - log and carry on with the other steps
             failed = True
             run.log(f"{step.__name__} failed: {type(e).__name__}: {e}")
-    if not a.no_bse:
+    # Remote switch (rules/rules.json): off = this service reads nothing from BSE and keeps none of its data.
+    bse_on = store.feature("bseAutomation")
+    if not bse_on:
+        store.drop_bse()
+        run.pending.clear()
+        run.client.forget("www.bseindia.com")
+        run.source("bhavcopy", True, "switched off in rules.json: no BSE data read or published")
+    elif not a.no_bse:
         run.bse_pages(a.backfill)
     try:
         run.analyst_views()
@@ -756,18 +763,18 @@ def main():
         failed = True
         run.log(f"basis_of_allotment failed: {type(e).__name__}: {e}")
     try:
-        n = run.boa_listings()
+        n = run.boa_listings() if bse_on else 0
         run.source("history", True, f"{n} listings added from Basis of Allotment + BSE bhavcopy")
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"boa_listings failed: {type(e).__name__}: {e}")
     try:
-        n = run.current_listing_days()
+        n = run.current_listing_days() if bse_on else 0
         run.source("listing days", True, f"{n} listing days added from BSE bhavcopy")
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"current_listing_days failed: {type(e).__name__}: {e}")
-    if a.backfill:
+    if a.backfill and bse_on:
         try:
             run.sebi_backfill(a.backfill)
         except Exception as e:  # noqa: BLE001
@@ -781,7 +788,8 @@ def main():
         failed = True
         run.log(f"odds failed: {type(e).__name__}: {e}")
     try:
-        run.listings()
+        if bse_on:
+            run.listings()
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"listings failed: {type(e).__name__}: {e}")

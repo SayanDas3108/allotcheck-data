@@ -3,7 +3,8 @@
   "verified": "2026-12-12",
   "note": "Investor rules shown in the AllotCheck \"Before you apply\" card. Each value is copied from the official document linked with it and checked on the 'verified' date. Change a value only together with its source.",
   "features": {
-    "greyMarket": true
+    "greyMarket": true,
+    "bseAutomation": true
   },
   "rules": {
     "retailMaxInr": {

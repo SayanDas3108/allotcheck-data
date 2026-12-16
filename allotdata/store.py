@@ -85,8 +85,9 @@ def _https(v, field):
     return v
 
 
-# Remote switches for the app. A switch that is missing counts as off.
-FEATURES = ("greyMarket",)
+# Remote switches for the app and for this service, with what a missing one counts as.
+# greyMarket: unofficial figures. bseAutomation: automated reads of BSE by the phones AND BSE data on this service.
+FEATURES = {"greyMarket": False, "bseAutomation": True}
 RULE_HOSTS = ("www.sebi.gov.in", "www.npci.org.in", "www.bseindia.com", "www.nseindia.com", "www.incometaxindia.gov.in")
 
 
@@ -110,7 +111,7 @@ def validate_rules(doc: dict) -> dict:
     feats = doc.get("features") or {}
     if any(k not in FEATURES or not isinstance(v, bool) for k, v in feats.items()):
         raise Invalid("rules.features: only known switches, true or false")
-    return {"schema": 1, "verified": doc["verified"], "features": {k: feats.get(k, False) for k in FEATURES}, "rules": out}
+    return {"schema": 1, "verified": doc["verified"], "features": {k: feats.get(k, d) for k, d in FEATURES.items()}, "rules": out}
 
 
 def validate(rec: dict) -> dict:
@@ -527,12 +528,31 @@ class Store:
             json.dump({"listingDays": out}, f, ensure_ascii=False, indent=1)
         return len(out)
 
+    def feature(self, name: str) -> bool:
+        """A switch from rules/rules.json (its default when there is no rules file)."""
+        p = os.path.join(self.root, "rules", "rules.json")
+        return validate_rules(_load(p))["features"][name] if os.path.exists(p) else FEATURES[name]
+
+    def drop_bse(self) -> None:
+        """bseAutomation is off: no BSE figure stays in the data folder (listing days, listings, issue-page details).
+        `fetch.py --backfill 730` reads them again after the switch is back on."""
+        if self.listing_days():
+            self.save_listing_days([])
+        if self.listings():
+            self.save_listings([])
+        for rec in self.all():
+            if rec.get("bse"):
+                rec["bse"] = None
+                self.save(rec)
+
     def build(self, status: dict | None = None) -> dict:
         """Writes public/v1/ipos.json, public/v1/history.json and public/status.json. Each section of a record is
         included only if its check passes (checks.py); failing sections are left out, never guessed."""
         from . import checks as _checks
 
-        pub = [r for r in self.all() if r.get("rhpUrl") or r.get("prospectusUrl") or r.get("bse")]
+        bse = self.feature("bseAutomation")
+        pub = [r if bse else {**r, "bse": None} for r in self.all()]
+        pub = [r for r in pub if r.get("rhpUrl") or r.get("prospectusUrl") or r.get("bse")]
         out_ipos = []
         for r in pub:
             r = validate(r)
@@ -561,14 +581,15 @@ class Store:
                     shutil.copy(src, os.path.join(self.public_dir, item["logo"]))
                 else:
                     item["logo"] = None
+        listings, listing_days = (self.listings(), self.listing_days()) if bse else ([], [])
         doc = {
             "schema": SCHEMA,
             "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "notice": "Public IPO data compiled from offer documents. Not investment advice.",
             "ipos": out_ipos,
-            "listings": [{k: v for k, v in r.items() if k != "sources"} for r in self.listings()],
+            "listings": [{k: v for k, v in r.items() if k != "sources"} for r in listings],
             # Listing day for every past IPO we could match in BSE's bhavcopy (with their source links).
-            "listingDays": self.listing_days(),
+            "listingDays": listing_days,
         }
         src_rules = os.path.join(self.root, "rules", "rules.json")
         if os.path.exists(src_rules):
@@ -582,7 +603,7 @@ class Store:
                 with open(os.path.join(self.root, "adapters", name), "rb") as fi, open(os.path.join(v1, name), "wb") as fo:
                     fo.write(fi.read())
         with open(os.path.join(v1, "history.json"), "w", encoding="utf-8") as f:
-            json.dump({"schema": SCHEMA, "generated": doc["generated"], "listings": self.listings(), "listingDays": doc["listingDays"]}, f, ensure_ascii=False, separators=(",", ":"))
+            json.dump({"schema": SCHEMA, "generated": doc["generated"], "listings": listings, "listingDays": doc["listingDays"]}, f, ensure_ascii=False, separators=(",", ":"))
         st = dict(status or self.read_status())
         st["generated"] = doc["generated"]
         st["counts"] = {"ipos": len(out_ipos), "listings": len(doc["listings"]), "needsReview": len(self.review_items())}

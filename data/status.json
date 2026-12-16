@@ -1,58 +1,63 @@
 {
  "run": {
-  "started": "2026-12-16T02:26:38Z",
-  "finished": "2026-12-16T02:27:23Z",
+  "started": "2026-12-16T06:06:41Z",
+  "finished": "2026-12-16T06:09:28Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-16T02:26:38Z",
+   "at": "2026-12-16T06:06:47Z",
    "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-16T02:27:00Z",
+   "at": "2026-12-16T06:07:13Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-16T02:27:00Z",
+   "at": "2026-12-16T06:07:17Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-16T02:27:01Z",
+   "at": "2026-12-16T06:07:18Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-16T02:27:23Z",
-   "note": "1 views for open and upcoming IPOs"
+   "at": "2026-12-16T06:07:51Z",
+   "note": "2 views for open and upcoming IPOs"
+  },
+  "greyMarket": {
+   "ok": true,
+   "at": "2026-12-16T06:09:27Z",
+   "note": "23 IPOs with a GMP, 2 with an unlisted price (unofficial)"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-16T02:27:23Z",
+   "at": "2026-12-16T06:09:27Z",
    "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-16T02:27:23Z",
+   "at": "2026-12-16T06:09:28Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-16T02:27:23Z",
+   "at": "2026-12-16T06:09:28Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-16T02:27:23Z",
+   "at": "2026-12-16T06:09:28Z",
    "note": "2 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-16T02:27:23Z",
+   "at": "2026-12-16T06:09:28Z",
    "note": "0 listings added, 0 waiting"
   }
  },

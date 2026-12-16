@@ -1,13 +1,15 @@
 """Final subscription of already listed IPOs, from each one's Basis of Allotment.
 
 For every published listing day without an archived subscription: the registrar's document (MUFG, only numbers its page
-has listed), else the company's own website as printed on its Prospectus. A scanned advert is read with Tesseract. What
+has listed), else the company's own website as printed on its Prospectus (or the PDF that site links on another host,
+e.g. its CDN). A scanned advert is read with Tesseract. What
 was tried and why it failed is kept in data/boa_history.json, so a site is searched at most MAX_TRIES times, RETRY_DAYS
 apart. Accepted only when the document names the company and the issue price, every "times" figure equals shares applied
 ÷ shares reserved, and the table adds up."""
 import json
 import os
 from datetime import date
+from urllib.parse import urlparse
 
 from . import boa, company, mufg, odds
 from .http import Blocked
@@ -52,6 +54,17 @@ def due_registrar(st, day, today):
     return st.get("mufgOn") != today and (not st.get("mufgOn") or _age(day["listedOn"], today) <= FRESH_DAYS)
 
 
+_NEVER = ("nseindia.com", "nseindia.in", "bseindia.com")      # NSE: no automated reads; BSE refuses servers
+
+
+def linked(urls):
+    """PDFs a company's page links on another host, without the exchanges' own."""
+    def ok(u):
+        host = (urlparse(u).hostname or "").lower()
+        return host and urlparse(u).path.lower().endswith(".pdf") and not any(host == h or host.endswith("." + h) for h in _NEVER)
+    return [u for u in dict.fromkeys(urls) if ok(u)][:2]
+
+
 def read(pdf, day, pages, ocr=boa.ocr):
     """(archive row without its source, reason). Exactly one of the two is None."""
     text = "\n".join(pages(pdf))
@@ -86,7 +99,10 @@ def collect(client, days, entries, state, ids, today, pages, website, log=print,
                 try:
                     pdf = client.get(url, ttl=365 * 86400, binary=True)
                 except Blocked:
-                    raise
+                    if label == "MUFG":
+                        raise
+                    st["why"] = f"{label}: the document was refused"
+                    continue
                 except Exception as e:  # noqa: BLE001 - 404: not published yet
                     code = getattr(getattr(e, "response", None), "status_code", None)
                     st["why"] = f"{label}: " + (f"HTTP {code}" if code else type(e).__name__)
@@ -131,9 +147,11 @@ def collect(client, days, entries, state, ids, today, pages, website, log=print,
             found = company.find_boa(client, site, company.domain_of(site), log, elsewhere)
             if not found:
                 st["why"] = "company: no Basis of Allotment link found"
-            take(found, "the company's website", "company")
+            if not take(found, "the company's website", "company") and elsewhere:
+                # The company's own page links its document on another host (owner, 16 Dec 2026): that one file only.
+                take(linked(elsewhere), "linked from the company's website", "company")
         except Blocked as e:
             st["why"] = f"company: refused ({e})"[:160]
         if elsewhere:
-            st["elsewhere"] = sorted(set(elsewhere))[:3]       # on another host: noted, never opened
+            st["elsewhere"] = sorted(set(elsewhere))[:3]
     return added

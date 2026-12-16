@@ -87,7 +87,7 @@ def _sitemap(client, home, domain):
 
 def find_boa(client, website, domain, log=print, elsewhere=None, render=None):
     """URLs of Basis-of-Allotment documents on the company's site (most likely first). Blocked propagates.
-    [elsewhere] collects Basis-of-Allotment links that lead to another host: never fetched, only counted.
+    [elsewhere] collects Basis-of-Allotment links that lead to another host: never fetched here.
     [render] (url -> html) is used for pages that arrive without any link (sites drawn by JavaScript)."""
     home = website if website.startswith("http") else "https://" + website
     found, seen, queue, pages = [], set(), [], 0

@@ -115,6 +115,21 @@ class History(unittest.TestCase):
         self.assertIn("refused", state["MATANGIRUBBER"]["why"])
         self.assertEqual({}, entries)
 
+    def test_the_document_a_company_links_on_its_cdn(self):
+        cdn = "https://abc.cloudfront.net/uploads/BasisOfAllotment.pdf"
+        off = ["https://nsearchives.nseindia.com/boa.pdf", "https://www.bseindia.com/boa.pdf", "https://abc.cloudfront.net/boa", cdn, cdn]
+        self.assertEqual([cdn], boahistory.linked(off))
+
+        def find(client, site, domain, log, elsewhere=None, render=None):
+            elsewhere += off
+            return []
+        c, entries, state = Client({cdn: MATANGI}), {}, {}
+        with mock.patch.object(company, "find_boa", side_effect=find):
+            added = boahistory.collect(c, [DAY], entries, state, {}, "2026-12-16", lambda p: [p], lambda d: "https://matangirubber.com",
+                                       lambda m: None, ocr=lambda p: None)
+        self.assertEqual(([cdn], 1), (c.asked, added["company"]))
+        self.assertEqual("Basis of Allotment (registrar to the issue), linked from the company's website", entries["MATANGIRUBBER"]["source"])
+
     def test_domain(self):
         self.assertEqual("example.co.in", company.domain_of("https://www.Example.co.in/ipo"))
         self.assertEqual("example.com", company.domain_of("www.example.com"))
@@ -126,6 +141,14 @@ class Checks(unittest.TestCase):
         self.assertFalse(boa.price_matches(ENCUBE, 57))
         self.assertTrue(boa.price_matches("at a price of 2419 per Equity Share", 419, scanned=True))
         self.assertFalse(boa.price_matches("at a price of 2419 per Equity Share", 419))
+
+    def test_three_applications_or_a_footnote(self):
+        """BMW Ventures' advert: "Qualified Institutional Bidders 3 7,07,133 2,34,000 3.02"; others print "Bidders 1 (...)"."""
+        head = "details of the applications received in the Issue (before technical rejections) are:\n"
+        tail = "\nTotal\n15\n9,00,000\n4,00,000\n2.25\n"
+        for first, want in (("3 \n7,07,133 \n2,34,000 \n3.02", (3, 707133, 234000)), ("1 \n12\n7,07,133 \n2,34,000 \n3.02", (12, 707133, 234000))):
+            row = boa.parse_received(head + "A. Qualified Institutional Bidders \n" + first + tail)[0]
+            self.assertEqual(want, (row["applied"], row["sharesApplied"], row["reserved"]))
 
     def test_headline_must_fit_the_table(self):
         self.assertIsNotNone(boa.subscription(MATANGI))

@@ -37,7 +37,8 @@ Hosts fetched: `www.sebi.gov.in`, `www.canmoney.in`, `kcsecurities.com`, `www.su
 domain from its SEBI-filed cover (only that domain, robots.txt obeyed). Approved but refused from servers, so unused:
 `nsearchives.nseindia.com` (NSE archive: HTTP/2 protocol error / timeout to GitHub and to a PC). Registrar sites
 (KFintech `ipo.kfintech.com` behind a bot-defence script, Bigshare: HTTP 403) are not used. Cameo, Skyline and Maashitla publish a Basis of Allotment for a few
-SME issues only (checked 16 Dec 2026). A document a company links on another host is noted, not opened.
+SME issues only (checked 16 Dec 2026). A document that a company's own page links on another host (its CDN) is opened, only that file; never one on NSE's or BSE's
+hosts.
 
 Rules: polite client (honest User-Agent, robots.txt, ≥ 3 s between requests to a host, disk cache), official sources
 only (except `gmp.json`), no private APIs, no getting round bot protection, never a guessed number.

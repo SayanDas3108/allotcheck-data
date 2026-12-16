@@ -20,7 +20,8 @@ _LABELS = [
 _BIG = re.compile(r"(?:above|more\s+than)\s*[`₹]?\s*(?:1\.00\s*million|10(?:\.00)?\s*lakhs?|1,000,000|10,00,000)(?!\s*(?:and\s+)?(?:up\s*)?to)", re.I)
 _SMALL = re.compile(r"(?:0\.20\s*million|2(?:\.00)?\s*lakhs?|200,000|2,00,000)(?:/-)?\s*(?:and\s+)?(?:up\s*)?to\b", re.I)
 # "`10 lakhs", "₹0.20 million", "`200,000/-" in a label, and a footnote digit right after it ("... Bidders 1").
-_AMOUNT = re.compile(r"[`₹]?\s*\d+(?:\.\d+)?\s*(?:lakhs?|million|crores?)\b|[`₹]\s*[\d,]+/-|\A\s*(?:Bidders|Investors)\s+\d(?=\s*[\n(])", re.I)
+_AMOUNT = re.compile(r"[`₹]?\s*\d+(?:\.\d+)?\s*(?:lakhs?|million|crores?)\b|[`₹]\s*[\d,]+/-", re.I)
+_FOOTNOTE = re.compile(r"\A(\s*(?:Bidders|Investors)\s+)\d(?=\s*[\n(])", re.I)
 _RATIO = re.compile(r"(?<![\d.,])(\d{1,7})\s*:\s*(\d{1,9})(?![\d.])")
 
 
@@ -55,6 +56,13 @@ def _nii_kind(window):
     return None
 
 
+def _fits(window):
+    """Shares applied ÷ reserved gives the printed "times" when [window]'s numbers are read in the usual order."""
+    nums, t = NUM.findall(window), re.search(r"(?<![\d,])(\d+\.\d+)(?!\d)", window)
+    return len(nums) > 2 and bool(t) and _int(nums[2]) > 0 and \
+        _consistent({"sharesApplied": _int(nums[1]), "reserved": _int(nums[2]), "times": float(t.group(1))})
+
+
 def parse_received(text):
     """Rows {category, applied} from the summary table (applications received, before rejections)."""
     block = _summary_block(text)
@@ -69,7 +77,10 @@ def parse_received(text):
     for i, (start, end, cat) in enumerate(hits):
         nxt = hits[i + 1][0] if i + 1 < len(hits) else len(block)
         window = block[end:nxt]
-        nums = NUM.findall(_AMOUNT.sub(" ", window))     # drop "`10 lakhs" / "₹0.20 million" from the label
+        plain = _AMOUNT.sub(" ", window)      # drop "`10 lakhs" / "₹0.20 million" from the label
+        # "Bidders 1" is a footnote mark or the first number (three QIB applications): the reading whose "times" fits.
+        both = [_FOOTNOTE.sub(r"\1", plain), plain]
+        nums = NUM.findall(both[0] if _fits(both[0]) or not _fits(both[1]) else both[1])
         if len(nums) < 2:
             continue
         if cat == "NII":

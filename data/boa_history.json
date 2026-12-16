@@ -142,7 +142,8 @@
   "site": "https://www.ayefin.com",
   "siteOn": "2026-12-16",
   "siteTries": 1,
-  "why": "company: no Basis of Allotment link found"
+  "url": "https://dlryl1dmmgapd.cloudfront.net/footer/BasisOfAllotment.pdf",
+  "why": null
  },
  "BELRISEINDUSTRIES": {
   "name": "Belrise Industries Limited",
@@ -184,12 +185,13 @@
   "elsewhere": [
    "https://d28031d6ci9he.cloudfront.net/uploads/2025/09/BasisOfAllotment-BMW.pdf"
   ],
-  "found": "http://www.bmwventures.com/wp-content/uploads/2026/07/SH-13-Form_new.pdf",
+  "found": "https://d28031d6ci9he.cloudfront.net/uploads/2025/09/BasisOfAllotment-BMW.pdf",
   "name": "BMW Ventures Limited",
   "site": "https://www.bmwventures.com",
   "siteOn": "2026-12-16",
   "siteTries": 1,
-  "why": "company: the document does not name the company"
+  "url": "https://d28031d6ci9he.cloudfront.net/uploads/2025/09/BasisOfAllotment-BMW.pdf",
+  "why": null
  },
  "BRIGADEHOTELVENTURES": {
   "name": "Brigade Hotel Ventures Limited",
@@ -408,7 +410,8 @@
   "site": "https://gspcrop.in",
   "siteOn": "2026-12-16",
   "siteTries": 1,
-  "why": "company: no Basis of Allotment link found"
+  "url": "https://cdn.prod.website-files.com/64a41d7fe20bb4386d083958/69c14b43377500e25c6f022a_BasisOfAllotment-GSP.pdf",
+  "why": null
  },
  "HDFIREPROTECT": {
   "name": "HD Fire Protect Limited",
@@ -822,7 +825,8 @@
   "site": "https://theleela.com",
   "siteOn": "2026-12-16",
   "siteTries": 1,
-  "why": "company: no Basis of Allotment link found"
+  "url": "https://theleelaassets.com/static/2025-05/schloss-basis-of-allotment-final.pdf",
+  "why": null
  },
  "SENORESPHARMACEUTICALS": {
   "name": "Senores Pharmaceuticals Limited",

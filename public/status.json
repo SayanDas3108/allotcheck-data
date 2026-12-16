@@ -1,81 +1,77 @@
 {
  "run": {
-  "started": "2026-12-16T11:25:16Z",
-  "finished": "2026-12-16T11:29:57Z",
+  "started": "2026-12-16T13:44:04Z",
+  "finished": "2026-12-16T13:46:28Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-16T11:25:27Z",
-   "note": "25 filings read, 2 new IPOs"
+   "at": "2026-12-16T13:44:04Z",
+   "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-16T11:27:37Z",
+   "at": "2026-12-16T13:44:28Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-16T11:27:40Z",
+   "at": "2026-12-16T13:44:28Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-16T11:27:41Z",
+   "at": "2026-12-16T13:44:28Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-16T11:28:18Z",
+   "at": "2026-12-16T13:44:48Z",
    "note": "5 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-16T11:29:55Z",
+   "at": "2026-12-16T13:46:25Z",
    "note": "23 IPOs with a GMP, 2 with an unlisted price (unofficial)"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-16T11:29:57Z",
-   "note": "6 IPOs on the page, 14 known"
+   "at": "2026-12-16T13:46:28Z",
+   "note": "4 IPOs on the page, 14 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-16T11:29:57Z",
+   "at": "2026-12-16T13:46:28Z",
    "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-16T11:29:57Z",
+   "at": "2026-12-16T13:46:28Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-16T11:29:57Z",
+   "at": "2026-12-16T13:46:28Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-16T11:29:57Z",
-   "note": "16 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
+   "at": "2026-12-16T13:46:28Z",
+   "note": "20 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-16T11:29:57Z",
-   "note": "17 past issues with official allotment data"
+   "at": "2026-12-16T13:46:28Z",
+   "note": "21 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-16T11:29:57Z",
+   "at": "2026-12-16T13:46:28Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
-  "Dates read from the RHP cover: Krishna Buildspace Limited 2026-12-22 – 2026-12-24",
-  "Dates read from the RHP cover: Supreet Chemicals Limited 2026-12-22 – 2026-12-24",
-  "RHP read: Krishna Buildspace Limited",
-  "RHP read: Supreet Chemicals Limited",
   "UJIN PHARMA LIMITED: not saved (objects[2].amountCr: out of range)",
   "RHP read: Hotel Polo Towers Limited",
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
@@ -83,7 +79,7 @@
   "RHP read: Jio Platforms Limited",
   "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
- "generated": "2026-12-16T11:29:57Z",
+ "generated": "2026-12-16T13:46:28Z",
  "counts": {
   "ipos": 30,
   "listings": 1,

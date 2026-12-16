@@ -53,7 +53,17 @@
     },
     "wacaPage": 175
   },
-  "analysts": [],
+  "analysts": [
+    {
+      "source": "sushil",
+      "name": "Sushil Finance",
+      "raNo": "INH000000867",
+      "verdict": "SUBSCRIBE",
+      "original": "SUBSCRIBE",
+      "date": "2026-12-16",
+      "url": "https://www.sushilfinance.com/blogs/IPO-Note/Sillverton-Industries-Limited-IPO"
+    }
+  ],
   "company": {
     "address": "9th KM, Bhopa Road, Muzaffarnagar-251001, Uttar Pradesh, India.",
     "phone": "+91-9762401790",
@@ -216,5 +226,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-16T06:09:27Z"
+  "updated": "2026-12-16T07:04:40Z"
 }

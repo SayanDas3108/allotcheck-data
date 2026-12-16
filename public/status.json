@@ -1,58 +1,58 @@
 {
  "run": {
-  "started": "2026-12-16T00:41:43Z",
-  "finished": "2026-12-16T01:45:19Z",
+  "started": "2026-12-16T02:26:38Z",
+  "finished": "2026-12-16T02:27:23Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-16T00:41:49Z",
+   "at": "2026-12-16T02:26:38Z",
    "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-16T00:42:11Z",
+   "at": "2026-12-16T02:27:00Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-16T00:42:14Z",
+   "at": "2026-12-16T02:27:00Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "bse": {
    "ok": false,
-   "at": "2026-12-16T00:42:15Z",
+   "at": "2026-12-16T02:27:01Z",
    "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-16T00:42:52Z",
+   "at": "2026-12-16T02:27:23Z",
    "note": "1 views for open and upcoming IPOs"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-16T01:45:19Z",
-   "note": "0 documents read, 11 company sites searched"
+   "at": "2026-12-16T02:27:23Z",
+   "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-16T01:45:19Z",
+   "at": "2026-12-16T02:27:23Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-16T01:45:19Z",
+   "at": "2026-12-16T02:27:23Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-16T01:45:19Z",
+   "at": "2026-12-16T02:27:23Z",
    "note": "2 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-16T01:45:19Z",
+   "at": "2026-12-16T02:27:23Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -62,11 +62,9 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
-  "BSE refused the browser: HTTP 403 from www.bseindia.com",
-  "company site unreadable (swarababy.com): ConnectTimeout",
-  "company site unreadable (tmc-india.com): ConnectionError"
+  "BSE refused the browser: HTTP 403 from www.bseindia.com"
  ],
- "generated": "2026-12-16T01:45:19Z",
+ "generated": "2026-12-16T02:27:23Z",
  "counts": {
   "ipos": 28,
   "listings": 1,

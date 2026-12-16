@@ -85,6 +85,8 @@ def _https(v, field):
     return v
 
 
+# Remote switches for the app. A switch that is missing counts as off.
+FEATURES = ("greyMarket",)
 RULE_HOSTS = ("www.sebi.gov.in", "www.npci.org.in", "www.bseindia.com", "www.nseindia.com", "www.incometaxindia.gov.in")
 
 
@@ -105,7 +107,10 @@ def validate_rules(doc: dict) -> dict:
         if v is not None and (not isinstance(v, (int, float)) or v <= 0):
             raise Invalid(f"rules.{k}: value must be a positive number")
         out[k] = {"value": v, "text": r["text"], "source": r["source"], "url": url}
-    return {"schema": 1, "verified": doc["verified"], "rules": out}
+    feats = doc.get("features") or {}
+    if any(k not in FEATURES or not isinstance(v, bool) for k, v in feats.items()):
+        raise Invalid("rules.features: only known switches, true or false")
+    return {"schema": 1, "verified": doc["verified"], "features": {k: feats.get(k, False) for k in FEATURES}, "rules": out}
 
 
 def validate(rec: dict) -> dict:

@@ -1,13 +1,14 @@
 # allotcheck-data
 
 Public IPO data for the AllotCheck Android app, built automatically by GitHub Actions. **No personal data**: no PANs,
-no users, no devices, no analytics. No GMP (grey market premium) anywhere; a test fails if a GMP field reaches the JSON.
-Not investment advice.
+no users, no devices, no analytics. Not investment advice. Unofficial grey-market figures live only in `/v1/gmp.json`,
+each with its source, link and time; a test fails if one reaches an official file.
 
 | URL | What |
 |---|---|
 | `/v1/ipos.json` | IPO master: dates, band, lot, full issue size (pre-anchor), registrar, lead managers, objects, financials, strengths/risks, reservation, fresh/OFS, shareholder quota, documents, official issue price, listings |
 | `/v1/history.json` | Listed IPOs: official issue price, BSE listing-day open/high/low, final subscription, with source links |
+| `/v1/gmp.json` | **Unofficial**: GMP by day per IPO and unlisted-share dealer quotes by day, from third-party sites (`allotdata/greymarket.py`). Never part of the official data, never used for sorting, odds or history. Off switch: `rules/rules.json` → `"features": {"greyMarket": false}` |
 | `/status.json` | Last run: time, ok, each source's state, counts, needs-review count |
 
 The app's privacy policy is `public/privacy/index.html` (https://allotcheck-data.pages.dev/privacy), built from the app repo's `docs/PRIVACY.md` by `tools/privacy_page.py`; the fetcher never touches it.
@@ -26,16 +27,17 @@ tries Cloudflare → GitHub Pages → its own cache.
 | 4 | BSE bhavcopy (public CSV download; works from GitHub) | Listing-day open/high/low → `history.json` (with the Basis of Allotment subscription and the Prospectus price) |
 | 3c | RHP "Basis for Offer Price" + promoters' average cost | `preIpo` (`allotdata/preipo.py`): primary issues, secondary transfers, WACA, promoters' cost, each with date, price, type and RHP page; only when price × shares matches the stated total |
 | 3d | SEBI-registered research analysts' own pages (`allotdata/analysts.py`: Canara Bank Securities INH000001253, KC Securities INH000001428, Sushil Finance INH000000867; numbers checked on SEBI's register 15 Dec 2026) | `analysts`: name, SEBI number, verdict word(s), date, link, for open and upcoming IPOs. No report text. A site that refuses us or whose terms forbid automated access is skipped |
+| 3e | Unofficial figures (`allotdata/greymarket.py`): GMPWatch (first), IPOGyani (only when GMPWatch has nothing) for GMP; Planify for unlisted-share dealer quotes. robots.txt allows the pages and no legal page of theirs forbids automated access or reuse (read 16 Dec 2026; read again before adding a source) | `gmp.json`. Skipped on refusal; no chart mixes two sources |
 | 4b | Backfill (`--backfill N`) | SEBI Final Offer Documents for the last N days (browser walk of the list) → Prospectus → company's Basis of Allotment → BSE bhavcopy. History rows only; every skipped IPO is logged with its reason in `data/backfill.json` |
 | 5 | Build | `checks.py` gates every section. One GitHub Issue (`needs-review`) per IPO lists the core sections (financials, objects of the issue, issue size) whose heading is in the document but whose content wasn't read; sections the document doesn't have yet (e.g. amounts still "[●]") open nothing. Closed automatically when fixed |
 
-Hosts fetched: `www.sebi.gov.in`, `www.canmoney.in`, `kcsecurities.com`, `www.sushilfinance.com` (analyst views), `www.bseindia.com` (pages refused; bhavcopy download only), and each company's own
+Hosts fetched: `www.sebi.gov.in`, `www.canmoney.in`, `kcsecurities.com`, `www.sushilfinance.com` (analyst views), `www.gmpwatch.in`, `ipogyani.com`, `www.planify.in` (unofficial figures), `www.bseindia.com` (pages refused; bhavcopy download only), and each company's own
 domain from its SEBI-filed cover (only that domain, robots.txt obeyed). Approved but refused from servers, so unused:
 `nsearchives.nseindia.com` (NSE archive: HTTP/2 protocol error / timeout to GitHub and to a PC). Registrar sites
 (KFintech `ipo.kfintech.com` behind a bot-defence script, MUFG Intime and Bigshare refuse non-browser clients) are not used.
 
 Rules: polite client (honest User-Agent, robots.txt, ≥ 3 s between requests to a host, disk cache), official sources
-only, no private APIs, no getting round bot protection, never a guessed number.
+only (except `gmp.json`), no private APIs, no getting round bot protection, never a guessed number.
 
 ## Workflows
 

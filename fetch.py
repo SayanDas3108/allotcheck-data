@@ -26,7 +26,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import analysts, bhav, boa, bse, checks, company, odds, preipo, quota, radar, rhp, sebi  # noqa: E402
+from allotdata import analysts, bhav, boa, bse, checks, company, greymarket, odds, preipo, quota, radar, rhp, sebi  # noqa: E402
 from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, PoliteClient  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
@@ -480,6 +480,24 @@ class Run:
                 self._save(rec)
         self.source("analystViews", len(read) > 0 or not notes, "; ".join([f"{n} views for open and upcoming IPOs"] + notes))
 
+    # ---------- 3c. unofficial figures (GMP, unlisted-share dealer quotes) -> their own file, nothing official reads it ----------
+    def grey_market(self):
+        out = os.path.join(HERE, "public", "v1", "gmp.json")
+        with open(os.path.join(HERE, "rules", "rules.json"), encoding="utf-8") as f:
+            on = store_mod.validate_rules(json.load(f))["features"]["greyMarket"]
+        prev = None
+        if os.path.exists(out):
+            with open(out, encoding="utf-8") as f:
+                prev = json.load(f)
+        if on:
+            doc, notes = greymarket.collect(self.client, prev, self.store.all(), now_iso()[:10], self.log, blocked=Blocked)
+        else:
+            doc, notes = greymarket.empty(), ["switched off in rules.json"]
+        with open(out, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+        self.source("greyMarket", bool(doc["ipos"]) or not on,
+                    "; ".join([f"{len(doc['ipos'])} IPOs with a GMP, {len(doc['unlisted'])} with an unlisted price (unofficial)"] + notes))
+
     # ---------- 4a. history from the Basis of Allotment + BSE bhavcopy (no BSE pages needed) ----------
     def _boa_listing(self, name, price, close, sub, sources):
         """A history row: issue price (Prospectus), final subscription (Basis of Allotment), listing day (BSE
@@ -728,6 +746,10 @@ def main():
         run.analyst_views()
     except Exception as e:  # noqa: BLE001 - never hold up the official data
         run.log(f"analyst_views failed: {type(e).__name__}: {e}")
+    try:
+        run.grey_market()
+    except Exception as e:  # noqa: BLE001 - never hold up the official data
+        run.log(f"grey_market failed: {type(e).__name__}: {e}")
     try:
         run.basis_of_allotment()
     except Exception as e:  # noqa: BLE001

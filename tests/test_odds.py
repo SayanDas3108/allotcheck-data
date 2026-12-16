@@ -17,6 +17,7 @@ class OddsTest(unittest.TestCase):
         e = odds.entry(REC)
         self.assertEqual(e["ratios"], {"Retail": "3 : 284"})
         self.assertEqual(e["times"]["snii"], 389.68)
+        self.assertEqual(e["applications"], {"Retail": 1})
         self.assertNotIn("employee", e["times"])
         self.assertEqual((e["sizeCr"], e["sizeFrom"]), (125.16, "boa"))       # Total reserved × issue price
         self.assertIsNone(odds.entry({"name": "X Ltd"}))
@@ -37,6 +38,8 @@ class OddsTest(unittest.TestCase):
             odds.publish(rows, out)
             doc = json.load(open(out, encoding="utf-8"))
             self.assertEqual(doc["schema"], 1)
+            self.assertEqual({"Basis of Allotment (company filing)"}, {e["source"] for e in doc["entries"]})
+            self.assertNotIn("http", json.dumps(doc))                                 # numbers only: no link to a copy
             self.assertIn("not a prediction", doc["notice"])
 
 

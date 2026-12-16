@@ -1,6 +1,13 @@
 {
  "entries": {
   "AASTHASPINTEX": {
+   "applications": {
+    "QIB": 22,
+    "Retail": 102559,
+    "Total": 113822,
+    "bNII": 4076,
+    "sNII": 7165
+   },
    "closeDate": "2026-07-01",
    "issuePrice": 136.0,
    "key": "AASTHASPINTEX",
@@ -23,6 +30,14 @@
    "url": "https://aasthaspintex.com/pdf/RHP/BasisOfAllotment-Aastha_Final.pdf"
   },
   "ANTHEMBIOSCIENCES": {
+   "applications": {
+    "Employee": 18850,
+    "QIB": 308,
+    "Retail": 3392165,
+    "Total": 3816400,
+    "bNII": 164032,
+    "sNII": 240985
+   },
    "closeDate": "2025-07-16",
    "issuePrice": 570.0,
    "key": "ANTHEMBIOSCIENCES",
@@ -68,6 +83,13 @@
    "url": "https://dlryl1dmmgapd.cloudfront.net/footer/BasisOfAllotment.pdf"
   },
   "BLUESTONEJEWELLERYANDLIFESTYLE": {
+   "applications": {
+    "QIB": 25,
+    "Retail": 106635,
+    "Total": 107979,
+    "bNII": 278,
+    "sNII": 1021
+   },
    "closeDate": "2025-08-13",
    "issuePrice": 517.0,
    "key": "BLUESTONEJEWELLERYANDLIFESTYLE",
@@ -75,6 +97,8 @@
    "name": "Bluestone Jewellery and Lifestyle Limited-IPO",
    "ratios": {},
    "segment": "MAINBOARD",
+   "sizeCr": 1540.65,
+   "sizeFrom": "boa",
    "source": "Basis of Allotment (registrar to the issue), the company's website",
    "times": {
     "bnii": 0.72,
@@ -87,6 +111,13 @@
    "url": "https://kinclimg3.bluestone.com/static/ir/rfd/BLUESTONE_JEWELLERY_BOA_.pdf"
   },
   "BMWVENTURES": {
+   "applications": {
+    "QIB": 3,
+    "Retail": 99251,
+    "Total": 101410,
+    "bNII": 187,
+    "sNII": 1969
+   },
    "closeDate": "2025-09-26",
    "issuePrice": 99.0,
    "key": "BMWVENTURES",
@@ -112,6 +143,14 @@
    "url": "https://d28031d6ci9he.cloudfront.net/uploads/2025/09/BasisOfAllotment-BMW.pdf"
   },
   "CRYSTALCROPPROTECTION": {
+   "applications": {
+    "Employee": 9345,
+    "QIB": 36,
+    "Retail": 864632,
+    "Total": 922579,
+    "bNII": 19643,
+    "sNII": 28906
+   },
    "closeDate": "2026-11-20",
    "issuePrice": 272.0,
    "key": "CRYSTALCROPPROTECTION",
@@ -156,6 +195,14 @@
    "url": "https://denta.co.in/wp-content/uploads/2025/09/BasisOfAllotment-Denta-1.pdf"
   },
   "ENCUBEETHICALS": {
+   "applications": {
+    "Employee": 21271,
+    "QIB": 377,
+    "Retail": 4752207,
+    "Total": 5282666,
+    "bNII": 213511,
+    "sNII": 295214
+   },
    "closeDate": "2026-12-07",
    "issuePrice": 657.0,
    "key": "ENCUBEETHICALS",
@@ -182,6 +229,13 @@
    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11977/BasisOfAllotment.pdf"
   },
   "FOODLINKFBHOLDINGS": {
+   "applications": {
+    "QIB": 6,
+    "Retail": 146331,
+    "Total": 149857,
+    "bNII": 788,
+    "sNII": 2720
+   },
    "closeDate": "2026-11-30",
    "issuePrice": 191.0,
    "key": "FOODLINKFBHOLDINGS",
@@ -207,6 +261,13 @@
    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11973/BasisOfAllotment.pdf"
   },
   "GAJAALTERNATIVEASSETMANAGEMENT": {
+   "applications": {
+    "QIB": 62,
+    "Retail": 1350141,
+    "Total": 1449249,
+    "bNII": 40940,
+    "sNII": 58086
+   },
    "closeDate": "2026-08-21",
    "issuePrice": 160.0,
    "key": "GAJAALTERNATIVEASSETMANAGEMENT",
@@ -232,6 +293,13 @@
    "url": "https://gajacapital.com/assets/pdf/gaja-basis-of-allotment_r1.pdf"
   },
   "GSPCROPSCIENCE": {
+   "applications": {
+    "QIB": 13,
+    "Retail": 33645,
+    "Total": 35032,
+    "bNII": 236,
+    "sNII": 1135
+   },
    "closeDate": "2026-03-18",
    "issuePrice": 320.0,
    "key": "GSPCROPSCIENCE",
@@ -257,6 +325,14 @@
    "url": "https://cdn.prod.website-files.com/64a41d7fe20bb4386d083958/69c14b43377500e25c6f022a_BasisOfAllotment-GSP.pdf"
   },
   "HEXAWARETECHNOLOGIES": {
+   "applications": {
+    "Employee": 6918,
+    "QIB": 195,
+    "Retail": 145373,
+    "Total": 156262,
+    "bNII": 985,
+    "sNII": 2695
+   },
    "closeDate": "2025-02-14",
    "issuePrice": 708.0,
    "key": "HEXAWARETECHNOLOGIES",
@@ -306,6 +382,14 @@
    "url": "https://integrismedtech.com/wp-content/uploads/2026/12/Integris-Medtech-Limited_BOA-Ad.pdf"
   },
   "KUSUMGAR": {
+   "applications": {
+    "Employee": 16951,
+    "QIB": 244,
+    "Retail": 3398833,
+    "Total": 3750929,
+    "bNII": 117067,
+    "sNII": 217811
+   },
    "closeDate": "2026-07-10",
    "issuePrice": 419.0,
    "key": "KUSUMGAR",
@@ -313,6 +397,8 @@
    "name": "KUSUMGAR LIMITED",
    "ratios": {},
    "segment": "MAINBOARD",
+   "sizeCr": 650.36,
+   "sizeFrom": "boa",
    "source": "Basis of Allotment (registrar to the issue), the company's website",
    "times": {
     "bnii": 189.51,
@@ -325,6 +411,14 @@
    "url": "https://www.kusumgar.com/wp-content/uploads/2026/07/BasisOfAllotment_Kusumgar.pdf"
   },
   "LEAP": {
+   "applications": {
+    "Employee": 1539,
+    "QIB": 83,
+    "Retail": 899218,
+    "Total": 1001100,
+    "bNII": 35816,
+    "sNII": 64412
+   },
    "closeDate": "2026-08-11",
    "issuePrice": 159.0,
    "key": "LEAP",
@@ -332,6 +426,8 @@
    "name": "LEAP India Limited",
    "ratios": {},
    "segment": "MAINBOARD",
+   "sizeCr": 2480.0,
+   "sizeFrom": "boa",
    "source": "Basis of Allotment (registrar to the issue), the company's website",
    "times": {
     "bnii": 14.57,
@@ -344,6 +440,13 @@
    "url": "https://www.leapindia.net/sites/default/files/2026-08/LEAP%20INDIA%20LIMITED_BOA_.pdf"
   },
   "MATANGIRUBBER": {
+   "applications": {
+    "QIB": 108,
+    "Retail": 2862967,
+    "Total": 3049743,
+    "bNII": 74044,
+    "sNII": 112619
+   },
    "closeDate": "2026-12-03",
    "issuePrice": 172.0,
    "key": "MATANGIRUBBER",
@@ -368,6 +471,13 @@
    "url": "https://matangirubber.com/wp-content/uploads/2026/12/Basis-of-Allotment-.pdf"
   },
   "SCHLOSSBANGALORE": {
+   "applications": {
+    "QIB": 62,
+    "Retail": 132884,
+    "Total": 141615,
+    "bNII": 2561,
+    "sNII": 6061
+   },
    "closeDate": "2025-05-28",
    "issuePrice": 435.0,
    "key": "SCHLOSSBANGALORE",
@@ -394,6 +504,13 @@
    "url": "https://theleelaassets.com/static/2025-05/schloss-basis-of-allotment-final.pdf"
   },
   "SFCENVIRONMENTALTECHNOLOGIES": {
+   "applications": {
+    "QIB": 52,
+    "Retail": 262975,
+    "Total": 286991,
+    "bNII": 9011,
+    "sNII": 14936
+   },
    "closeDate": "2026-10-29",
    "issuePrice": 330.0,
    "key": "SFCENVIRONMENTALTECHNOLOGIES",
@@ -401,6 +518,8 @@
    "name": "SFC Environmental Technologies Ltd.",
    "ratios": {},
    "segment": "MAINBOARD",
+   "sizeCr": 667.53,
+   "sizeFrom": "boa",
    "source": "Basis of Allotment (registrar to the issue), the company's website",
    "times": {
     "bnii": 14.53,
@@ -413,6 +532,14 @@
    "url": "https://sfcenvironment.com/wp-content/uploads/2026/11/BasisOfAllotment-SFC-.pdf"
   },
   "SHIPROCKET": {
+   "applications": {
+    "Employee": 24238,
+    "QIB": 269,
+    "Retail": 4363048,
+    "Total": 4821476,
+    "bNII": 164859,
+    "sNII": 269012
+   },
    "closeDate": "2026-08-14",
    "issuePrice": 97.0,
    "key": "SHIPROCKET",
@@ -438,6 +565,13 @@
    "url": "https://sr-website-01.shiprocket.in/sr-website/Shiprocket-BoA-MhZhl9.pdf"
   },
   "SUDEEPPHARMA": {
+   "applications": {
+    "QIB": 200,
+    "Retail": 2713847,
+    "Total": 2998159,
+    "bNII": 117594,
+    "sNII": 166493
+   },
    "closeDate": "2025-11-25",
    "issuePrice": 593.0,
    "key": "SUDEEPPHARMA",
@@ -463,6 +597,14 @@
    "url": "https://www.sudeeppharma.com/wp-content/uploads/2025/11/Basis-of-Allotment-Advertisement.pdf"
   },
   "SWARABABYPRODUCTS": {
+   "applications": {
+    "Employee": 831,
+    "QIB": 12,
+    "Retail": 43527,
+    "Total": 44994,
+    "bNII": 93,
+    "sNII": 518
+   },
    "closeDate": "2026-12-04",
    "issuePrice": 111.0,
    "key": "SWARABABYPRODUCTS",

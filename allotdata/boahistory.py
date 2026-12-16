@@ -81,10 +81,24 @@ def read(pdf, day, pages, ocr=boa.ocr):
     rec = {"name": day["name"], "segment": day.get("segment"), "closeDate": day.get("closeDate"), "issuePrice": day["issuePrice"],
            "boaSubscription": sub}
     rows = boa.parse(text)
-    if rows and not scanned:
-        rec["applications"] = {"rows": rows, "lot": boa.minimum_bid(text)}
+    if rows and scanned:         # the counts add up; a ratio of a scan has no such check
+        rows = [{k: r.get(k) for k in ("category", "applied", "reserved")} for r in rows]
+    if rows:
+        rec["applications"] = {"rows": rows, "lot": None if scanned else boa.minimum_bid(text)}
     row = odds.entry(rec)
     return (dict(row, listedOn=day["listedOn"]), None) if row else (None, "no category figures")
+
+
+def add(entries, day, pdf, pages, where, url=None, ocr=boa.ocr):
+    """One document that came another way (a BSE announcement, read gently on the owner's phone). Reason or None."""
+    row, why = read(pdf, day, pages, ocr)
+    if row:
+        row["source"] = f"Basis of Allotment (registrar to the issue), {where}"
+        if url:
+            row["url"] = url
+        key = nkey(day["name"])
+        entries[key] = odds.merge(entries.get(key, {}), row)
+    return why
 
 
 def collect(client, days, entries, state, ids, today, pages, website, log=print, ocr=boa.ocr, max_sites=MAX_SITES_PER_RUN):

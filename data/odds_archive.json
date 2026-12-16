@@ -359,6 +359,13 @@
    "url": "https://cdn.hexaware.com/wp-content/uploads/2025/02/HEXAWARE-Basis-of-allotment-1.pdf"
   },
   "INTEGRISMEDTECH": {
+   "applications": {
+    "QIB": 32,
+    "Retail": 123572,
+    "Total": 134366,
+    "bNII": 2532,
+    "sNII": 8188
+   },
    "closeDate": "2026-12-08",
    "issuePrice": 473.0,
    "key": "INTEGRISMEDTECH",

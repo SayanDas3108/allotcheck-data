@@ -54,7 +54,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      # GitHub sometimes doesn't list the upload yet (16 Dec 2026, three runs): wait, and try once more.
+      - run: sleep 20
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.deploy.outcome != 'success'
+        run: sleep 90
+      - if: steps.deploy.outcome != 'success'
         uses: actions/deploy-pages@v4
       - name: Fail loudly if the fetch failed
         if: steps.fetch.outcome != 'success'

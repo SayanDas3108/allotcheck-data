@@ -537,7 +537,7 @@ class Run:
         with open(out, "w", encoding="utf-8", newline="\n") as f:
             json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
         self.source("greyMarket", bool(doc["ipos"]) or not on,
-                    "; ".join([f"{len(doc['ipos'])} IPOs with a GMP, {len(doc['unlisted'])} with an unlisted price (unofficial)"] + notes))
+                    "; ".join([f"{len(doc['ipos'])} IPOs with a grey market price, {len(doc['unlisted'])} with an unlisted price (unofficial)"] + notes))
 
     # ---------- 4a. history from the Basis of Allotment + BSE bhavcopy (no BSE pages needed) ----------
     def _boa_listing(self, name, price, close, sub, sources):

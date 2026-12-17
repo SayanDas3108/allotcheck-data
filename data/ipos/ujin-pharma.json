@@ -5,11 +5,14 @@
   "status": "draft",
   "segment": "MAINBOARD",
   "logo": null,
-  "registrar": null,
-  "registrarCode": null,
-  "leadManagers": [],
+  "registrar": "KFin Technologies Limited",
+  "registrarCode": "KFIN",
+  "leadManagers": [
+    "SMC Capitals Limited",
+    "Brokers Private Limited"
+  ],
   "exchanges": [],
-  "faceValue": null,
+  "faceValue": 10.0,
   "issue": {
     "freshCr": null,
     "ofsCr": null,
@@ -27,7 +30,15 @@
   "prospectusUrl": null,
   "bse": null,
   "shareholderQuota": null,
-  "preIpo": null,
+  "preIpo": {
+    "deals": [],
+    "waca": {
+      "primary": 30.91,
+      "secondary": null,
+      "all": null
+    },
+    "wacaPage": 224
+  },
   "analysts": [
     {
       "source": "sushil",
@@ -39,15 +50,61 @@
       "url": "https://www.sushilfinance.com/blogs/IPO-Note/Ujin-Pharma-Limited-IPO"
     }
   ],
-  "company": null,
-  "registrarContact": null,
+  "company": {
+    "address": "610/6th, floor Neelkanth Corporate Park, Kirol Road, Vidyavihar West, Mumbai – 400 086, Maharashtra, India",
+    "phone": "+91 83558 47502",
+    "email": "cs@ujinpharma.com",
+    "website": "https://www.ujinpharma.com"
+  },
+  "registrarContact": {
+    "phone": "+91 40 6716 2222 / 1800 309",
+    "email": "ujinpharma.ipo@kfintech.com",
+    "website": "https://www.kfintech.com"
+  },
   "reservation": null,
   "strengths": [],
   "risks": [],
   "objects": [],
   "financials": {
     "unit": "INR_CR",
-    "periods": []
+    "periods": [
+      {
+        "label": "Q1 FY27",
+        "end": null,
+        "revenue": 1181.78,
+        "pat": null,
+        "assets": 1025.96,
+        "netWorth": 204.55,
+        "borrowings": 299.35
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 2194.33,
+        "pat": null,
+        "assets": 853.41,
+        "netWorth": 177.46,
+        "borrowings": 288.78
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 1628.83,
+        "pat": null,
+        "assets": 616.29,
+        "netWorth": 132.29,
+        "borrowings": 207.68
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 1490.9,
+        "pat": null,
+        "assets": 483.5,
+        "netWorth": 108.58,
+        "borrowings": 147.22
+      }
+    ]
   },
   "kpis": {
     "roe": null,
@@ -66,7 +123,31 @@
     "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/ujin-pharma-limited-rhp_106261.html",
     "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245465831.pdf"
   },
-  "review": {},
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-17T06:37:52Z",
+    "checks": {
+      "financials": null,
+      "objects": "placeholder [●] in text",
+      "issue": "none found",
+      "reservation": "none found",
+      "strengths": "none found",
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "prefillVersion": 6,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ],
+    "failedSince": "2026-12-17T06:37:52Z"
+  },
   "notes": null,
-  "updated": "2026-12-17T06:26:54Z"
+  "updated": "2026-12-17T06:38:39Z"
 }

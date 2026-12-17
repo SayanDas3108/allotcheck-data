@@ -1,84 +1,83 @@
 {
  "run": {
-  "started": "2026-12-17T06:23:44Z",
-  "finished": "2026-12-17T06:26:54Z",
+  "started": "2026-12-17T06:37:46Z",
+  "finished": "2026-12-17T06:38:39Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-17T06:23:54Z",
-   "note": "25 filings read, 1 new IPOs"
+   "at": "2026-12-17T06:37:46Z",
+   "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-17T06:24:53Z",
+   "at": "2026-12-17T06:38:16Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-17T06:24:57Z",
+   "at": "2026-12-17T06:38:16Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-17T06:25:31Z",
+   "at": "2026-12-17T06:38:35Z",
    "note": "7 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-17T06:26:51Z",
+   "at": "2026-12-17T06:38:35Z",
    "note": "19 IPOs with a grey market price, 1 with an unlisted price (unofficial)"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-17T06:26:54Z",
+   "at": "2026-12-17T06:38:39Z",
    "note": "6 IPOs on the page, 16 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-17T06:26:54Z",
+   "at": "2026-12-17T06:38:39Z",
    "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-17T06:26:54Z",
+   "at": "2026-12-17T06:38:39Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-17T06:26:54Z",
+   "at": "2026-12-17T06:38:39Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-17T06:26:54Z",
+   "at": "2026-12-17T06:38:39Z",
    "note": "20 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-17T06:26:54Z",
+   "at": "2026-12-17T06:38:39Z",
    "note": "21 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-17T06:26:54Z",
+   "at": "2026-12-17T06:38:39Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
-  "Dates read from the RHP cover: Sagar Defence Engineering Limite 2026-12-22 – 2026-12-24",
-  "RHP read: Sagar Defence Engineering Limite",
-  "UJIN PHARMA LIMITED: not saved (objects[2].amountCr: out of range)",
+  "UJIN PHARMA LIMITED: left out, objects[2].amountCr: out of range",
+  "RHP read: UJIN PHARMA LIMITED",
   "RHP read: Hotel Polo Towers Limited",
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited"
  ],
- "generated": "2026-12-17T06:26:54Z",
+ "generated": "2026-12-17T06:38:39Z",
  "counts": {
   "ipos": 31,
   "listings": 4,
-  "needsReview": 3
+  "needsReview": 4
  }
 }

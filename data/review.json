@@ -12,9 +12,15 @@
   "reason": "heading length 5"
  },
  {
-  "slug": "sagar-defence-engineering-limite",
-  "name": "Sagar Defence Engineering Limite",
+  "slug": "sagar-defence-engineering",
+  "name": "Sagar Defence Engineering Limited",
   "section": "strengths",
   "reason": "fewer than 2 points"
+ },
+ {
+  "slug": "ujin-pharma",
+  "name": "UJIN PHARMA LIMITED",
+  "section": "objects",
+  "reason": "heading found in the document, content not read"
  }
 ]

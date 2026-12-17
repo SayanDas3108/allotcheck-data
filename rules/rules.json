@@ -13,6 +13,12 @@
       "source": "SEBI FAQs on Issue of Capital and Disclosure Requirements (May 2025)",
       "url": "https://www.sebi.gov.in/sebi_data/faqfiles/may-2025/1747290561386.pdf"
     },
+    "smeMinLots": {
+      "value": 2,
+      "text": "In an SME issue every application must be for at least two lots, and above ₹2 lakh. SME issues have no separate retail category with smaller bids.",
+      "source": "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2018, Regulation 267(2), as amended up to 21 March 2026",
+      "url": "https://www.sebi.gov.in/sebi_data/attachdocs/mar-2026/1774592300989.pdf"
+    },
     "cutoffRetailOnly": {
       "value": 1,
       "text": "The 'cut-off' option is only for retail individual investors (bids up to ₹2,00,000).",

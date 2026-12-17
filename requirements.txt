@@ -1,6 +1,7 @@
-requests>=2.31
-beautifulsoup4>=4.12
-lxml>=5.0
-PyMuPDF>=1.24
-playwright>=1.47
-cryptography>=42
+# Pinned to what the scheduled run used on 17 Dec 2026: a new release must not break a run nobody watches.
+requests==2.34.2
+beautifulsoup4==4.15.0
+lxml==6.2.1
+PyMuPDF==2.2
+playwright==1.66.0
+cryptography==51.0.1

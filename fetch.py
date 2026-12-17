@@ -1,41 +1,42 @@
 """The scheduled fetch (GitHub Actions, every 6 h). Public data only; nothing about users exists here.
 
-    python fetch.py                 # SEBI + RHP pre-fill + BSE (Playwright) + bhavcopy listings + build
-    python fetch.py --no-bse        # skip the browser part
-    python fetch.py --backfill 730  # also walk BSE's historical list for the last N days (slow)
+    python fetch.py                 # SEBI + RHP pre-fill + Basis of Allotment + bhavcopy listings + build
+    python fetch.py --backfill 730  # also walk SEBI's Final Offer Documents of the last N days (slow)
 
 Steps, each logged into public/status.json:
 1. SEBI "RHP filed with RoC" list -> a record per IPO; its RHP is read once (registrar, lead managers, issue, objects,
    financials, contacts, reservation, strengths, risks, shareholder quota).
 2. SEBI "Final Offer Documents" -> the Prospectus; its cover gives the official issue price.
-3. BSE issue pages in a headless browser: dates, band, lot, anchor notice, and the share count *before* the anchor
-   notice (= the full issue size, kept as the source of truth). Final subscription for closed issues.
+3. Basis of Allotment documents (MUFG's public page, company websites): application counts, final subscription.
+   BSE's issue pages are not read here: they refuse servers (403), each phone reads them for itself.
 4. BSE bhavcopy: listing-day open / high / low for closed issues -> history.
 5. Build public/ (ipos.json, history.json, status.json). Sections that fail checks.py stay hidden and are listed in
    data/review.json for the workflow to open "needs-review" issues.
 If a site refuses us (401/403/429) we stop using it for this run and log it. No retries around bot protection.
+Nobody watches this: every step has a time limit, a site that doesn't answer is given up for the run, and whatever was
+read is published in any case (RUN_BUDGET_S, STEP_BUDGET_S; the job's own timeout only catches what these don't).
 """
 import argparse
 import json
 import os
+import signal
 import sys
 import time
-import traceback
 from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import analysts, bhav, boa, boahistory, bse, checks, company, greymarket, mufg, odds, preipo, quota, radar, rhp, sebi  # noqa: E402
+from allotdata import analysts, bhav, boa, boahistory, checks, company, greymarket, mufg, odds, preipo, quota, radar, rhp, sebi  # noqa: E402
 from allotdata import store as store_mod  # noqa: E402
-from allotdata.http import Blocked, PoliteClient  # noqa: E402
+from allotdata.http import Blocked, GivenUp, PoliteClient, no_answer  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
 from allotdata.store import Invalid, Store, validate_listing, validate_listing_day  # noqa: E402
 
 PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "objects", "financials", "company",
                   "registrarContact", "reservation", "strengths", "risks", "closeDate", "openDate")
 # No count limit on RHP reads: every pending RHP is read, newest first, until this time budget is spent; the
-# rest (only after a large backlog) is first in line next run. The run's own timeout is 340 minutes.
+# rest (only after a large backlog) is first in line next run.
 RHP_BUDGET_S = 60 * 60
 MAX_DATES_PER_RUN = 30
 RADAR_BUDGET_S = 20 * 60
@@ -43,7 +44,9 @@ PREFILL_VERSION = 6   # bump when an RHP parser is fixed: records read by an old
 MAX_PROSPECTUS_PER_RUN = 10
 MAX_BOA_PER_RUN = 12
 BOA_SEARCH_DAYS = 30
-BACKFILL_BUDGET_S = 4 * 3600   # the job's timeout is 340 min
+BACKFILL_BUDGET_S = 100 * 60
+RUN_BUDGET_S = 150 * 60        # no new request after this; the job's timeout is 200 min
+STEP_BUDGET_S = 20 * 60        # Basis of Allotment, subscription history, analyst views, unofficial figures: each
 
 
 def now_iso():
@@ -145,12 +148,16 @@ class Run:
                 break
             except Exception as e:  # noqa: BLE001 - one bad PDF must not stop the run
                 self.log(f"DRHP unreadable for {row['company']}: {type(e).__name__}: {e}")
+                if isinstance(e, GivenUp):
+                    break
+                if no_answer(e):
+                    continue             # not read: it stays in the backlog
                 hit = None
             st["seen"][row["url"]] = {**row, "pdf": pdf_url, "quota": hit, "parser": radar.PARSER}
             read += 1
             if hit:
                 self.log(f"Shareholder quota in DRHP: {row['company']} (parent {hit.get('parent')})")
-        st["backlog"] = [r for r in st.get("backlog", []) if r["url"] not in st["seen"]]
+        st["backlog"] = [r for r in todo if r["url"] not in st["seen"]]      # also kept when it leaves SEBI's first page
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             json.dump(st, f, ensure_ascii=False, indent=1)
         n = radar.publish(st, self.store, os.path.join(HERE, "public", "v1", "quota_radar.json"))
@@ -191,6 +198,10 @@ class Run:
                 break
             except Exception as e:  # noqa: BLE001 - a bad PDF must not stop the run
                 self.log(f"RHP unreadable for {rec['name']}: {type(e).__name__}: {e}")
+                if isinstance(e, GivenUp):
+                    break                # SEBI doesn't answer, or no time left: unread, so first in line next run
+                if no_answer(e):
+                    continue
                 rec.setdefault("review", {}).update(prefilledAt=now_iso(), prefillVersion=PREFILL_VERSION)
                 self._save(rec)
                 continue
@@ -288,118 +299,6 @@ class Run:
                     self.log(f"Issue price {rec['name']}: ₹{price:g}")
         self.source("sebiProspectus", True, f"{got} issue prices read")
 
-    # ---------- 3. BSE (headless browser) ----------
-    def bse_pages(self, backfill_days=0):
-        try:
-            with bse.BseBrowser() as b:
-                live = bse.parse_feed(b.get(bse.LIVE_URL))
-                hist = bse.parse_feed(b.get(bse.HISTORICAL_URL), historical=True)
-                self.source("bse", True, f"list: {len(live)} live, {len(hist)} recently closed")
-                for row in live + hist:
-                    try:
-                        self._bse_issue(b, row)
-                    except Blocked:
-                        raise
-                    except Exception as e:  # noqa: BLE001 - one bad page must not end the run
-                        self.log(f"BSE skipped {row['name']}: {type(e).__name__}: {e}")
-                # (The old BSE-page backfill isn't run: BSE refuses servers. See sebi_backfill.)
-        except Blocked as e:
-            self.source("bse", False, f"{e}. BSE pages not read on this run; live data stays on the phone.")
-            self.log(f"BSE refused the browser: {e}")
-        except Exception as e:  # noqa: BLE001
-            self.source("bse", False, f"{type(e).__name__}: {e}")
-            self.log(traceback.format_exc(limit=3))
-
-    def _bse_issue(self, b, row):
-        rec = self.store.find(row["name"])
-        recent = row.get("close") and row["close"] >= (date.today() - timedelta(days=21)).isoformat()
-        if rec is None and not (recent or row.get("historical")):
-            return
-        if rec is None:
-            rec = {"name": row["name"], "status": "draft", "segment": row["segment"]}
-        old = dict(rec.get("bse") or {})
-        info = dict(old)
-        info.update({k: row[k] for k in ("open", "close", "priceLow", "priceHigh", "ipoNo") if row.get(k)})
-        info["detailUrl"] = row.get("detailUrl") or info.get("detailUrl")
-        if row.get("detailUrl") and not (row.get("historical") and old.get("seen")):
-            d = bse.parse_detail(b.get(row["detailUrl"]))
-            for k in ("lotSize", "minBidQty", "issueShares", "anchorNoticeUrl", "allotmentNoticeUrl", "symbol", "ipoNo"):
-                if d.get(k):
-                    info[k] = d[k]
-            # Full issue size = the count BSE shows before the anchor notice. Afterwards BSE's count drops the anchor
-            # shares, so an earlier, larger figure is kept.
-            if not d["anchorDone"] and d.get("issueShares"):
-                info["preAnchorShares"] = max(d["issueShares"], info.get("preAnchorShares") or 0)
-            elif d["anchorDone"] and not old.get("anchorDone") and old.get("issueShares") and d.get("issueShares") \
-                    and old["issueShares"] > d["issueShares"] and not info.get("preAnchorShares"):
-                info["preAnchorShares"] = old["issueShares"]
-            info["anchorDone"] = bool(d["anchorDone"] or old.get("anchorDone"))
-        info["seen"] = now_iso()
-        rec["bse"] = info
-        rec["segment"] = rec.get("segment") or row["segment"]
-        rec = self._save(rec)
-        if rec and row.get("close") and row["close"] < date.today().isoformat() and info.get("ipoNo"):
-            self._final_subscription(b, rec)
-
-    def _final_subscription(self, b, rec):
-        key = rec["slug"]
-        if key in self.pending or any(nkey(h["name"]) == nkey(rec["name"]) for h in self.store.listings()):
-            return
-        sub = bse.parse_demand(b.get(bse.demand_url(rec["bse"]["ipoNo"])))
-        if not sub or sub.get("total") is None:
-            return
-        by = {r["category"]: r["times"] for r in sub["rows"]}
-        self.pending[key] = {
-            "name": rec["name"], "segment": rec.get("segment", "MAINBOARD"), "close": rec["bse"].get("close"),
-            "overall": sub["total"], "qib": by.get("QIB"), "nii": by.get("NII"), "retail": by.get("Retail"),
-            "subscriptionUrl": bse.demand_url(rec["bse"]["ipoNo"]),
-        }
-
-    def _backfill(self, b, days, budget_s=BACKFILL_BUDGET_S):
-        """BSE's historical list month by month (its date-range form and pager), for the last [days] days.
-
-        Rows of a month are collected first (every list page), then each issue is visited, so the pager is never
-        lost. A row that fails is skipped and logged with its reason (data/backfill.json); a refusal (Blocked) stops
-        the walk. Stops at the time budget; rows already read are marked "seen", so the next backfill continues."""
-        import time
-        t0, page, end = time.time(), b._page, date.today()
-        cur, seen, skipped, visited = end - timedelta(days=days), 0, [], set()
-        out_of_time = False
-        while cur < end and not out_of_time:
-            nxt = min(cur + timedelta(days=30), end)
-            b.get(bse.HISTORICAL_URL)
-            page.fill("#datepicker_2", cur.strftime("%d/%m/%Y"))
-            page.fill("#datepicker_1", nxt.strftime("%d/%m/%Y"))
-            page.locator("#btnSubmit").first.click()
-            page.wait_for_timeout(int(b.min_interval * 1000))
-            rows = []
-            for _ in range(25):
-                rows += bse.parse_feed(page.content(), historical=True)
-                nb = page.locator('button[aria-label="Go to next page"]')
-                if nb.count() == 0 or nb.first.is_disabled():
-                    break
-                nb.first.click()
-                page.wait_for_timeout(int(b.min_interval * 1000))
-            for row in rows:
-                if nkey(row["name"]) in visited:
-                    continue
-                visited.add(nkey(row["name"]))
-                if time.time() - t0 > budget_s:
-                    out_of_time = True
-                    skipped.append({"name": row["name"], "close": row.get("close"), "reason": "time budget reached; next backfill continues"})
-                    continue
-                try:
-                    self._bse_issue(b, row)
-                    seen += 1
-                except Blocked:
-                    raise
-                except Exception as e:  # noqa: BLE001 - one bad page must not end the walk
-                    skipped.append({"name": row["name"], "close": row.get("close"), "reason": f"{type(e).__name__}: {e}"[:200]})
-                    self.log(f"Backfill skipped {row['name']}: {type(e).__name__}: {e}")
-            cur = nxt
-        self.backfill = {"days": days, "at": now_iso(), "visited": seen, "skipped": skipped, "complete": not out_of_time}
-        self.log(f"Backfill: {seen} historical IPOs visited, {len(skipped)} skipped" + ("" if not out_of_time else " (time budget reached)"))
-
     def _write_backfill(self):
         if self.backfill is None:
             return
@@ -450,6 +349,9 @@ class Run:
         day, for up to BOA_SEARCH_DAYS days after pricing). Published only when the table adds up."""
         read = searched = 0
         for rec in self.store.all():
+            if self.client.out_of_time():
+                self.log("Basis of Allotment: time is up, the rest on the next run")
+                break
             done = rec.get("applications") or {}
             if read >= MAX_BOA_PER_RUN or (done and (done.get("lot") or not str(done.get("source", "")).startswith("Basis"))):
                 continue                     # read already (a BoA without "lot" is read again: older parser)
@@ -767,13 +669,26 @@ class Run:
         self.source("bhavcopy", ok, f"{added} listings added, {len(self.pending)} waiting")
 
 
+def last_resort(seconds):
+    """If one step hangs past the run's time (a huge scan, a stuck browser), it is interrupted there, and the run still
+    ends with a build. Repeats every 5 min. (No such signal on Windows; the schedule runs on Linux.)"""
+    if not hasattr(signal, "SIGALRM"):
+        return
+
+    def stop(*_):
+        raise GivenUp("the run's time is up")
+    signal.signal(signal.SIGALRM, stop)
+    signal.setitimer(signal.ITIMER_REAL, seconds, 5 * 60)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--no-bse", action="store_true")
     ap.add_argument("--backfill", type=int, default=0)
     a = ap.parse_args()
     store = Store(HERE)
     run = Run(store, PoliteClient(os.path.join(HERE, ".cache")))
+    run.client.deadline = time.monotonic() + RUN_BUDGET_S
+    last_resort(RUN_BUDGET_S + 10 * 60)
     failed = False
     for step in (run.sebi_rhps, run.cover_dates, run.prefill, run.prospectus_prices, run.quota_radar):
         try:
@@ -788,19 +703,20 @@ def main():
         run.pending.clear()
         run.client.forget("www.bseindia.com")
         run.source("bhavcopy", True, "switched off in rules.json: no BSE data read or published")
-    elif not a.no_bse:
-        run.bse_pages(a.backfill)
     try:
-        run.analyst_views()
+        with run.client.limit(STEP_BUDGET_S):
+            run.analyst_views()
     except Exception as e:  # noqa: BLE001 - never hold up the official data
         run.log(f"analyst_views failed: {type(e).__name__}: {e}")
     try:
-        run.grey_market()
+        with run.client.limit(STEP_BUDGET_S):
+            run.grey_market()
     except Exception as e:  # noqa: BLE001 - never hold up the official data
         run.log(f"grey_market failed: {type(e).__name__}: {e}")
     run.mufg_page()
     try:
-        run.basis_of_allotment()
+        with run.client.limit(STEP_BUDGET_S):
+            run.basis_of_allotment()
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"basis_of_allotment failed: {type(e).__name__}: {e}")
@@ -817,7 +733,8 @@ def main():
         failed = True
         run.log(f"current_listing_days failed: {type(e).__name__}: {e}")
     try:
-        run.boa_history()
+        with run.client.limit(STEP_BUDGET_S):
+            run.boa_history()
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"boa_history failed: {type(e).__name__}: {e}")
@@ -840,6 +757,8 @@ def main():
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"listings failed: {type(e).__name__}: {e}")
+    if hasattr(signal, "SIGALRM"):
+        signal.setitimer(signal.ITIMER_REAL, 0)          # the build below is never interrupted
     with open(os.path.join(HERE, "data", "review.json"), "w", encoding="utf-8") as f:
         json.dump(store.review_items(), f, ensure_ascii=False, indent=1)
     run.status["run"]["finished"] = now_iso()

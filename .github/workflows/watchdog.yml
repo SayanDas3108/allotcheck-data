@@ -1,0 +1,39 @@
+name: watchdog
+# After every workflow run, every 6 h, and once a day from the Cloudflare Worker: two failures in a row, a switched-off
+# schedule, an expiring token or a silent Worker open one issue, assigned to the owner (GitHub e-mails it). See
+# tools/watchdog.py. If this workflow itself fails, GitHub's own "run failed" e-mail tells the owner.
+run-name: watchdog${{ inputs.token_expires && ' · Worker' || '' }}
+on:
+  workflow_run:
+    workflows: [fetch, health, keepalive, adapter-health, tests]
+    types: [completed]
+  schedule:
+    - cron: "15 2,8,14,20 * * *"
+  workflow_dispatch:
+    inputs:
+      token_expires:
+        description: "Sent by the Cloudflare Worker: when its GitHub token expires (a date, or 'never')"
+        default: ""
+      test:
+        description: "Open a test issue, to check that the e-mail arrives"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: write
+  issues: write
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          TOKEN_EXPIRES: ${{ inputs.token_expires }}
+        run: python3 tools/watchdog.py ${{ inputs.test && '--test' || '' }}

@@ -25,6 +25,9 @@ class Client:
     def __init__(self, docs):
         self.docs, self.asked = docs, []
 
+    def out_of_time(self):
+        return False
+
     def get(self, url, ttl=0, binary=False, cache=True):
         self.asked.append(url)
         v = self.docs.get(url)
@@ -129,13 +132,6 @@ class History(unittest.TestCase):
                                        lambda m: None, ocr=lambda p: None)
         self.assertEqual(([cdn], 1), (c.asked, added["company"]))
         self.assertEqual("Basis of Allotment (registrar to the issue), linked from the company's website", entries["MATANGIRUBBER"]["source"])
-
-    def test_a_document_that_came_another_way(self):
-        entries = {}
-        self.assertIsNone(boahistory.add(entries, DAY, MATANGI, lambda p: [p], "BSE announcement"))
-        self.assertEqual(165.53, entries["MATANGIRUBBER"]["times"]["qib"])
-        self.assertGreater(entries["MATANGIRUBBER"]["applications"]["Retail"], 0)
-        self.assertIn("price", boahistory.add({}, dict(DAY, issuePrice=283), MATANGI, lambda p: [p], "x"))
 
     def test_domain(self):
         self.assertEqual("example.co.in", company.domain_of("https://www.Example.co.in/ipo"))

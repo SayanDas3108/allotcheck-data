@@ -23,9 +23,8 @@ tries Cloudflare → GitHub Pages → its own cache.
 |---|---|---|
 | 1 | SEBI "Red Herring Prospectus filed with RoC" | A record per IPO; the RHP (or, without one, the Prospectus) is read once: registrar (cover block only, never a lead manager), lead managers, face value, fresh/OFS, objects, restated financials, contacts, reservation, strengths, risks, shareholder quota, close date |
 | 2 | SEBI "Final Offer Documents" | Prospectus cover → official issue price ("at a price of ₹X per equity share … offer price"; not the employee-discount or pre-IPO price) |
-| 3 | BSE issue pages (Playwright, headless) | **BSE answers HTTP 403 to GitHub's runners**, so this step stops and is logged each run; live data stays on the phone |
 | 3b | Basis of Allotment | The registrar's post-issue advert (SEBI ICDR format) → category-wise applications received, valid counts and minimum-bid ratio where the table is complete, shares reserved, minimum bid, final subscription. Found via the BSE issue page link, else on the **company's own website as declared on its RHP/Prospectus cover**. Published only when the table adds up and the document names the company |
-| 3f | **Subscription history** (`allotdata/boahistory.py`, `allotdata/mufg.py`) | For every listing day without a final subscription: the "Basis Of Allotment" PDF on MUFG Intime's public page (only numbers the page itself has listed, `data/mufg_ids.json`; never guessed), else the company's own website. At most 10 sites a run, each site 3 times, 30 days apart; tries and reasons in `data/boa_history.json`. Scans are read with Tesseract. Accepted only when the document names the company and the issue price, every "times" equals shares applied ÷ reserved, and the table adds up. → `odds_archive.json` → `odds.json`: only the extracted numbers and dates, source "Basis of Allotment (company filing)", no document and no link to a copy. Documents from BSE announcements, read gently on the owner's phone, come in through `tools/add_boa.py` |
+| 3f | **Subscription history** (`allotdata/boahistory.py`, `allotdata/mufg.py`) | For every listing day without a final subscription: the "Basis Of Allotment" PDF on MUFG Intime's public page (only numbers the page itself has listed, `data/mufg_ids.json`; never guessed), else the company's own website. At most 10 sites a run, each site 3 times, 30 days apart; tries and reasons in `data/boa_history.json`. Scans are read with Tesseract. Accepted only when the document names the company and the issue price, every "times" equals shares applied ÷ reserved, and the table adds up. → `odds_archive.json` → `odds.json`: only the extracted numbers and dates, source "Basis of Allotment (company filing)", no document and no link to a copy. |
 | 4 | BSE bhavcopy (public CSV download; works from GitHub) | Listing-day open/high/low → `history.json` (with the Basis of Allotment subscription and the Prospectus price) |
 | 3c | RHP "Basis for Offer Price" + promoters' average cost | `preIpo` (`allotdata/preipo.py`): primary issues, secondary transfers, WACA, promoters' cost, each with date, price, type and RHP page; only when price × shares matches the stated total |
 | 3d | SEBI-registered research analysts' own pages (`allotdata/analysts.py`: Canara Bank Securities INH000001253, KC Securities INH000001428, Sushil Finance INH000000867; numbers checked on SEBI's register 15 Dec 2026) | `analysts`: name, SEBI number, verdict word(s), date, link, for open and upcoming IPOs. No report text. A site that refuses us or whose terms forbid automated access is skipped |
@@ -33,9 +32,9 @@ tries Cloudflare → GitHub Pages → its own cache.
 | 4b | Backfill (`--backfill N`) | SEBI Final Offer Documents for the last N days (browser walk of the list) → Prospectus → company's Basis of Allotment → BSE bhavcopy. History rows only; every skipped IPO is logged with its reason in `data/backfill.json` |
 | 5 | Build | `checks.py` gates every section. One GitHub Issue (`needs-review`) per IPO lists the core sections (financials, objects of the issue, issue size) whose heading is in the document but whose content wasn't read; sections the document doesn't have yet (e.g. amounts still "[●]") open nothing. Closed automatically when fixed |
 
-Hosts fetched: `www.sebi.gov.in`, `www.canmoney.in`, `kcsecurities.com`, `www.sushilfinance.com` (analyst views), `www.gmpwatch.in`, `ipogyani.com`, `www.planify.in` (unofficial figures), `www.bseindia.com` (pages refused; bhavcopy download only), `in.mpms.mufg.com` (public page and the document it links), and each company's own
-domain from its SEBI-filed cover (only that domain, robots.txt obeyed). Approved but refused from servers, so unused:
-`nsearchives.nseindia.com` (NSE archive: HTTP/2 protocol error / timeout to GitHub and to a PC). Registrar sites
+Hosts fetched: `www.sebi.gov.in`, `www.canmoney.in`, `kcsecurities.com`, `www.sushilfinance.com` (analyst views), `www.gmpwatch.in`, `ipogyani.com`, `www.planify.in` (unofficial figures), `www.bseindia.com` (bhavcopy download only; its pages refuse servers and are read by each phone for itself), `in.mpms.mufg.com` (public page and the document it links), and each company's own
+domain from its SEBI-filed cover (only that domain, robots.txt obeyed). Nothing is read from NSE.
+Registrar sites
 (KFintech `ipo.kfintech.com` behind a bot-defence script, Bigshare: HTTP 403) are not used. Cameo, Skyline and Maashitla publish a Basis of Allotment for a few
 SME issues only (checked 16 Dec 2026). A document that a company's own page links on another host (its CDN) is opened, only that file; never one on NSE's or BSE's
 hosts.
@@ -49,14 +48,26 @@ only (except `gmp.json`), no private APIs, no getting round bot protection, neve
 |---|---|---|
 | `fetch.yml` | every 6 h, manual (`backfill_days` input for history) | `fetch.py` failed (data is still committed) |
 | `health.yml` | every 3 h | `status.json` older than 12 h or the last run failed (repo copy, GitHub Pages, and Cloudflare if the repo variable `CF_PAGES_URL` is set) |
-| `keepalive.yml` | daily | the fetch schedule is not active (it re-enables it) or had no success in 24 h |
+| `keepalive.yml` | daily | a schedule was switched off (it switches every one on again) or no fetch succeeded in 24 h |
+| `adapter-health.yml` | daily | a registrar page changed (opens an issue); pages are loaded without a PAN |
+| `watchdog.yml` | after every run, every 6 h, daily from the Worker | Never fails for others: it opens one issue, assigned to the owner (= an e-mail), when a workflow failed twice in a row, a token expires within 14 days, or the Worker is silent for 3 days; starts a failed fetch again (3 times at most); closes its issues itself |
 | `tests.yml` | push / PR | unit tests fail |
+
+## Without anyone watching
+
+- Nothing here needs a PC: every producer is a step of `fetch.yml`. By hand only: `rules/rules.json` (limits and switches, edited in GitHub's web page) and
+  `adapters/` (signed with a key that exists only on the owner's PC, `tools/sign_adapters.py`).
+- Time limits: 45 s without a byte = no answer; a host is left alone for the run after 3 of those; 20 min per optional step; no new request after 150 min;
+  the build always runs. A network failure never marks a document as read.
+- `requirements.txt` is pinned, and the unit tests run on push only, so neither a new library release nor a calendar date can stop the data.
+- Secrets: none in this repository (`GITHUB_TOKEN` is made by GitHub for each run). One outside: `GH_TOKEN` in the Cloudflare Worker (`tools/cron-worker`).
+  Without it only the hourly double-check stops.
 
 ## Local
 
 ```
 pip install -r requirements.txt && python -m playwright install chromium
 python -m unittest discover -s tests -t .
-python fetch.py --no-bse            # SEBI + bhavcopy only
-python fetch.py --backfill 730      # with two years of BSE history
+python fetch.py
+python fetch.py --backfill 730      # with two years of history (SEBI prospectuses + bhavcopy)
 ```

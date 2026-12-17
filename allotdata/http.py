@@ -5,7 +5,10 @@
 - At least MIN_INTERVAL seconds between requests to the same host.
 - Responses are cached on disk; a cached copy younger than its TTL is used instead of a new request.
 - A 403/429 is reported, never retried around: we do not get past bot protection.
+- A site that doesn't answer is given up for the rest of the run after HOST_STRIKES tries, and the run (or one step of
+  it) can have a time limit. On 17 Dec 2026 one slow site held a run for 3 h 25 min.
 """
+import contextlib
 import hashlib
 import json
 import os
@@ -20,6 +23,9 @@ USER_AGENT = os.environ.get(
     "AllotCheckData/0.1 (public IPO data for the AllotCheck app; low request rate)",
 )
 MIN_INTERVAL = 3.0
+TIMEOUT = (10, 45)       # s to connect, s without a single byte
+HOST_STRIKES = 3         # unanswered requests in a row before a host is left alone for this run
+MAX_FILE_S = 15 * 60     # one file, with all its resumes
 
 
 def _read_json(path):
@@ -31,6 +37,16 @@ class Blocked(Exception):
     """The site refused us (robots.txt, 403, 429). Stop; don't work around it."""
 
 
+class GivenUp(requests.ConnectionError):
+    """Not asked: the host didn't answer earlier in this run, or the time for this step is up. Says nothing about the
+    document itself, so callers must not count it as "read" or "tried"."""
+
+
+def no_answer(e) -> bool:
+    """The network failed (timeout, dropped connection, given up), as opposed to an answer such as 404 or a bad file."""
+    return isinstance(e, (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError))
+
+
 class PoliteClient:
     def __init__(self, cache_dir: str, min_interval: float = MIN_INTERVAL, user_agent: str = USER_AGENT, session=None):
         self.cache_dir = cache_dir
@@ -39,6 +55,8 @@ class PoliteClient:
         self.session = session or requests.Session()
         self._last = {}
         self._robots = {}
+        self._strikes = {}
+        self.deadline = None        # time.monotonic() after which nothing new is requested (cached copies still work)
         os.makedirs(cache_dir, exist_ok=True)
 
     def _cache_path(self, url: str) -> str:
@@ -58,6 +76,25 @@ class PoliteClient:
                 n += 1
         return n
 
+    @contextlib.contextmanager
+    def limit(self, seconds):
+        """Inside: no new request once [seconds] are over (or the run's own deadline, if that is earlier)."""
+        old, mine = self.deadline, time.monotonic() + seconds
+        self.deadline = mine if old is None else min(old, mine)
+        try:
+            yield self
+        finally:
+            self.deadline = old
+
+    def out_of_time(self) -> bool:
+        return self.deadline is not None and time.monotonic() >= self.deadline
+
+    def _check(self, host):
+        if self.out_of_time():
+            raise GivenUp("no time left for this step")
+        if self._strikes.get(host, 0) >= HOST_STRIKES:
+            raise GivenUp(f"{host} did not answer {HOST_STRIKES} times on this run")
+
     def _allowed(self, url: str) -> bool:
         p = urlparse(url)
         base = f"{p.scheme}://{p.netloc}"
@@ -67,6 +104,8 @@ class PoliteClient:
             try:
                 r = self._request(base + "/robots.txt")
                 rp.parse(r.text.splitlines() if r.status_code == 200 else [])
+            except GivenUp:
+                raise
             except requests.RequestException:
                 rp.parse([])
             self._robots[base] = rp
@@ -74,20 +113,30 @@ class PoliteClient:
 
     def _request(self, url: str):
         host = urlparse(url).netloc
+        self._check(host)
         wait = self._last.get(host, 0) + self.min_interval - time.time()
         if wait > 0:
             time.sleep(wait)
         try:
-            return self.session.get(url, headers={"User-Agent": self.user_agent}, timeout=120)
+            r = self.session.get(url, headers={"User-Agent": self.user_agent}, timeout=TIMEOUT)
+            self._strikes[host] = 0
+            return r
+        except (requests.Timeout, requests.ConnectionError):
+            self._strikes[host] = self._strikes.get(host, 0) + 1
+            raise
         finally:
             self._last[host] = time.time()
 
     def _download(self, url: str, max_resumes: int = 8) -> bytes:
         """GET the whole body. Large PDFs often drop mid-transfer on the server side; resume with a standard
         Range request from where it stopped (plain, slow, a few times at most)."""
-        buf = bytearray()
+        buf, start = bytearray(), time.monotonic()
         for attempt in range(max_resumes + 1):
             host = urlparse(url).netloc
+            self._check(host)
+            if time.monotonic() - start > MAX_FILE_S:
+                raise GivenUp(f"{host}: the file took longer than {MAX_FILE_S // 60} min")
+            had = len(buf)
             wait = self._last.get(host, 0) + self.min_interval - time.time()
             if wait > 0:
                 time.sleep(wait)
@@ -95,7 +144,7 @@ class PoliteClient:
             if buf:
                 headers["Range"] = f"bytes={len(buf)}-"
             try:
-                with self.session.get(url, headers=headers, timeout=120, stream=True) as r:
+                with self.session.get(url, headers=headers, timeout=TIMEOUT, stream=True) as r:
                     if r.status_code in (401, 403, 429):
                         raise Blocked(f"HTTP {r.status_code} from {host}")
                     if buf and r.status_code != 206:
@@ -103,8 +152,11 @@ class PoliteClient:
                     r.raise_for_status()
                     for chunk in r.iter_content(256 * 1024):
                         buf.extend(chunk)
+                self._strikes[host] = 0
                 return bytes(buf)
-            except (requests.exceptions.ChunkedEncodingError, requests.exceptions.ConnectionError):
+            except (requests.exceptions.ChunkedEncodingError, requests.exceptions.ConnectionError, requests.Timeout):
+                # Bytes arrived: the site is alive and the file is resumed. Nothing at all: a strike.
+                self._strikes[host] = 0 if len(buf) > had else self._strikes.get(host, 0) + 1
                 if attempt == max_resumes:
                     raise
             finally:

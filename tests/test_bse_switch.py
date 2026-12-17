@@ -21,7 +21,7 @@ LISTING = {"name": "Matangi Rubber Limited", "segment": "MAINBOARD", "listedOn":
            "dayHigh": 181.6, "dayLow": 164.35, "overall": 216.06, "sources": {"listing": BHAV}}
 STEPS = ("sebi_rhps", "cover_dates", "prefill", "prospectus_prices", "quota_radar", "analyst_views", "grey_market",
          "mufg_page", "basis_of_allotment", "boa_history", "odds")
-BSE_STEPS = ("bse_pages", "boa_listings", "current_listing_days", "listings")
+BSE_STEPS = ("boa_listings", "current_listing_days", "listings")
 
 
 def rules(d, on):

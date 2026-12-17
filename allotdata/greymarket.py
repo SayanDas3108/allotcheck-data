@@ -205,7 +205,7 @@ def collect(client, previous, records, today, log, blocked=Exception):
             continue
         rows = parse_gmpwatch_list(page, today) if src == "gmpwatch" else parse_ipogyani_list(page)
         if not rows:
-            notes.append(f"{src}: no list")
+            notes.append(f"{src}: no list ({len(page)} characters, title \"{(re.search(r'<title[^>]*>([^<]*)', page) or [0, 'none'])[1].strip()[:60]}\")")
         if src == GMP_ORDER[0]:
             known = {key(r["name"]) for r in rows}
         for r in rows[:MAX_PAGES]:
@@ -233,6 +233,13 @@ def collect(client, previous, records, today, log, blocked=Exception):
         for n in [rec["name"], *(rec.get("aliases") or [])]:
             names[key(n)] = rec["name"]
     for k, r in wanted.items():
+        # "Oravel Stays Oyo" (a source that writes the brand behind the name): our Oravel Stays, brand OYO.
+        own = next((n for n in names if len(n) >= 8 and k != n and k.startswith(n) and 3 <= len(k) - len(n) <= 6), None)
+        if own and k not in names:
+            names[k] = names[own]
+            r = dict(r, brand=r.get("brand") or k[len(own):])
+            if k in ipos:
+                ipos[k]["name"] = names[own]
         for n in (k, r.get("brand")):
             if n:
                 names.setdefault(n, names.get(k, r["name"]))

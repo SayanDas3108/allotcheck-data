@@ -1,5 +1,5 @@
 name: fetch
-# Every 6 h (and by hand): SEBI + RHP pre-fill + BSE pages + bhavcopy -> public/. Commits on every run, which also
+# Every 6 h (and by hand): SEBI + RHP pre-fill + Basis of Allotment + bhavcopy -> public/. Commits on every run, which also
 # keeps GitHub from pausing the schedule. Cloudflare Pages deploys each commit; GitHub Pages is deployed here as backup.
 on:
   schedule:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       backfill_days:
-        description: "Also walk BSE's historical list for the last N days (0 = no)"
+        description: "Also walk SEBI's Final Offer Documents of the last N days (0 = no)"
         default: "0"
 permissions:
   contents: write
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 200      # fetch.py stops asking after 150 min and still publishes
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,7 +34,6 @@ jobs:
           path: .cache
           key: http-cache-${{ github.run_id }}
           restore-keys: http-cache-
-      - run: python -m unittest discover -s tests -t .
       - id: fetch
         continue-on-error: true
         run: python fetch.py --backfill "${{ inputs.backfill_days || 0 }}"

@@ -3,6 +3,7 @@ import json
 import os
 import tempfile
 import unittest
+from unittest import mock
 
 from allotdata import greymarket as g
 from allotdata.store import Invalid, Store, validate_rules
@@ -65,6 +66,15 @@ class Parsers(unittest.TestCase):
         h = g.parse_ipogyani(PAGES[IG.format("lalbaba-engineering")])
         self.assertEqual({"date": "2026-12-16", "gmp": 100.5, "at": "2026-12-16T11:31+05:30"}, h[-1])
         self.assertEqual({"date": "2026-12-15", "gmp": 91.0, "at": None}, h[-2])                    # no time given: none claimed
+
+    def test_brand_behind_the_name_when_only_the_second_source_answers(self):
+        """GitHub, 17 Dec 2026: GMPWatch gave no list, IPOGyani writes "Oravel Stays Oyo": still our IPO, and the dealer's OYO."""
+        rows = [{"name": "Oravel Stays Oyo", "url": IG.format("oravel-stays-oyo"), "brand": None}]
+        pages = {**PAGES, g.SOURCES["gmpwatch"]["list"]: "<title>Just a page</title>", IG.format("oravel-stays-oyo"): PAGES[IG.format("lalbaba-engineering")]}
+        with mock.patch.object(g, "parse_ipogyani_list", lambda page: rows):
+            d, notes = run(FakeClient(pages), records=[{"name": "Oravel Stays Limited", "closeDate": "2026-12-16"}])
+        self.assertEqual((["Oravel Stays Limited"], ["Oravel Stays Limited"]), ([r["name"] for r in d["ipos"]], [r["name"] for r in d["unlisted"]]))
+        self.assertTrue(any("gmpwatch: no list" in n and "Just a page" in n for n in notes), notes)
 
     def test_planify_uses_the_charts_dates_not_the_as_of_line(self):
         pts = g.parse_planify(PAGES["https://www.planify.in/research-report/oyo-share-price/"])

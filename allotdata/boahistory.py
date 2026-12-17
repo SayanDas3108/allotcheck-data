@@ -12,7 +12,7 @@ from datetime import date
 from urllib.parse import urlparse
 
 from . import boa, company, mufg, odds
-from .http import Blocked
+from .http import Blocked, no_answer
 from .normalize import nkey
 
 MAX_SITES_PER_RUN = 10
@@ -89,24 +89,16 @@ def read(pdf, day, pages, ocr=boa.ocr):
     return (dict(row, listedOn=day["listedOn"]), None) if row else (None, "no category figures")
 
 
-def add(entries, day, pdf, pages, where, url=None, ocr=boa.ocr):
-    """One document that came another way (a BSE announcement, read gently on the owner's phone). Reason or None."""
-    row, why = read(pdf, day, pages, ocr)
-    if row:
-        row["source"] = f"Basis of Allotment (registrar to the issue), {where}"
-        if url:
-            row["url"] = url
-        key = nkey(day["name"])
-        entries[key] = odds.merge(entries.get(key, {}), row)
-    return why
-
-
 def collect(client, days, entries, state, ids, today, pages, website, log=print, ocr=boa.ocr, max_sites=MAX_SITES_PER_RUN):
     """Fills [entries] (odds archive) and [state]; returns {source: rows added}. [website](day) -> the company's site."""
     added, sites, refused = {"MUFG": 0, "company": 0}, 0, False
     for day in missing(days, entries):
+        if client.out_of_time():
+            log("Subscription history: time is up, the rest on the next run")
+            break
         key = nkey(day["name"])
         st = state.setdefault(key, {"name": day["name"]})
+        silent = []          # documents whose site didn't answer: not a try, looked for again on the next run
 
         def take(urls, where, label):
             for url in urls:
@@ -120,6 +112,8 @@ def collect(client, days, entries, state, ids, today, pages, website, log=print,
                 except Exception as e:  # noqa: BLE001 - 404: not published yet
                     code = getattr(getattr(e, "response", None), "status_code", None)
                     st["why"] = f"{label}: " + (f"HTTP {code}" if code else type(e).__name__)
+                    if no_answer(e):
+                        silent.append(url)
                     continue
                 try:
                     row, why = read(pdf, day, pages, ocr)
@@ -137,13 +131,17 @@ def collect(client, days, entries, state, ids, today, pages, website, log=print,
 
         docs = mufg.documents(ids, day["name"])
         if docs and not refused and due_registrar(st, day, today):
-            st["mufgOn"] = today
+            before, st["mufgOn"] = st.get("mufgOn"), today
             try:
                 if take(docs, "MUFG Intime", "MUFG"):
                     continue
             except Blocked as e:
                 refused = True
                 log(f"MUFG refused its document: {e}")
+            if silent:
+                st["mufgOn"] = before
+                if before is None:
+                    st.pop("mufgOn")
         if sites >= max_sites or not due_site(st, today):
             continue
         try:

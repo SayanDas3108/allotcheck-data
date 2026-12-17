@@ -52,9 +52,9 @@
       "source": "sushil",
       "name": "Sushil Finance",
       "raNo": "INH000000867",
-      "verdict": "NEUTRAL",
-      "original": "CAUTIOUS",
-      "date": "2026-12-11",
+      "verdict": "SUBSCRIBE",
+      "original": "SUBSCRIBE",
+      "date": "2026-12-16",
       "url": "https://www.sushilfinance.com/blogs/IPO-Note/Appl-Containers-Limited-IPO"
     }
   ],
@@ -170,5 +170,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-16T17:23:21Z"
+  "updated": "2026-12-17T00:17:25Z"
 }

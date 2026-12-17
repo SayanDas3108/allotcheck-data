@@ -1,6 +1,44 @@
 {
  "listings": [
   {
+   "name": "Encube Ethicals Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-10",
+   "issuePrice": 657.0,
+   "listingOpen": 950.0,
+   "dayHigh": 1027.15,
+   "dayLow": 907.3,
+   "overall": 60.74,
+   "retail": 8.58,
+   "qib": 237.84,
+   "nii": 66.75,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261210_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11977/BasisOfAllotment.pdf",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796710017720.pdf",
+    "site": "encubeethicals.com"
+   }
+  },
+  {
+   "name": "Swara Baby Products Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-09",
+   "issuePrice": 111.0,
+   "listingOpen": 111.0,
+   "dayHigh": 115.8,
+   "dayLow": 105.0,
+   "overall": 1.0108,
+   "retail": 0.3719,
+   "qib": 3.5745,
+   "nii": 0.42,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261209_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11976/BasisOfAllotment.pdf",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796616919432.pdf",
+    "site": "swarababy.com"
+   }
+  },
+  {
    "name": "Matangi Rubber Limited",
    "segment": "MAINBOARD",
    "listedOn": "2026-12-08",
@@ -17,6 +55,25 @@
     "subscription": "https://matangirubber.com/wp-content/uploads/2026/12/Basis-of-Allotment-.pdf",
     "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796714004462.pdf",
     "site": "matangirubber.com"
+   }
+  },
+  {
+   "name": "Crystal Crop Protection Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-11-26",
+   "issuePrice": 272.0,
+   "listingOpen": 280.0,
+   "dayHigh": 283.5,
+   "dayLow": 268.0,
+   "overall": 17.84,
+   "retail": 9.94,
+   "qib": 15.72,
+   "nii": 39.49,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261126_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11972/BasisOfAllotment.pdf",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795431548597.pdf",
+    "site": "crystalcropprotection.com"
    }
   }
  ]

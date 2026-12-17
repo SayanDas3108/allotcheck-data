@@ -162,8 +162,8 @@
     "sNII": "7 : 184"
    },
    "segment": "MAINBOARD",
-   "sizeCr": 455.97,
-   "sizeFrom": "boa",
+   "sizeCr": 439.29,
+   "sizeFrom": "prospectus",
    "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
    "times": {
     "bnii": 45.37,
@@ -215,8 +215,8 @@
     "sNII": "12 : 497"
    },
    "segment": "MAINBOARD",
-   "sizeCr": 2830.79,
-   "sizeFrom": "boa",
+   "sizeCr": 2830.0,
+   "sizeFrom": "prospectus",
    "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
    "times": {
     "bnii": 77.94,
@@ -624,8 +624,8 @@
     "sNII": "1 : 1"
    },
    "segment": "MAINBOARD",
-   "sizeCr": 631.81,
-   "sizeFrom": "boa",
+   "sizeCr": 800.0,
+   "sizeFrom": "prospectus",
    "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
    "times": {
     "bnii": 0.4274,

@@ -21,8 +21,71 @@
     "totalShares": null,
     "mandateEnd": "17:00"
   },
-  "applications": null,
-  "boaSubscription": null,
+  "applications": {
+    "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11976/BasisOfAllotment.pdf",
+    "lot": 135,
+    "asOf": "2026-12-17",
+    "rows": [
+      {
+        "category": "Retail",
+        "applied": 43527,
+        "valid": 40419,
+        "uniquePans": null,
+        "ratio": "1 : 1",
+        "reserved": 19878685
+      },
+      {
+        "category": "sNII",
+        "applied": 518,
+        "valid": 493,
+        "uniquePans": null,
+        "ratio": "1 : 1",
+        "reserved": 2839812
+      },
+      {
+        "category": "bNII",
+        "applied": 93,
+        "valid": 91,
+        "uniquePans": null,
+        "ratio": "1 : 1",
+        "reserved": 5679625
+      },
+      {
+        "category": "Employee",
+        "applied": 831,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 123762
+      },
+      {
+        "category": "QIB",
+        "applied": 12,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 6810283
+      },
+      {
+        "category": "Total",
+        "applied": 44994,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 56920004
+      }
+    ]
+  },
+  "boaSubscription": {
+    "overall": 1.0108,
+    "qib": 3.5745,
+    "nii": 0.42,
+    "snii": 0.3916,
+    "bnii": 0.4274,
+    "retail": 0.3719,
+    "employee": 1.7649
+  },
   "openDate": "2026-12-02",
   "closeDate": "2026-12-04",
   "rhpDate": "2026-11-29",
@@ -192,9 +255,9 @@
     ],
     "absent": [],
     "failedSince": null,
-    "boaSearchedAt": "2026-12-16T00:44:22Z",
-    "boaSearches": 5
+    "boaSearchedAt": "2026-12-17T01:02:53Z",
+    "boaSearches": 6
   },
   "notes": null,
-  "updated": "2026-12-16T17:23:21Z"
+  "updated": "2026-12-17T02:18:45Z"
 }

@@ -18,8 +18,71 @@
     "totalShares": null,
     "mandateEnd": "17:00"
   },
-  "applications": null,
-  "boaSubscription": null,
+  "applications": {
+    "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11977/BasisOfAllotment.pdf",
+    "lot": 22,
+    "asOf": "2026-12-17",
+    "rows": [
+      {
+        "category": "Retail",
+        "applied": 4752207,
+        "valid": 4572599,
+        "uniquePans": null,
+        "ratio": "68 : 455",
+        "reserved": 15033486
+      },
+      {
+        "category": "sNII",
+        "applied": 295214,
+        "valid": 288812,
+        "uniquePans": null,
+        "ratio": "12 : 497",
+        "reserved": 2147641
+      },
+      {
+        "category": "bNII",
+        "applied": 213511,
+        "valid": 211634,
+        "uniquePans": null,
+        "ratio": "17 : 258",
+        "reserved": 4295282
+      },
+      {
+        "category": "QIB",
+        "applied": 377,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 8590563
+      },
+      {
+        "category": "Employee",
+        "applied": 21271,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 133779
+      },
+      {
+        "category": "Total",
+        "applied": 5282666,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 43086594
+      }
+    ]
+  },
+  "boaSubscription": {
+    "overall": 60.74,
+    "qib": 237.84,
+    "nii": 66.75,
+    "snii": 44.38,
+    "bnii": 77.94,
+    "retail": 8.58,
+    "employee": 6.26
+  },
   "openDate": "2026-12-03",
   "closeDate": "2026-12-07",
   "rhpDate": "2026-11-28",
@@ -281,9 +344,9 @@
     "absent": [
       "objects"
     ],
-    "boaSearchedAt": "2026-12-16T00:43:21Z",
-    "boaSearches": 6
+    "boaSearchedAt": "2026-12-17T00:18:04Z",
+    "boaSearches": 7
   },
   "notes": null,
-  "updated": "2026-12-16T17:23:21Z"
+  "updated": "2026-12-17T00:18:13Z"
 }

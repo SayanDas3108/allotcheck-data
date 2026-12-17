@@ -31,7 +31,17 @@
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
-  "analysts": [],
+  "analysts": [
+    {
+      "source": "sushil",
+      "name": "Sushil Finance",
+      "raNo": "INH000000867",
+      "verdict": "SUBSCRIBE",
+      "original": "SUBSCRIBE",
+      "date": "2026-12-16",
+      "url": "https://www.sushilfinance.com/blogs/IPO-Note/Anjali-LabTech-Limited-IPO"
+    }
+  ],
   "company": {
     "address": "Anjali House, 2nd & 3rd Floor, Plot No. 210-211, Opp. Gitanjali Petrol Pump, Varachha Road, Surat – 395 006, Gujarat, India.",
     "phone": "+91 261 255 4153 / 54",
@@ -147,5 +157,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-16T17:23:21Z"
+  "updated": "2026-12-17T00:17:25Z"
 }

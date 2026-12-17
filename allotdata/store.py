@@ -87,7 +87,7 @@ def _https(v, field):
 
 # Remote switches for the app and for this service, with what a missing one counts as.
 # greyMarket: unofficial figures. bseAutomation: automated reads of BSE by the phones AND BSE data on this service.
-FEATURES = {"greyMarket": False, "bseAutomation": True}
+FEATURES = {"greyMarket": False, "bseAutomation": True, "nseAutomation": True}
 RULE_HOSTS = ("www.sebi.gov.in", "www.npci.org.in", "www.bseindia.com", "www.nseindia.com", "www.incometaxindia.gov.in")
 
 
@@ -660,4 +660,10 @@ class Store:
                         continue
                     reason = "heading found in the document, content not read"
                 out.append({"slug": v["slug"], "name": v["name"], "section": section, "reason": reason})
+        # Daily coverage check (allotdata/weblist.py): an open mainboard IPO that we don't have at all.
+        p = os.path.join(self.root, "data", "coverage.json")
+        cov = _load(p) if os.path.exists(p) else {}
+        if cov.get("date") == today:
+            out += [{"slug": make_slug(n), "name": n, "section": "coverage",
+                     "reason": "open or opening tomorrow on other sites' lists, but not in our records"} for n in cov.get("missing") or []]
         return out

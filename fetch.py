@@ -28,7 +28,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import analysts, bhav, boa, boahistory, checks, company, greymarket, mufg, odds, preipo, quota, radar, rhp, sebi  # noqa: E402
+from allotdata import analysts, bhav, boa, boahistory, checks, company, greymarket, mufg, odds, preipo, quota, radar, rhp, sebi, weblist  # noqa: E402
 from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, GivenUp, PoliteClient, no_answer  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
@@ -462,6 +462,25 @@ class Run:
         self.source("greyMarket", bool(doc["ipos"]) or not on,
                     "; ".join([f"{len(doc['ipos'])} IPOs with a grey market price, {len(doc['unlisted'])} with an unlisted price (unofficial)"] + notes))
 
+    # ---------- 3d. third-party IPO list: the app's fallback while an exchange's own list can't be read; daily coverage check ----------
+    def web_list(self):
+        out = os.path.join(HERE, "public", "v1", "fallback.json")
+        prev = None
+        if os.path.exists(out):
+            with open(out, encoding="utf-8") as f:
+                prev = json.load(f)
+        today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")      # IST
+        doc, cov, notes = weblist.collect(self.client, prev, self.store.all(), today, self.log, blocked=Blocked)
+        with open(out, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+        with open(os.path.join(HERE, "data", "coverage.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(cov, f, ensure_ascii=False, indent=1)
+        for r in cov["table"]:
+            self.log(f"coverage: {r['name']} | {r['segment']} | {'+'.join(r['exchanges']) or '?'} | {r['openDate']} to {r['closeDate']} | "
+                     f"{'in our records' if r['official'] else 'not in our records'} | {', '.join(r['sites'])}")
+        self.source("ipoListFallback", bool(doc["ipos"]), "; ".join(
+            [f"{len(doc['ipos'])} open or upcoming IPOs; missing here: {', '.join(cov['missing']) or 'none'}"] + notes))
+
     # ---------- 4a. history from the Basis of Allotment + BSE bhavcopy (no BSE pages needed) ----------
     def _boa_listing(self, name, price, close, sub, sources):
         """A history row: issue price (Prospectus), final subscription (Basis of Allotment), listing day (BSE
@@ -734,6 +753,11 @@ def main():
             run.grey_market()
     except Exception as e:  # noqa: BLE001 - never hold up the official data
         run.log(f"grey_market failed: {type(e).__name__}: {e}")
+    try:
+        with run.client.limit(STEP_BUDGET_S):
+            run.web_list()
+    except Exception as e:  # noqa: BLE001 - never hold up the official data
+        run.log(f"web_list failed: {type(e).__name__}: {e}")
     run.mufg_page()
     try:
         with run.client.limit(STEP_BUDGET_S):

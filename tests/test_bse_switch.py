@@ -50,7 +50,7 @@ class BseSwitch(unittest.TestCase):
 
     def test_missing_counts_as_on_and_grey_stays_off(self):
         f = validate_rules({"schema": 1, "verified": "2026-12-16", "rules": {}})["features"]
-        self.assertEqual({"greyMarket": False, "bseAutomation": True}, f)
+        self.assertEqual({"greyMarket": False, "bseAutomation": True, "nseAutomation": True}, f)
 
     def test_on_publishes_listing_days(self):
         for on in (None, True):

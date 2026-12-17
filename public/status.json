@@ -1,73 +1,73 @@
 {
  "run": {
-  "started": "2026-12-17T14:34:23Z",
-  "finished": "2026-12-17T14:36:21Z",
+  "started": "2026-12-17T21:41:30Z",
+  "finished": "2026-12-17T21:44:02Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-17T14:34:24Z",
+   "at": "2026-12-17T21:41:35Z",
    "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-17T14:34:47Z",
+   "at": "2026-12-17T21:42:00Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-17T14:34:47Z",
+   "at": "2026-12-17T21:42:04Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-17T14:35:07Z",
+   "at": "2026-12-17T21:42:37Z",
    "note": "7 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-17T14:36:18Z",
+   "at": "2026-12-17T21:43:59Z",
    "note": "19 IPOs with a grey market price, 1 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-17T14:36:18Z",
-   "note": "16 open or upcoming IPOs; missing here: none"
+   "at": "2026-12-17T21:43:59Z",
+   "note": "12 open or upcoming IPOs; missing here: none"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-17T14:36:21Z",
+   "at": "2026-12-17T21:44:02Z",
    "note": "6 IPOs on the page, 16 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-17T14:36:21Z",
+   "at": "2026-12-17T21:44:02Z",
    "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-17T14:36:21Z",
+   "at": "2026-12-17T21:44:02Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-17T14:36:21Z",
+   "at": "2026-12-17T21:44:02Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-17T14:36:21Z",
+   "at": "2026-12-17T21:44:02Z",
    "note": "20 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-17T14:36:21Z",
+   "at": "2026-12-17T21:44:02Z",
    "note": "21 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-17T14:36:21Z",
+   "at": "2026-12-17T21:44:02Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -77,10 +77,6 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
-  "coverage: Alps Digital Devices | SME | NSE | 2026-12-15 to 2026-12-17 | not in our records | GMPWatch, IPOGyani",
-  "coverage: Dasra Healthcare | SME | NSE | 2026-12-15 to 2026-12-17 | not in our records | GMPWatch",
-  "coverage: Meta Tech Ventures | SME | BSE | 2026-12-15 to 2026-12-17 | not in our records | GMPWatch, IPOGyani",
-  "coverage: Paptech Corp | SME | BSE | 2026-12-15 to 2026-12-17 | not in our records | GMPWatch, IPOGyani",
   "coverage: Sillverton Industries | MAINBOARD | BSE+NSE | 2026-12-16 to 2026-12-18 | in our records | GMPWatch, IPOGyani",
   "coverage: Svatantra Microfin | MAINBOARD | BSE+NSE | 2026-12-16 to 2026-12-18 | in our records | GMPWatch, IPOGyani",
   "coverage: Appl Containers | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | GMPWatch, IPOGyani",
@@ -94,7 +90,7 @@
   "coverage: Sagar Defence Engineering | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
   "coverage: Supreet Chemicals | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani"
  ],
- "generated": "2026-12-17T14:36:21Z",
+ "generated": "2026-12-17T21:44:02Z",
  "counts": {
   "ipos": 31,
   "listings": 4,

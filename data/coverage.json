@@ -1,61 +1,6 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "table": [
-  {
-   "name": "Alps Digital Devices",
-   "segment": "SME",
-   "exchanges": [
-    "NSE"
-   ],
-   "openDate": "2026-12-15",
-   "closeDate": "2026-12-17",
-   "official": false,
-   "sites": [
-    "GMPWatch",
-    "IPOGyani"
-   ]
-  },
-  {
-   "name": "Dasra Healthcare",
-   "segment": "SME",
-   "exchanges": [
-    "NSE"
-   ],
-   "openDate": "2026-12-15",
-   "closeDate": "2026-12-17",
-   "official": false,
-   "sites": [
-    "GMPWatch"
-   ]
-  },
-  {
-   "name": "Meta Tech Ventures",
-   "segment": "SME",
-   "exchanges": [
-    "BSE"
-   ],
-   "openDate": "2026-12-15",
-   "closeDate": "2026-12-17",
-   "official": false,
-   "sites": [
-    "GMPWatch",
-    "IPOGyani"
-   ]
-  },
-  {
-   "name": "Paptech Corp",
-   "segment": "SME",
-   "exchanges": [
-    "BSE"
-   ],
-   "openDate": "2026-12-15",
-   "closeDate": "2026-12-17",
-   "official": false,
-   "sites": [
-    "GMPWatch",
-    "IPOGyani"
-   ]
-  },
   {
    "name": "Sillverton Industries",
    "segment": "MAINBOARD",

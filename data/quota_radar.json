@@ -107,6 +107,15 @@
    "url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/hunger-pangs-limited-drhp_105347.html",
    "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1792579400603.pdf",
    "quota": null
+  },
+  "https://www.sebi.gov.in/filings/public-issues/dec-2026/navi-limited-drhp_106341.html": {
+   "date": "2026-12-17",
+   "company": "Navi Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/navi-limited-drhp_106341.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797506740177.pdf",
+   "quota": null,
+   "parser": 2
   }
  },
  "backlog": []

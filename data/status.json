@@ -1,91 +1,79 @@
 {
  "run": {
-  "started": "2026-12-17T00:14:44Z",
-  "finished": "2026-12-17T03:37:45Z",
+  "started": "2026-12-17T06:23:44Z",
+  "finished": "2026-12-17T06:26:54Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-17T00:14:49Z",
-   "note": "25 filings read, 0 new IPOs"
+   "at": "2026-12-17T06:23:54Z",
+   "note": "25 filings read, 1 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-17T00:15:12Z",
+   "at": "2026-12-17T06:24:53Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-17T00:15:16Z",
+   "at": "2026-12-17T06:24:57Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
-  },
-  "bse": {
-   "ok": false,
-   "at": "2026-12-17T00:15:16Z",
-   "note": "HTTP 403 from www.bseindia.com. BSE pages not read on this run; live data stays on the phone."
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-17T00:16:00Z",
-   "note": "6 views for open and upcoming IPOs"
+   "at": "2026-12-17T06:25:31Z",
+   "note": "7 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-17T00:17:22Z",
-   "note": "18 IPOs with a grey market price, 0 with an unlisted price (unofficial); gmpwatch: no list"
+   "at": "2026-12-17T06:26:51Z",
+   "note": "19 IPOs with a grey market price, 1 with an unlisted price (unofficial)"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-17T00:17:25Z",
+   "at": "2026-12-17T06:26:54Z",
    "note": "6 IPOs on the page, 16 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-17T03:37:44Z",
-   "note": "5 documents read, 11 company sites searched"
+   "at": "2026-12-17T06:26:54Z",
+   "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-17T03:37:44Z",
-   "note": "3 listings added from Basis of Allotment + BSE bhavcopy"
+   "at": "2026-12-17T06:26:54Z",
+   "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-17T03:37:45Z",
+   "at": "2026-12-17T06:26:54Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-17T03:37:45Z",
+   "at": "2026-12-17T06:26:54Z",
    "note": "20 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-17T03:37:45Z",
+   "at": "2026-12-17T06:26:54Z",
    "note": "21 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-17T03:37:45Z",
+   "at": "2026-12-17T06:26:54Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
+  "Dates read from the RHP cover: Sagar Defence Engineering Limite 2026-12-22 – 2026-12-24",
+  "RHP read: Sagar Defence Engineering Limite",
   "UJIN PHARMA LIMITED: not saved (objects[2].amountCr: out of range)",
   "RHP read: Hotel Polo Towers Limited",
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
-  "RHP read: Jio Platforms Limited",
-  "BSE refused the browser: HTTP 403 from www.bseindia.com",
-  "Application counts from the Basis of Allotment (MUFG Intime): Crystal Crop Protection Limited",
-  "Application counts from the Basis of Allotment (MUFG Intime): Encube Ethicals Limited",
-  "Basis of Allotment unreadable for Foodlink F&B Holdings India Limited: ReadTimeout: HTTPSConnectionPool(host='in.mpms.mufg.com', port=443): Read timed out. (read timeout=120)",
-  "Application counts from the Basis of Allotment (MUFG Intime): Swara Baby Products Limited",
-  "Basis of Allotment unreadable for TMC TRANSFORMERS (INDIA) LIMITED: ReadTimeout: HTTPSConnectionPool(host='in.mpms.mufg.com', port=443): Read timed out. (read timeout=120)",
-  "History: Crystal Crop Protection Limited listed 2026-11-26 at ₹280",
-  "History: Encube Ethicals Limited listed 2026-12-10 at ₹950",
-  "History: Swara Baby Products Limited listed 2026-12-09 at ₹111"
+  "RHP read: Jio Platforms Limited"
  ],
  "pendingListings": {}
 }

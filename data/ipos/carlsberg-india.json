@@ -32,7 +32,17 @@
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
-  "analysts": [],
+  "analysts": [
+    {
+      "source": "canara",
+      "name": "Canara Bank Securities",
+      "raNo": "INH000001253",
+      "verdict": "SUBSCRIBE",
+      "original": "Subscribe",
+      "date": "2026-12-16",
+      "url": "https://www.canmoney.in/Reports/RR16122026fbc46.pdf"
+    }
+  ],
   "company": {
     "address": "4th Floor, Rectangle No. 1, Commercial Complex, D4 Saket, New Delhi - 110 017, India",
     "phone": "+91 124 6923530",
@@ -166,5 +176,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-17T00:17:50Z"
+  "updated": "2026-12-17T06:26:54Z"
 }

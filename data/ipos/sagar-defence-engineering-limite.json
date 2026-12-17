@@ -1,0 +1,189 @@
+{
+  "slug": "sagar-defence-engineering-limite",
+  "name": "Sagar Defence Engineering Limite",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "Services Limited",
+    "Private Limited"
+  ],
+  "exchanges": [],
+  "faceValue": 2.0,
+  "issue": {
+    "freshCr": 1200.0,
+    "ofsCr": 2209.5,
+    "totalCr": 3409.5,
+    "anchorShares": null,
+    "totalShares": null,
+    "mandateEnd": "17:00"
+  },
+  "applications": null,
+  "boaSubscription": null,
+  "openDate": "2026-12-22",
+  "closeDate": "2026-12-24",
+  "rhpDate": "2026-12-16",
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "preIpo": {
+    "deals": [],
+    "waca": {
+      "primary": 9.18,
+      "secondary": null,
+      "all": null
+    },
+    "wacaPage": 159
+  },
+  "analysts": [],
+  "company": {
+    "address": "101/104, Triveni Kripa, Opp. Ambaji Mandir, Carter Road No.3, Borivali East, Mumbai 400 066, Maharashtra, India",
+    "phone": "+91 21 3569 6300",
+    "email": "investor.relations@sagardefence.com",
+    "website": "https://www.sagardefence.com"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "sagardefence.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
+  },
+  "reservation": null,
+  "strengths": [
+    {
+      "title": "Maritime surface Unmanned surface vessels for intelligence, surveillance and reconnaissance Multi-mission surface…",
+      "detail": "Indian defence procurement is increasingly favouring indigenous technologies through initiatives such as the Positive Indigenisation Lists and the Make in India program."
+    }
+  ],
+  "risks": [
+    {
+      "title": "We derive almost all of our revenue from our top customer, i.e., the Government of India. Our top customer…",
+      "detail": "Our revenue is concentrated among a limited number of customers, in particular our top customer."
+    },
+    {
+      "title": "Our historical revenue and profitability have grown rapidly over Fiscals 2024 to 2026, driven by factors that may not…",
+      "detail": null
+    },
+    {
+      "title": "We propose to establish the Manufacturing and Technology Campus in Andhra Pradesh, India. The setting up of the…",
+      "detail": null
+    },
+    {
+      "title": "We may be unable to complete certain development programmes",
+      "detail": "We run concurrent development programmes across maritime surface, maritime sub-surface, aerial and land domains, including next-generation and cross-domain platforms."
+    },
+    {
+      "title": "Our Corporate Office and existing manufacturing operations are concentrated at two facilities (Plant I and Plant II)…",
+      "detail": null
+    },
+    {
+      "title": "We derive substantially all of our revenue from the sale of autonomous products. Our revenue from sale of our…",
+      "detail": "Our revenue is derived predominantly from the sale of autonomous products, with a smaller contribution from services."
+    }
+  ],
+  "objects": [
+    {
+      "text": "Funding of capital expenditure to be incurred for setting up of the Manufacturing and Technology Campus at Juvvaladinne Fishing Harbor, in Bogole Mandal, SPSR, Nellore District, in Andhra Pradesh",
+      "amountCr": 724.78
+    },
+    {
+      "text": "Funding purchase of new machinery for our facilities in Chakan, Pune, Maharashtra",
+      "amountCr": 82.72
+    },
+    {
+      "text": "Investment in research and development",
+      "amountCr": 170.0
+    },
+    {
+      "text": "Inorganic growth through unidentified acquisitions and other strategic initiatives and general corporate purposes",
+      "amountCr": null
+    }
+  ],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": [
+      {
+        "label": "H1 FY27",
+        "end": null,
+        "revenue": 222.24,
+        "pat": 101.61,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 170.46
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 254.59,
+        "pat": 87.9,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 54.62
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 103.88,
+        "pat": 30.86,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 28.43
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 39.5,
+        "pat": -6.26,
+        "assets": null,
+        "netWorth": null,
+        "borrowings": 72.21
+      }
+    ]
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797484057446.pdf",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/sagar-defence-engineering-limite-rhp_106311.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797484057446.pdf"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-17T06:24:37Z",
+    "checks": {
+      "financials": null,
+      "objects": null,
+      "issue": null,
+      "reservation": "none found",
+      "strengths": "fewer than 2 points",
+      "risks": null,
+      "shareholderQuota": null
+    },
+    "prefillVersion": 6,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation",
+      "issue"
+    ],
+    "absent": [],
+    "failedSince": "2026-12-17T06:24:37Z"
+  },
+  "notes": null,
+  "updated": "2026-12-17T06:26:54Z"
+}

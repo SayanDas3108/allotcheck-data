@@ -93,6 +93,25 @@ class CoverDatesTest(unittest.TestCase):
         self.assertEqual(sebi.parse_filing_pdf(html), "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF")
 
 
+class RefusedSectionTest(unittest.TestCase):
+    """Ujin Pharma, 17 Dec 2026: one impossible amount kept the whole IPO from being saved."""
+    def test_only_the_bad_section_is_left_out(self):
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, "data"))
+            run = fetch.Run(Store(d), client=None)
+            rec = {"name": "Ujin Pharma Limited", "closeDate": "2026-12-21", "openDate": "2026-12-17", "faceValue": 10,
+                   "objects": [{"text": "each aggregating up to ₹[●] million", "amountCr": 2708310.0}], "leadManagers": ["A Limited"]}
+            with mock.patch("builtins.print"):
+                saved = run._save_read(rec)
+            self.assertEqual(([], 10, ["A Limited"], "2026-12-21"), (saved["objects"], saved["faceValue"], saved["leadManagers"], saved["closeDate"]))
+            self.assertIn("objects[0].amountCr", run.status["log"][-1])
+
+    def test_cut_company_name(self):
+        from allotdata.sebi import company_name
+        self.assertEqual("Sagar Defence Engineering Limited", company_name("Sagar Defence Engineering Limite "))
+        self.assertEqual("Encube Ethicals Limited", company_name("Encube Ethicals Limited"))
+
+
 class StoreDatesTest(unittest.TestCase):
     def test_dates_and_mandate_validated_and_published(self):
         from allotdata.store import Invalid, validate

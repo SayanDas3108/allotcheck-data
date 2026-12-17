@@ -19,6 +19,7 @@ read is published in any case (RUN_BUDGET_S, STEP_BUDGET_S; the job's own timeou
 import argparse
 import json
 import os
+import re
 import signal
 import sys
 import time
@@ -178,6 +179,26 @@ class Run:
             self.log(f"{rec.get('name')}: not saved ({e})")
             return None
 
+    def _save_read(self, rec):
+        """Saves a record just read from its offer document. A section with an impossible value is left out (and noted
+        for review); it never costs the IPO its other sections (Ujin Pharma, 17 Dec 2026)."""
+        refused = {}
+        for _ in range(len(PREFILL_FIELDS)):
+            try:
+                saved = self.store.save(rec)
+                break
+            except Invalid as e:
+                field = re.match(r"\w*", str(e)).group(0)
+                if field not in PREFILL_FIELDS + ("shareholderQuota", "preIpo") or field in refused or rec.get(field) is None:
+                    self.log(f"{rec.get('name')}: not saved ({e})")
+                    return None
+                refused[field], rec[field] = str(e), None
+        else:
+            return None
+        if refused:
+            self.log(f"{rec['name']}: left out, " + "; ".join(refused.values()))
+        return saved
+
     def prefill(self, budget_s=RHP_BUDGET_S, clock=time.monotonic):
         """Reads every pending RHP (see pending_rhps), newest first, within [budget_s]; whatever is left after a
         large backlog is first in line next run."""
@@ -237,7 +258,7 @@ class Run:
             rv["present"], rv["absent"] = rhp.sections_in(pages)
             bad = any(r and r != "none found" for r in res.values())
             rv["failedSince"] = (rv.get("failedSince") or now_iso()) if bad else None
-            if self._save(rec):
+            if self._save_read(rec):
                 done += 1
                 self.log(f"{'RHP' if rec.get('rhpUrl') else 'Prospectus'} read: {rec['name']}")
 

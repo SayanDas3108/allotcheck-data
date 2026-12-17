@@ -16,6 +16,11 @@ FINAL_URL = "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&si
 _KIND = re.compile(r"\s*[–-]?\s*(Corrigendum to RHP|Addendum to RHP|Abridged Prospectus|RHP|Prospectus)\s*$", re.I)
 
 
+def company_name(s: str) -> str:
+    """SEBI's list cuts or mistypes the last word now and then ("Sagar Defence Engineering Limite", 17 Dec 2026)."""
+    return re.sub(r"\b(?:Limite|Limted|Limitd|Limied|Lmited|Limit)$", "Limited", s.strip(), flags=re.I)
+
+
 def parse_listing(html: str):
     """-> [{'date': 'YYYY-MM-DD', 'company': str, 'kind': 'RHP'|..., 'url': str}] for each row's main link."""
     soup = BeautifulSoup(html, "lxml")
@@ -44,7 +49,7 @@ def parse_listing(html: str):
         kind = "RHP" if kind.upper() == "RHP" else kind.title()
         if kind == "Prospectus" and re.search(r"abridged|red herring", title, re.I):
             continue
-        out.append({"date": date, "company": _KIND.sub("", title).strip(), "kind": kind, "url": a["href"]})
+        out.append({"date": date, "company": company_name(_KIND.sub("", title)), "kind": kind, "url": a["href"]})
     return out
 
 

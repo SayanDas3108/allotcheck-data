@@ -20,8 +20,71 @@
     "totalShares": null,
     "mandateEnd": "17:00"
   },
-  "applications": null,
-  "boaSubscription": null,
+  "applications": {
+    "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11980/BasisOfAllotment.pdf",
+    "lot": 23,
+    "asOf": "2026-12-18",
+    "rows": [
+      {
+        "category": "Retail",
+        "applied": 164375,
+        "valid": 158735,
+        "uniquePans": null,
+        "ratio": "18 : 77",
+        "reserved": 853582
+      },
+      {
+        "category": "sNII",
+        "applied": 6255,
+        "valid": 6158,
+        "uniquePans": null,
+        "ratio": "31 : 144",
+        "reserved": 426791
+      },
+      {
+        "category": "bNII",
+        "applied": 2885,
+        "valid": 2847,
+        "uniquePans": null,
+        "ratio": "27 : 29",
+        "reserved": 853582
+      },
+      {
+        "category": "Employee",
+        "applied": 1124,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 34423
+      },
+      {
+        "category": "QIB",
+        "applied": 26,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 2560748
+      },
+      {
+        "category": "Total",
+        "applied": 174690,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 8570248
+      }
+    ]
+  },
+  "boaSubscription": {
+    "overall": 2.41,
+    "qib": 1.97,
+    "nii": 5.35,
+    "snii": 4.89,
+    "bnii": 5.58,
+    "retail": 5.37,
+    "employee": 2.5
+  },
   "openDate": "2026-12-04",
   "closeDate": "2026-12-08",
   "rhpDate": "2026-11-30",
@@ -105,7 +168,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-17T22:12:32Z",
+    "prefilledAt": "2026-12-18T05:31:05Z",
     "checks": {
       "financials": "fewer than 2 periods",
       "objects": null,
@@ -126,9 +189,9 @@
     ],
     "absent": [],
     "failedSince": "2026-12-12T10:43:49Z",
-    "boaSearchedAt": "2026-12-17T02:18:45Z",
-    "boaSearches": 4
+    "boaSearchedAt": "2026-12-18T05:34:29Z",
+    "boaSearches": 5
   },
   "notes": null,
-  "updated": "2026-12-17T22:13:06Z"
+  "updated": "2026-12-18T05:34:44Z"
 }

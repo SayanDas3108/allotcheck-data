@@ -58,6 +58,25 @@
    }
   },
   {
+   "name": "Foodlink F&B Holdings India Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-03",
+   "issuePrice": 191.0,
+   "listingOpen": 192.15,
+   "dayHigh": 201.6,
+   "dayLow": 186.65,
+   "overall": 2.23,
+   "retail": 7.6,
+   "qib": 1.75,
+   "nii": 3.03,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261203_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11973/BasisOfAllotment.pdf",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796366471304.pdf",
+    "site": "foodlink.global"
+   }
+  },
+  {
    "name": "Crystal Crop Protection Limited",
    "segment": "MAINBOARD",
    "listedOn": "2026-11-26",

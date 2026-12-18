@@ -1,73 +1,73 @@
 {
  "run": {
-  "started": "2026-12-17T22:12:13Z",
-  "finished": "2026-12-17T22:13:06Z",
+  "started": "2026-12-18T05:30:47Z",
+  "finished": "2026-12-18T05:34:44Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-17T22:12:13Z",
+   "at": "2026-12-18T05:30:54Z",
    "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-17T22:12:43Z",
+   "at": "2026-12-18T05:31:15Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-17T22:12:43Z",
+   "at": "2026-12-18T05:31:19Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-17T22:13:02Z",
-   "note": "7 views for open and upcoming IPOs"
+   "at": "2026-12-18T05:32:38Z",
+   "note": "7 views for open and upcoming IPOs; kc unreadable"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-17T22:13:02Z",
-   "note": "19 IPOs with a grey market price, 1 with an unlisted price (unofficial)"
+   "at": "2026-12-18T05:33:54Z",
+   "note": "17 IPOs with a grey market price, 1 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-17T22:13:02Z",
+   "at": "2026-12-18T05:33:54Z",
    "note": "12 open or upcoming IPOs; missing here: none"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-17T22:13:06Z",
+   "at": "2026-12-18T05:33:56Z",
    "note": "6 IPOs on the page, 16 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-17T22:13:06Z",
-   "note": "0 documents read, 0 company sites searched"
+   "at": "2026-12-18T05:34:44Z",
+   "note": "2 documents read, 8 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-17T22:13:06Z",
-   "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
+   "at": "2026-12-18T05:34:44Z",
+   "note": "1 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-17T22:13:06Z",
+   "at": "2026-12-18T05:34:44Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-17T22:13:06Z",
+   "at": "2026-12-18T05:34:44Z",
    "note": "20 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-17T22:13:06Z",
-   "note": "21 past issues with official allotment data"
+   "at": "2026-12-18T05:34:44Z",
+   "note": "22 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-17T22:13:06Z",
+   "at": "2026-12-18T05:34:44Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -77,6 +77,7 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
+  "Analyst source kc unreadable: GivenUp: kcsecurities.com did not answer 3 times on this run",
   "coverage: Sillverton Industries | MAINBOARD | BSE+NSE | 2026-12-16 to 2026-12-18 | in our records | GMPWatch, IPOGyani",
   "coverage: Svatantra Microfin | MAINBOARD | BSE+NSE | 2026-12-16 to 2026-12-18 | in our records | GMPWatch, IPOGyani",
   "coverage: Appl Containers | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | GMPWatch, IPOGyani",
@@ -88,12 +89,15 @@
   "coverage: Apar Advertisers | SME | BSE | 2026-12-18 to 2026-12-22 | not in our records | GMPWatch",
   "coverage: Krishna Buildspace | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
   "coverage: Sagar Defence Engineering | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
-  "coverage: Supreet Chemicals | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani"
+  "coverage: Supreet Chemicals | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
+  "Application counts from the Basis of Allotment (MUFG Intime): Foodlink F&B Holdings India Limited",
+  "Application counts from the Basis of Allotment (MUFG Intime): TMC TRANSFORMERS (INDIA) LIMITED",
+  "History: Foodlink F&B Holdings India Limited listed 2026-12-03 at ₹192.15"
  ],
- "generated": "2026-12-17T22:13:06Z",
+ "generated": "2026-12-18T05:34:44Z",
  "counts": {
   "ipos": 31,
-  "listings": 4,
+  "listings": 5,
   "needsReview": 4
  }
 }

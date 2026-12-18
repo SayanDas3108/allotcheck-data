@@ -636,6 +636,39 @@
     "snii": 0.3916
    },
    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11976/BasisOfAllotment.pdf"
+  },
+  "TMCTRANSFORMERS": {
+   "applications": {
+    "Employee": 1124,
+    "QIB": 26,
+    "Retail": 164375,
+    "Total": 174690,
+    "bNII": 2885,
+    "sNII": 6255
+   },
+   "closeDate": "2026-12-08",
+   "issuePrice": 642.0,
+   "key": "TMCTRANSFORMERS",
+   "lot": 23,
+   "name": "TMC TRANSFORMERS (INDIA) LIMITED",
+   "ratios": {
+    "Retail": "18 : 77",
+    "bNII": "27 : 29",
+    "sNII": "31 : 144"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 550.0,
+   "sizeFrom": "prospectus",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 5.58,
+    "nii": 5.35,
+    "overall": 2.41,
+    "qib": 1.97,
+    "retail": 5.37,
+    "snii": 4.89
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11980/BasisOfAllotment.pdf"
   }
  }
 }

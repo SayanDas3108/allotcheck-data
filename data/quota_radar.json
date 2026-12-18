@@ -116,6 +116,15 @@
    "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797506740177.pdf",
    "quota": null,
    "parser": 2
+  },
+  "https://www.sebi.gov.in/filings/public-issues/dec-2026/prasaditya-arc-limited-drhp_106354.html": {
+   "date": "2026-12-17",
+   "company": "PRASADITYA ARC LIMITED",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/prasaditya-arc-limited-drhp_106354.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797585784422.pdf",
+   "quota": null,
+   "parser": 2
   }
  },
  "backlog": []

@@ -46,7 +46,17 @@
     },
     "wacaPage": 124
   },
-  "analysts": [],
+  "analysts": [
+    {
+      "source": "sushil",
+      "name": "Sushil Finance",
+      "raNo": "INH000000867",
+      "verdict": "SUBSCRIBE",
+      "original": "Subscribe with a Moderate Allocation",
+      "date": "2026-12-18",
+      "url": "https://www.sushilfinance.com/blogs/IPO-Note/Supreet-Chemicals-Limited-IPO"
+    }
+  ],
   "company": {
     "address": "Plot No. A1/5401 and 5402, Fourth Phase, G.I.D.C., Pardi, Vapi, Gujarat – 396 195, India",
     "phone": "+91 2602422624",
@@ -158,5 +168,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-18T05:34:29Z"
+  "updated": "2026-12-18T12:45:20Z"
 }

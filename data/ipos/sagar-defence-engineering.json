@@ -39,7 +39,17 @@
     },
     "wacaPage": 159
   },
-  "analysts": [],
+  "analysts": [
+    {
+      "source": "sushil",
+      "name": "Sushil Finance",
+      "raNo": "INH000000867",
+      "verdict": "SUBSCRIBE",
+      "original": "SUBSCRIBE",
+      "date": "2026-12-18",
+      "url": "https://www.sushilfinance.com/blogs/IPO-Note/Sagar-Defence-Engineering-Limited-IPO"
+    }
+  ],
   "company": {
     "address": "101/104, Triveni Kripa, Opp. Ambaji Mandir, Carter Road No.3, Borivali East, Mumbai 400 066, Maharashtra, India",
     "phone": "+91 21 3569 6300",
@@ -162,7 +172,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-17T06:24:37Z",
+    "prefilledAt": "2026-12-18T12:41:47Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -185,5 +195,5 @@
     "failedSince": "2026-12-17T06:24:37Z"
   },
   "notes": null,
-  "updated": "2026-12-18T05:34:29Z"
+  "updated": "2026-12-18T12:45:20Z"
 }

@@ -2,7 +2,7 @@
  "date": "2026-12-19",
  "table": [
   {
-   "name": "APPL Containers",
+   "name": "Appl Containers",
    "segment": "MAINBOARD",
    "exchanges": [
     "BSE",
@@ -12,6 +12,7 @@
    "closeDate": "2026-12-21",
    "official": true,
    "sites": [
+    "GMPWatch",
     "IPOGyani"
    ]
   },
@@ -26,6 +27,7 @@
    "closeDate": "2026-12-21",
    "official": true,
    "sites": [
+    "GMPWatch",
     "IPOGyani"
    ]
   },
@@ -39,6 +41,7 @@
    "closeDate": "2026-12-21",
    "official": false,
    "sites": [
+    "GMPWatch",
     "IPOGyani"
    ]
   },
@@ -53,6 +56,7 @@
    "closeDate": "2026-12-21",
    "official": true,
    "sites": [
+    "GMPWatch",
     "IPOGyani"
    ]
   },
@@ -67,6 +71,7 @@
    "closeDate": "2026-12-21",
    "official": true,
    "sites": [
+    "GMPWatch",
     "IPOGyani"
    ]
   },
@@ -81,6 +86,7 @@
    "closeDate": "2026-12-22",
    "official": true,
    "sites": [
+    "GMPWatch",
     "IPOGyani"
    ]
   },
@@ -94,6 +100,7 @@
    "closeDate": "2026-12-22",
    "official": false,
    "sites": [
+    "GMPWatch",
     "IPOGyani"
    ]
   },

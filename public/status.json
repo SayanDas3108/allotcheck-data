@@ -1,73 +1,73 @@
 {
  "run": {
-  "started": "2026-12-18T22:06:25Z",
-  "finished": "2026-12-18T22:08:27Z",
+  "started": "2026-12-19T04:41:53Z",
+  "finished": "2026-12-19T04:44:21Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-18T22:06:25Z",
+   "at": "2026-12-19T04:41:58Z",
    "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-18T22:07:04Z",
+   "at": "2026-12-19T04:42:29Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-18T22:07:04Z",
+   "at": "2026-12-19T04:42:33Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-18T22:07:15Z",
-   "note": "10 views for open and upcoming IPOs"
+   "at": "2026-12-19T04:43:03Z",
+   "note": "7 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-18T22:08:22Z",
-   "note": "17 IPOs with a grey market price, 1 with an unlisted price (unofficial)"
+   "at": "2026-12-19T04:44:01Z",
+   "note": "15 IPOs with a grey market price, 0 with an unlisted price (unofficial); gmpwatch: no list (12176 characters, title \"One moment, please...\")"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-18T22:08:22Z",
-   "note": "10 open or upcoming IPOs; missing here: none"
+   "at": "2026-12-19T04:44:01Z",
+   "note": "9 open or upcoming IPOs; missing here: none; gmpwatch: no list in the page"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-18T22:08:26Z",
+   "at": "2026-12-19T04:44:04Z",
    "note": "7 IPOs on the page, 17 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-18T22:08:26Z",
-   "note": "0 documents read, 0 company sites searched"
+   "at": "2026-12-19T04:44:21Z",
+   "note": "0 documents read, 6 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-18T22:08:27Z",
+   "at": "2026-12-19T04:44:21Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-18T22:08:27Z",
+   "at": "2026-12-19T04:44:21Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-18T22:08:27Z",
+   "at": "2026-12-19T04:44:21Z",
    "note": "20 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-18T22:08:27Z",
+   "at": "2026-12-19T04:44:21Z",
    "note": "22 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-18T22:08:27Z",
+   "at": "2026-12-19T04:44:21Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -80,18 +80,17 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
-  "coverage: Appl Containers | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | GMPWatch, IPOGyani",
-  "coverage: Carlsberg India | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | GMPWatch, IPOGyani",
-  "coverage: Harit Industries | SME | NSE | 2026-12-17 to 2026-12-21 | not in our records | GMPWatch, IPOGyani",
-  "coverage: Hotel Polo Towers | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | GMPWatch, IPOGyani",
-  "coverage: Ujin Pharma | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | GMPWatch, IPOGyani",
-  "coverage: Anjali Labtech | MAINBOARD | BSE+NSE | 2026-12-18 to 2026-12-22 | in our records | GMPWatch, IPOGyani",
-  "coverage: Apar Advertisers | SME | BSE | 2026-12-18 to 2026-12-22 | not in our records | GMPWatch",
+  "coverage: APPL Containers | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | IPOGyani",
+  "coverage: Carlsberg India | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | IPOGyani",
+  "coverage: Harit Industries | SME | NSE | 2026-12-17 to 2026-12-21 | not in our records | IPOGyani",
+  "coverage: Hotel Polo Towers | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | IPOGyani",
+  "coverage: Ujin Pharma | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | IPOGyani",
+  "coverage: Anjali Labtech | MAINBOARD | BSE+NSE | 2026-12-18 to 2026-12-22 | in our records | IPOGyani",
   "coverage: Krishna Buildspace | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
   "coverage: Sagar Defence Engineering | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
   "coverage: Supreet Chemicals | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani"
  ],
- "generated": "2026-12-18T22:08:27Z",
+ "generated": "2026-12-19T04:44:21Z",
  "counts": {
   "ipos": 31,
   "listings": 5,

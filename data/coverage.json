@@ -85,6 +85,19 @@
    ]
   },
   {
+   "name": "Apar Advertisers",
+   "segment": "SME",
+   "exchanges": [
+    "BSE"
+   ],
+   "openDate": "2026-12-18",
+   "closeDate": "2026-12-22",
+   "official": false,
+   "sites": [
+    "IPOGyani"
+   ]
+  },
+  {
    "name": "Krishna Buildspace",
    "segment": "MAINBOARD",
    "exchanges": [

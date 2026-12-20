@@ -145,6 +145,20 @@
    "sites": [
     "IPOGyani"
    ]
+  },
+  {
+   "name": "Transline Technologies Limited",
+   "segment": "MAINBOARD",
+   "exchanges": [
+    "BSE",
+    "NSE"
+   ],
+   "openDate": "2026-12-28",
+   "closeDate": "2026-12-30",
+   "official": false,
+   "sites": [
+    "IPOGyani"
+   ]
   }
  ],
  "missing": []

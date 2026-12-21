@@ -125,6 +125,15 @@
    "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797585784422.pdf",
    "quota": null,
    "parser": 2
+  },
+  "https://www.sebi.gov.in/filings/public-issues/dec-2026/oswal-cables-limited-addendum-drhp_106389.html": {
+   "date": "2026-12-11",
+   "company": "OSWAL CABLES LIMITED - Addendum",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oswal-cables-limited-addendum-drhp_106389.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797833502050.pdf",
+   "quota": null,
+   "parser": 2
   }
  },
  "backlog": []

@@ -28,8 +28,8 @@
   "openDate": "2026-12-16",
   "closeDate": "2026-12-18",
   "rhpDate": "2026-12-11",
-  "issuePrice": null,
-  "prospectusUrl": null,
+  "issuePrice": 110.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797832965375.pdf",
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -229,8 +229,10 @@
       "issue"
     ],
     "absent": [],
-    "failedSince": null
+    "failedSince": null,
+    "boaSearchedAt": "2026-12-21T12:44:23Z",
+    "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-21T05:50:36Z"
+  "updated": "2026-12-21T12:45:26Z"
 }

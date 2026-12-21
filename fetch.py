@@ -28,7 +28,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import analysts, bhav, boa, boahistory, checks, company, greymarket, mufg, odds, preipo, quota, radar, rhp, sebi, weblist  # noqa: E402
+from allotdata import analysts, bhav, boa, boahistory, checks, company, greymarket, mufg, odds, preipo, quota, radar, rhp, rules, sebi, weblist  # noqa: E402
 from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, GivenUp, PoliteClient, no_answer  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
@@ -93,6 +93,18 @@ class Run:
 
     def source(self, name, ok, note=None):
         self.status["sources"][name] = {"ok": ok, "at": now_iso(), "note": note}
+
+    def investor_rules(self):
+        """Limits, times and tax rates of the app's cards, read from the official documents (allotdata/rules.py), at most
+        once a week each. Returns False when a rule could not be read from its document any more."""
+        path = self.store.rules_path
+        old = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+        st, notes, bad = rules.read(lambda u: self.client.get(u, ttl=7 * 86400, binary=True), _pages, old)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(st, f, ensure_ascii=False, indent=1, sort_keys=True)
+        self.source("rules", not bad, f"{len(st['rules'])} of {len(rules.RULES)} rules read from their documents"
+                    + "".join(f"; {x}" for x in bad + notes))
+        return not bad
 
     # ---------- 1. SEBI RHP list + RHP pre-fill ----------
     def sebi_rhps(self):
@@ -448,7 +460,7 @@ class Run:
     def grey_market(self):
         out = os.path.join(HERE, "public", "v1", "gmp.json")
         with open(os.path.join(HERE, "rules", "rules.json"), encoding="utf-8") as f:
-            on = store_mod.validate_rules(json.load(f))["features"]["greyMarket"]
+            on = store_mod.validate_rules({**json.load(f), "rules": {}})["features"]["greyMarket"]
         prev = None
         if os.path.exists(out):
             with open(out, encoding="utf-8") as f:
@@ -758,6 +770,12 @@ def main():
             run.web_list()
     except Exception as e:  # noqa: BLE001 - never hold up the official data
         run.log(f"web_list failed: {type(e).__name__}: {e}")
+    try:
+        with run.client.limit(STEP_BUDGET_S):
+            failed = not run.investor_rules() or failed
+    except Exception as e:  # noqa: BLE001
+        failed = True
+        run.log(f"investor_rules failed: {type(e).__name__}: {e}")
     run.mufg_page()
     try:
         with run.client.limit(STEP_BUDGET_S):

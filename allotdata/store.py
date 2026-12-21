@@ -88,30 +88,34 @@ def _https(v, field):
 # Remote switches for the app and for this service, with what a missing one counts as.
 # greyMarket: unofficial figures. bseAutomation: automated reads of BSE by the phones AND BSE data on this service.
 FEATURES = {"greyMarket": False, "bseAutomation": True, "nseAutomation": True}
-RULE_HOSTS = ("www.sebi.gov.in", "www.npci.org.in", "www.bseindia.com", "www.nseindia.com", "www.incometaxindia.gov.in")
+RULE_HOSTS = ("www.sebi.gov.in", "www.indiabudget.gov.in")
 
 
 def validate_rules(doc: dict) -> dict:
-    """rules/rules.json: every rule has text and a named official source; a link must be on an official host; a
-    numeric value must be a positive amount. Raises Invalid otherwise (the build then fails rather than publish it)."""
+    """Switches (rules/rules.json) + rules (data/rules_read.json, written by allotdata/rules.py only): every rule has
+    text, a named official source with its link, the page and the day it was read; a numeric value must be a positive
+    amount. A value without a page and a read date was typed by somebody and is refused. Raises Invalid otherwise (the
+    build then fails rather than publish it)."""
     from urllib.parse import urlparse
-    if doc.get("schema") != 1 or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", doc.get("verified") or ""):
-        raise Invalid("rules: schema 1 and a verified date are required")
+    if doc.get("schema") != 1:
+        raise Invalid("rules: schema 1 is required")
     out = {}
     for k, r in (doc.get("rules") or {}).items():
         if not re.fullmatch(r"[A-Za-z]{2,40}", k) or not _str(r.get("text"), f"rules.{k}.text", 400) or not _str(r.get("source"), f"rules.{k}.source", 300):
             raise Invalid(f"rules.{k}: text and source are required")
         url = r.get("url")
-        if url is not None and (not url.startswith("https://") or urlparse(url).hostname not in RULE_HOSTS):
+        if not url or not url.startswith("https://") or urlparse(url).hostname not in RULE_HOSTS:
             raise Invalid(f"rules.{k}: link must be an official https page")
         v = r.get("value")
         if v is not None and (not isinstance(v, (int, float)) or v <= 0):
             raise Invalid(f"rules.{k}: value must be a positive number")
-        out[k] = {"value": v, "text": r["text"], "source": r["source"], "url": url}
+        if not isinstance(r.get("page"), int) or not r.get("quote") or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", r.get("read") or ""):
+            raise Invalid(f"rules.{k}: only rules read from the document (page, sentence, day) are published")
+        out[k] = {"value": v, "text": r["text"], "source": r["source"], "url": url, "page": r["page"], "read": r["read"]}
     feats = doc.get("features") or {}
     if any(k not in FEATURES or not isinstance(v, bool) for k, v in feats.items()):
         raise Invalid("rules.features: only known switches, true or false")
-    return {"schema": 1, "verified": doc["verified"], "features": {k: feats.get(k, d) for k, d in FEATURES.items()}, "rules": out}
+    return {"schema": 1, "verified": min((r["read"] for r in out.values()), default=None), "features": {k: feats.get(k, d) for k, d in FEATURES.items()}, "rules": out}
 
 
 def validate(rec: dict) -> dict:
@@ -531,7 +535,11 @@ class Store:
     def feature(self, name: str) -> bool:
         """A switch from rules/rules.json (its default when there is no rules file)."""
         p = os.path.join(self.root, "rules", "rules.json")
-        return validate_rules(_load(p))["features"][name] if os.path.exists(p) else FEATURES[name]
+        return validate_rules({**_load(p), "rules": {}})["features"][name] if os.path.exists(p) else FEATURES[name]
+
+    @property
+    def rules_path(self):
+        return os.path.join(self.root, "data", "rules_read.json")
 
     def drop_bse(self) -> None:
         """bseAutomation is off: no BSE figure stays in the data folder (listing days, listings, issue-page details).
@@ -594,7 +602,8 @@ class Store:
         src_rules = os.path.join(self.root, "rules", "rules.json")
         if os.path.exists(src_rules):
             with open(os.path.join(v1, "rules.json"), "w", encoding="utf-8") as f:
-                json.dump(validate_rules(_load(src_rules)), f, ensure_ascii=False, separators=(",", ":"))
+                read = _load(self.rules_path)["rules"] if os.path.exists(self.rules_path) else {}
+                json.dump(validate_rules({**_load(src_rules), "rules": read}), f, ensure_ascii=False, separators=(",", ":"))
         # Registrar page selectors for the app, signed with Ed25519 (tools/sign_adapters.py): copied byte for byte,
         # because the signature covers the exact bytes. Unsigned files are never published.
         src_ad = os.path.join(self.root, "adapters", "adapters.json")

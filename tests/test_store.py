@@ -313,27 +313,14 @@ class ReviewNoiseTest(unittest.TestCase):
 
 
 class RulesTest(unittest.TestCase):
-    def test_shipped_rules_validate_and_link_only_official_pages(self):
-        import json as _json
-        from allotdata.store import validate_rules
-        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        with open(os.path.join(here, "rules", "rules.json"), encoding="utf-8") as f:
-            doc = validate_rules(_json.load(f))
-        r = doc["rules"]
-        self.assertEqual(r["retailMaxInr"]["value"], 200000)
-        self.assertEqual(r["upiMaxInr"]["value"], 500000)
-        official = ("https://www.sebi.gov.in/", "https://www.incometaxindia.gov.in/")
-        self.assertTrue(all(x["url"] is None or x["url"].startswith(official) for x in r.values()))
-        # Tax estimate inputs (F4 holdings): Income Tax Department pages, transfers on or after 23 July 2024.
-        self.assertEqual([r[k]["value"] for k in ("stcgRatePct", "ltcgRatePct", "ltcgExemptInr", "ltcgHoldMonths", "cessPct")], [20, 12.5, 125000, 12, 4])
-        self.assertTrue(r["ltcgRatePct"]["url"].startswith("https://www.incometaxindia.gov.in/"))
-
     def test_rule_without_source_or_with_unofficial_link_is_refused(self):
         from allotdata.store import Invalid, validate_rules
-        base = {"schema": 1, "verified": "2026-12-12"}
+        base = {"schema": 1}
+        read = {"text": "t", "source": "s", "url": "https://www.sebi.gov.in/a.pdf", "page": 1, "quote": "q", "read": "2026-12-21"}
         with self.assertRaises(Invalid):
-            validate_rules({**base, "rules": {"x": {"text": "t"}}})
+            validate_rules({**base, "rules": {"xx": {"text": "t"}}})
         with self.assertRaises(Invalid):
-            validate_rules({**base, "rules": {"x": {"text": "t", "source": "s", "url": "https://example.com/a"}}})
+            validate_rules({**base, "rules": {"xx": {**read, "url": "https://example.com/a"}}})
         with self.assertRaises(Invalid):
-            validate_rules({**base, "rules": {"x": {"text": "t", "source": "s", "value": -1}}})
+            validate_rules({**base, "rules": {"xx": {**read, "value": -1}}})
+        self.assertEqual(5, validate_rules({**base, "rules": {"xx": {**read, "value": 5}}})["rules"]["xx"]["value"])

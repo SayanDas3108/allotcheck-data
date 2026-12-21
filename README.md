@@ -8,6 +8,7 @@ each with its source, link and time; a test fails if one reaches an official fil
 |---|---|
 | `/v1/ipos.json` | IPO master: dates, band, lot, full issue size (pre-anchor), registrar, lead managers, objects, financials, strengths/risks, reservation, fresh/OFS, shareholder quota, documents, official issue price, listings |
 | `/v1/history.json` | Listed IPOs: official issue price, BSE listing-day open/high/low, final subscription, with source links |
+| `/v1/rules.json` | The switches of `rules/rules.json` + investor limits, times and tax rates, each **read from its official document** (`allotdata/rules.py`): SEBI's ICDR FAQs, ICDR Regulations and General Information Document, the Finance Bill. Page and read date per value; the sentence it came from is in `data/rules_read.json`. A sentence that is no longer there = no value, and the run fails |
 | `/v1/gmp.json` | **Unofficial**: GMP by day per IPO and unlisted-share dealer quotes by day, from third-party sites (`allotdata/greymarket.py`). Never part of the official data, never used for sorting, odds or history. Off switch: `rules/rules.json` → `"features": {"greyMarket": false}` |
 | `rules.json` → `features.bseAutomation` | Switch for everything automated with BSE (missing = **on**). `false`: the phones stop reading BSE; this service reads no bhavcopy and no BSE page, empties `listings` / `listingDays` and its stored BSE figures. After switching back on, run `fetch.py --backfill 730` once. (Old versions stay in the git history.) |
 | `/status.json` | Last run: time, ok, each source's state, counts, needs-review count |
@@ -53,10 +54,11 @@ only (except `gmp.json`), no private APIs, no getting round bot protection, neve
 | `adapter-health.yml` | daily | a registrar page changed (opens an issue); pages are loaded without a PAN |
 | `watchdog.yml` | after every run, every 6 h, daily from the Worker | Never fails for others: it opens one issue, assigned to the owner (= an e-mail), when a workflow failed twice in a row, a token expires within 14 days, or the Worker is silent for 3 days; starts a failed fetch again (3 times at most); closes its issues itself |
 | `tests.yml` | push / PR | unit tests fail |
+| `provenance.yml` | every push that isn't the bot's | somebody changed a file in `data/` or `public/` by hand (the privacy page may be edited) |
 
 ## Without anyone watching
 
-- Nothing here needs a PC: every producer is a step of `fetch.yml`. By hand only: `rules/rules.json` (limits and switches, edited in GitHub's web page) and
+- Nothing here needs a PC: every producer is a step of `fetch.yml`. By hand only: `rules/rules.json` (the owner's switches, no figures) and
   `adapters/` (signed with a key that exists only on the owner's PC, `tools/sign_adapters.py`).
 - Time limits: 45 s without a byte = no answer; a host is left alone for the run after 3 of those; 20 min per optional step; no new request after 150 min;
   the build always runs. A network failure never marks a document as read.

@@ -1,0 +1,26 @@
+name: provenance
+# The published figures come only from fetch.yml. Its own pushes (automatic token) never start this workflow, so every
+# push seen here is somebody's: it must not change a data file. The privacy page is text and may be edited.
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  no-hand-edits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          changed=$(git log --format= --name-only "$BEFORE..$AFTER" -- data public ':!public/privacy' | sort -u)
+          if [ -n "$changed" ]; then
+            echo "::error::Data files changed by hand; only the fetch workflow may write them"
+            echo "$changed"; exit 1
+          fi
+          echo "No data file changed by this push."

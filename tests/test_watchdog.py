@@ -42,6 +42,10 @@ class Watchdog(unittest.TestCase):
         self.assertIsNone(w.worker_silent([run("success", title="watchdog", at="2026-12-01T00:00:00Z")], now))     # never called
         self.assertIsNone(w.worker_silent([run("success", title="watchdog · Worker", at="2026-12-16T00:00:00Z")], now))
         self.assertEqual(4, w.worker_silent([run("success", title="watchdog · Worker", at="2026-12-13T00:00:00Z")], now))
+        # The older Worker doesn't call the watchdog, but it starts health: its silence is noticed all the same.
+        health = dict(run("success", title="health", at="2026-12-13T00:00:00Z"), workflowName="health")
+        self.assertEqual(4, w.worker_silent([health], now))
+        self.assertIsNone(w.worker_silent([health, dict(health, createdAt="2026-12-17T04:40:00Z")], now))
 
 
 if __name__ == "__main__":

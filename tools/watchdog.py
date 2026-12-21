@@ -6,7 +6,8 @@
 - A scheduled workflow that GitHub switched off (60 days without activity) -> switched on again.
 - A token that expires within WARN_DAYS days -> an issue. Its date comes from the Cloudflare Worker, which reads it from
   GitHub's own answer once a day, or from ops/tokens.json (dates only, never a token).
-- The Worker called before but not for WORKER_SILENT_DAYS days -> an issue: its token has probably expired.
+- The Worker called before but not for WORKER_SILENT_DAYS days -> an issue: its token has probably expired. A health run
+  that was "dispatched" counts as its call: only the Worker starts health that way (13 times in 18-21 Dec 2026).
 
 Uses the gh CLI with the workflow's own GITHUB_TOKEN. Nothing about users exists here.
 
@@ -66,7 +67,8 @@ def expiring(tokens, today):
 
 def worker_silent(runs, now):
     """Days since the Worker's last call; None while it has never called, or called recently."""
-    at = [datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")) for r in runs if "Worker" in (r.get("displayTitle") or "")]
+    at = [datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")) for r in runs
+          if "Worker" in (r.get("displayTitle") or "") or r.get("workflowName") == "health"]
     days = (now - max(at)).days if at else 0
     return days if days >= WORKER_SILENT_DAYS else None
 
@@ -132,6 +134,7 @@ def main():
     if os.environ.get("TOKEN_EXPIRES"):
         tokens["GH_TOKEN in the Cloudflare Worker"] = os.environ["TOKEN_EXPIRES"]
     calls = json.loads(gh("run", "list", "--workflow", SELF, "--event", "workflow_dispatch", "--limit", "20", "--json", "createdAt,displayTitle", check=False) or "[]")
+    calls += json.loads(gh("run", "list", "--workflow", "health.yml", "--event", "workflow_dispatch", "--limit", "5", "--json", "createdAt,displayTitle,workflowName", check=False) or "[]")
     want = wanted({k: v for k, v in runs.items() if k != SELF}, tokens, now.date(), worker_silent(calls, now))
     have = {i["title"]: i["number"] for i in json.loads(gh("issue", "list", "--label", LABEL, "--state", "open", "--limit", "100", "--json", "number,title"))}
     for t, text in want.items():

@@ -1,73 +1,78 @@
 {
  "run": {
-  "started": "2026-12-21T04:41:28Z",
-  "finished": "2026-12-21T04:44:17Z",
+  "started": "2026-12-21T05:07:41Z",
+  "finished": "2026-12-21T05:09:29Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-21T04:41:33Z",
+   "at": "2026-12-21T05:07:41Z",
    "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-21T04:42:16Z",
+   "at": "2026-12-21T05:08:23Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-21T04:42:20Z",
+   "at": "2026-12-21T05:08:23Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-21T04:43:00Z",
+   "at": "2026-12-21T05:08:34Z",
    "note": "7 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-21T04:43:53Z",
+   "at": "2026-12-21T05:08:34Z",
    "note": "14 IPOs with a grey market price, 0 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-21T04:43:53Z",
+   "at": "2026-12-21T05:08:34Z",
    "note": "11 open or upcoming IPOs; missing here: none"
+  },
+  "rules": {
+   "ok": true,
+   "at": "2026-12-21T05:09:25Z",
+   "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-21T04:43:55Z",
+   "at": "2026-12-21T05:09:29Z",
    "note": "7 IPOs on the page, 17 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-21T04:44:17Z",
-   "note": "0 documents read, 6 company sites searched"
+   "at": "2026-12-21T05:09:29Z",
+   "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-21T04:44:17Z",
+   "at": "2026-12-21T05:09:29Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-21T04:44:17Z",
+   "at": "2026-12-21T05:09:29Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-21T04:44:17Z",
+   "at": "2026-12-21T05:09:29Z",
    "note": "20 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-21T04:44:17Z",
+   "at": "2026-12-21T05:09:29Z",
    "note": "22 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-21T04:44:17Z",
+   "at": "2026-12-21T05:09:29Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -92,7 +97,7 @@
   "coverage: Supreet Chemicals | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
   "coverage: Transline Technologies Limited | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani"
  ],
- "generated": "2026-12-21T04:44:17Z",
+ "generated": "2026-12-21T05:09:29Z",
  "counts": {
   "ipos": 31,
   "listings": 5,

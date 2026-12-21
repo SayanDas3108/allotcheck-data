@@ -1,78 +1,78 @@
 {
  "run": {
-  "started": "2026-12-21T15:37:14Z",
-  "finished": "2026-12-21T15:38:58Z",
+  "started": "2026-12-21T22:41:20Z",
+  "finished": "2026-12-21T22:43:45Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-21T15:37:15Z",
+   "at": "2026-12-21T22:41:25Z",
    "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-21T15:37:49Z",
+   "at": "2026-12-21T22:42:00Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-21T15:37:49Z",
+   "at": "2026-12-21T22:42:03Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-21T15:37:56Z",
+   "at": "2026-12-21T22:42:44Z",
    "note": "7 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-21T15:38:53Z",
+   "at": "2026-12-21T22:43:40Z",
    "note": "14 IPOs with a grey market price, 0 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-21T15:38:53Z",
-   "note": "13 open or upcoming IPOs; missing here: none"
+   "at": "2026-12-21T22:43:40Z",
+   "note": "8 open or upcoming IPOs; missing here: none"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-21T15:38:55Z",
+   "at": "2026-12-21T22:43:42Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-21T15:38:57Z",
-   "note": "7 IPOs on the page, 17 known"
+   "at": "2026-12-21T22:43:44Z",
+   "note": "8 IPOs on the page, 18 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-21T15:38:57Z",
+   "at": "2026-12-21T22:43:44Z",
    "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-21T15:38:57Z",
+   "at": "2026-12-21T22:43:44Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-21T15:38:58Z",
+   "at": "2026-12-21T22:43:45Z",
    "note": "0 listing days added from BSE bhavcopy"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-21T15:38:58Z",
+   "at": "2026-12-21T22:43:45Z",
    "note": "20 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-21T15:38:58Z",
+   "at": "2026-12-21T22:43:45Z",
    "note": "22 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-21T15:38:58Z",
+   "at": "2026-12-21T22:43:45Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -85,11 +85,6 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
-  "coverage: Appl Containers | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | GMPWatch, IPOGyani",
-  "coverage: Carlsberg India | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | GMPWatch, IPOGyani",
-  "coverage: Harit Industries | SME | NSE | 2026-12-17 to 2026-12-21 | not in our records | GMPWatch, IPOGyani",
-  "coverage: Hotel Polo Towers | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | GMPWatch, IPOGyani",
-  "coverage: Ujin Pharma | MAINBOARD | BSE+NSE | 2026-12-17 to 2026-12-21 | in our records | GMPWatch, IPOGyani",
   "coverage: Anjali Labtech | MAINBOARD | BSE+NSE | 2026-12-18 to 2026-12-22 | in our records | GMPWatch, IPOGyani",
   "coverage: Apar Advertisers | SME | BSE | 2026-12-18 to 2026-12-22 | not in our records | GMPWatch, IPOGyani",
   "coverage: Eco Fuel Systems | SME | NSE | 2026-12-21 to 2026-12-23 | not in our records | IPOGyani",
@@ -99,7 +94,7 @@
   "coverage: Supreet Chemicals | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
   "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani"
  ],
- "generated": "2026-12-21T15:38:58Z",
+ "generated": "2026-12-21T22:43:45Z",
  "counts": {
   "ipos": 31,
   "listings": 5,

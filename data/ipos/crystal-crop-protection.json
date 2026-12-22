@@ -10,9 +10,12 @@
   "leadManagers": [
     "IIFL Capital Services Limited",
     "DAM Capital Advisors Limited",
-    "Advisors Limited"
+    "Motilal Oswal Investment Advisors Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 10.0,
   "issue": {
     "freshCr": 355.0,
@@ -92,6 +95,13 @@
   "rhpDate": "2026-11-12",
   "issuePrice": 272.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795431548597.pdf",
+  "issuePriceUrl": null,
+  "listing": {
+    "scripCode": "545031",
+    "symbol": "CRYSTALCP",
+    "listedOn": "2026-11-26",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261126_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -259,7 +269,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:23:14Z",
+    "prefilledAt": "2026-12-22T18:49:00Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -270,7 +280,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -285,5 +295,5 @@
     "boaSearches": 7
   },
   "notes": null,
-  "updated": "2026-12-17T00:18:04Z"
+  "updated": "2026-12-22T18:51:18Z"
 }

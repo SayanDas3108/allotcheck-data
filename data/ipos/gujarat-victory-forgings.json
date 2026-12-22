@@ -11,7 +11,10 @@
     "Monarch Networth Capital Limited",
     "Nirbhay Capital Services Private Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 100.0,
   "issue": {
     "freshCr": null,
@@ -28,6 +31,8 @@
   "rhpDate": "2026-12-02",
   "issuePrice": 152.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796878102364.pdf",
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
@@ -147,7 +152,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:22:17Z",
+    "prefilledAt": "2026-12-22T18:47:46Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -158,7 +163,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -173,5 +178,5 @@
     "boaSearches": 12
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

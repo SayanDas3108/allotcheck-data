@@ -9,12 +9,18 @@
   "registrarCode": "MUFG",
   "leadManagers": [
     "Axis Capital Limited",
-    "Private Limited",
+    "Citigroup Global Markets India Private Limited",
+    "Goldman Sachs (India) Securities Private Limited",
     "ICICI Securities Limited",
+    "InCred Capital Financial Services Limited",
+    "Intensive Fiscal Services Private Limited",
     "JM Financial Limited",
     "SBI Capital Markets Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 1.0,
   "issue": {
     "freshCr": 3350.0,
@@ -29,8 +35,10 @@
   "openDate": "2026-12-11",
   "closeDate": "2026-12-15",
   "rhpDate": "2026-12-06",
-  "issuePrice": null,
+  "issuePrice": 13.0,
   "prospectusUrl": null,
+  "issuePriceUrl": "https://in.mpms.mufg.com/Initial_Offer/PDF/11985/BasisOfAllotment.pdf",
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
@@ -188,7 +196,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:22:13Z",
+    "prefilledAt": "2026-12-22T18:47:41Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -198,7 +206,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -211,5 +219,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:14Z"
 }

@@ -9,10 +9,12 @@
   "registrarCode": "MUFG",
   "leadManagers": [
     "Equirus Capital Limited",
-    "Equirus Capital Private Limited",
     "JM Financial Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 2.0,
   "issue": {
     "freshCr": null,
@@ -84,6 +86,13 @@
   "rhpDate": "2026-11-19",
   "issuePrice": 191.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796366471304.pdf",
+  "issuePriceUrl": null,
+  "listing": {
+    "scripCode": "545033",
+    "symbol": "FOODLINK",
+    "listedOn": "2026-12-03",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261203_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -232,7 +241,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:23:03Z",
+    "prefilledAt": "2026-12-22T18:48:45Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -243,7 +252,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -258,5 +267,5 @@
     "boaSearches": 8
   },
   "notes": null,
-  "updated": "2026-12-18T05:34:09Z"
+  "updated": "2026-12-22T18:51:18Z"
 }

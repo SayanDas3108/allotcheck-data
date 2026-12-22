@@ -8,9 +8,13 @@
   "registrar": "MUFG Intime India Private Limited",
   "registrarCode": "MUFG",
   "leadManagers": [
-    "Private Limited"
+    "Anand Rathi Advisors Limited",
+    "Intensive Fiscal Services Private Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 10.0,
   "issue": {
     "freshCr": 550.0,
@@ -90,6 +94,8 @@
   "rhpDate": "2026-11-30",
   "issuePrice": 642.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245807314.pdf",
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -168,7 +174,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-22T14:14:52Z",
+    "prefilledAt": "2026-12-22T18:47:57Z",
     "checks": {
       "financials": "fewer than 2 periods",
       "objects": null,
@@ -178,7 +184,7 @@
       "risks": "fewer than 2 points",
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -193,5 +199,5 @@
     "boaSearches": 5
   },
   "notes": null,
-  "updated": "2026-12-22T14:14:52Z"
+  "updated": "2026-12-22T18:47:57Z"
 }

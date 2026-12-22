@@ -10,7 +10,10 @@
   "leadManagers": [
     "IIFL Capital Services Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 2.0,
   "issue": {
     "freshCr": 400.0,
@@ -27,6 +30,8 @@
   "rhpDate": "2026-12-16",
   "issuePrice": null,
   "prospectusUrl": null,
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -145,7 +150,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-16T11:27:19Z",
+    "prefilledAt": "2026-12-22T18:46:24Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -155,7 +160,7 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -168,5 +173,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

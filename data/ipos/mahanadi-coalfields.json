@@ -11,10 +11,13 @@
     "SBI Capital Markets Limited",
     "Axis Capital Limited",
     "BOB Capital Markets Limited",
-    "Securities Limited",
+    "IDBI Capital Markets & Securities Limited",
     "IIFL Capital Services Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 2.0,
   "issue": {
     "freshCr": null,
@@ -31,6 +34,13 @@
   "rhpDate": "2026-11-13",
   "issuePrice": 136.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1795583808041.pdf",
+  "issuePriceUrl": null,
+  "listing": {
+    "scripCode": "545032",
+    "symbol": "MAHACOAL",
+    "listedOn": "2026-11-27",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261127_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": {
     "parent": "Coal India Limited",
@@ -161,7 +171,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:23:08Z",
+    "prefilledAt": "2026-12-22T18:48:52Z",
     "checks": {
       "financials": null,
       "objects": "none found",
@@ -172,7 +182,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "boaSearchedAt": "2026-12-22T00:47:01Z",
     "boaSearches": 12,
     "present": [
@@ -187,5 +197,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:18Z"
 }

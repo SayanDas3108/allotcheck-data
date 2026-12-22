@@ -10,7 +10,10 @@
   "leadManagers": [
     "Pantomath Capital Advisors Private Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 5.0,
   "issue": {
     "freshCr": 255.8,
@@ -27,6 +30,8 @@
   "rhpDate": "2026-12-11",
   "issuePrice": 72.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797915924440.pdf",
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -202,7 +207,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:21:37Z",
+    "prefilledAt": "2026-12-22T18:46:55Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -212,7 +217,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -228,5 +233,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

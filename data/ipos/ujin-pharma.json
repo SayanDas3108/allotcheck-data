@@ -9,9 +9,12 @@
   "registrarCode": "KFIN",
   "leadManagers": [
     "SMC Capitals Limited",
-    "Brokers Private Limited"
+    "Marwadi Chandarana Intermediaries Brokers Private Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 10.0,
   "issue": {
     "freshCr": null,
@@ -28,6 +31,8 @@
   "rhpDate": "2026-12-11",
   "issuePrice": null,
   "prospectusUrl": null,
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -125,7 +130,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-22T14:14:47Z",
+    "prefilledAt": "2026-12-22T18:47:08Z",
     "checks": {
       "financials": null,
       "objects": "placeholder [●] in text",
@@ -135,7 +140,7 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -149,5 +154,5 @@
     "failedSince": "2026-12-17T06:37:52Z"
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

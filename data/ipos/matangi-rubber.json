@@ -10,7 +10,10 @@
   "leadManagers": [
     "Sarthi Capital Advisors Private Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 10.0,
   "issue": {
     "freshCr": null,
@@ -82,6 +85,13 @@
   "rhpDate": "2026-11-20",
   "issuePrice": 172.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796714004462.pdf",
+  "issuePriceUrl": null,
+  "listing": {
+    "scripCode": "545038",
+    "symbol": "MATANGI",
+    "listedOn": "2026-12-08",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261208_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -203,7 +213,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:22:55Z",
+    "prefilledAt": "2026-12-22T18:48:35Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -214,7 +224,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "boaSearchedAt": "2026-12-11T09:30:32Z",
     "boaSearches": 1,
     "present": [
@@ -229,5 +239,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-17T00:14:49Z"
+  "updated": "2026-12-22T18:51:18Z"
 }

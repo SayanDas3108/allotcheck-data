@@ -8,9 +8,12 @@
   "registrar": "KFin Technologies Limited",
   "registrarCode": "KFIN",
   "leadManagers": [
-    "Advisors Private Limited"
+    "Smart Horizon Capital Advisors Private Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 10.0,
   "issue": {
     "freshCr": 183.06,
@@ -27,6 +30,8 @@
   "rhpDate": "2026-10-21",
   "issuePrice": null,
   "prospectusUrl": null,
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -155,7 +160,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:23:29Z",
+    "prefilledAt": "2026-12-22T18:49:18Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -165,7 +170,7 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -179,5 +184,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

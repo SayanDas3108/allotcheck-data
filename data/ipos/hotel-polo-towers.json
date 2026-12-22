@@ -9,9 +9,12 @@
   "registrarCode": "MUFG",
   "leadManagers": [
     "Equirus Capital Limited",
-    "Equirus Capital Private Limited"
+    "Motilal Oswal Investment Advisors Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 2.0,
   "issue": {
     "freshCr": 250.0,
@@ -28,6 +31,8 @@
   "rhpDate": "2026-12-14",
   "issuePrice": null,
   "prospectusUrl": null,
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -219,7 +224,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-22T14:14:42Z",
+    "prefilledAt": "2026-12-22T18:46:42Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -229,7 +234,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -243,5 +248,5 @@
     "failedSince": "2026-12-14T13:44:18Z"
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

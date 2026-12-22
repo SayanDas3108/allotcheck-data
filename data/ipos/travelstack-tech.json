@@ -8,10 +8,14 @@
   "registrar": "MUFG Intime India Private Limited",
   "registrarCode": "MUFG",
   "leadManagers": [
-    "Advisors Limited",
-    "IIFL Capital Services Limited"
+    "Motilal Oswal Investment Advisors Limited",
+    "IIFL Capital Services Limited",
+    "Nuvama Wealth Management Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 1.0,
   "issue": {
     "freshCr": 200.0,
@@ -26,8 +30,10 @@
   "openDate": "2026-12-04",
   "closeDate": "2026-12-08",
   "rhpDate": "2026-11-30",
-  "issuePrice": null,
+  "issuePrice": 175.0,
   "prospectusUrl": null,
+  "issuePriceUrl": "https://in.mpms.mufg.com/Initial_Offer/PDF/11979/BasisOfAllotment.pdf",
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -168,7 +174,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:22:30Z",
+    "prefilledAt": "2026-12-22T18:48:02Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -178,7 +184,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -192,5 +198,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:17Z"
 }

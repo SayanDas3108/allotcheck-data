@@ -12,7 +12,10 @@
     "Citigroup Global Markets India Private Limited",
     "J.P. Morgan India Private Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 1.0,
   "issue": {
     "freshCr": null,
@@ -29,6 +32,8 @@
   "rhpDate": "2026-12-14",
   "issuePrice": 425.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797919988560.pdf",
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
@@ -152,7 +157,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:21:22Z",
+    "prefilledAt": "2026-12-22T18:46:36Z",
     "checks": {
       "financials": null,
       "objects": "none found",
@@ -162,7 +167,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "strengths",
@@ -178,5 +183,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

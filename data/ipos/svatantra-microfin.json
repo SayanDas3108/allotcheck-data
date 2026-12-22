@@ -9,11 +9,15 @@
   "registrarCode": "MUFG",
   "leadManagers": [
     "Axis Capital Limited",
+    "Avendus Capital Private Limited",
     "IIFL Capital Services Limited",
-    "Company Limited",
+    "Kotak Mahindra Capital Company Limited",
     "SBI Capital Markets Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 10.0,
   "issue": {
     "freshCr": 1365.0,
@@ -30,6 +34,8 @@
   "rhpDate": "2026-12-11",
   "issuePrice": 110.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797832965375.pdf",
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -209,7 +215,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:21:43Z",
+    "prefilledAt": "2026-12-22T18:47:03Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -219,7 +225,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -234,5 +240,5 @@
     "boaSearches": 2
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

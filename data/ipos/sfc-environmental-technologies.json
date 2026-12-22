@@ -9,10 +9,13 @@
   "registrarCode": "MUFG",
   "leadManagers": [
     "IIFL Capital Services Limited",
-    "Securities Limited",
-    "JM Financial Limited"
+    "JM Financial Limited",
+    "Nuvama Wealth Management Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 2.0,
   "issue": {
     "freshCr": 150.0,
@@ -29,6 +32,8 @@
   "rhpDate": "2026-10-22",
   "issuePrice": 330.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1793595624852.pdf",
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -167,7 +172,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:23:24Z",
+    "prefilledAt": "2026-12-22T18:49:11Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -177,7 +182,7 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -191,5 +196,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

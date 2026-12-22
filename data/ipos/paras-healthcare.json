@@ -8,7 +8,10 @@
   "registrar": "MUFG Intime India Private Limited",
   "registrarCode": "MUFG",
   "leadManagers": [],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 1.0,
   "issue": {
     "freshCr": 500.0,
@@ -25,6 +28,8 @@
   "rhpDate": null,
   "issuePrice": 693.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/oct-2026/1793186546562.pdf",
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
@@ -125,7 +130,7 @@
   },
   "review": {
     "prefilled": "prospectus",
-    "prefilledAt": "2026-12-15T05:23:44Z",
+    "prefilledAt": "2026-12-22T18:49:37Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -135,7 +140,7 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -150,5 +155,5 @@
     "boaSearches": 11
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

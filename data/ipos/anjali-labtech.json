@@ -11,7 +11,10 @@
     "IIFL Capital Services Limited",
     "Axis Capital Limited"
   ],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 5.0,
   "issue": {
     "freshCr": 925.0,
@@ -28,6 +31,8 @@
   "rhpDate": "2026-12-15",
   "issuePrice": null,
   "prospectusUrl": null,
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
@@ -143,7 +148,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T11:00:32Z",
+    "prefilledAt": "2026-12-22T18:46:30Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -153,7 +158,7 @@
       "risks": "none found",
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -166,5 +171,5 @@
     "failedSince": null
   },
   "notes": null,
-  "updated": "2026-12-22T14:17:41Z"
+  "updated": "2026-12-22T18:51:01Z"
 }

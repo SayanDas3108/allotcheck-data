@@ -1,94 +1,150 @@
 {
  "run": {
-  "started": "2026-12-22T14:13:30Z",
-  "finished": "2026-12-22T14:17:42Z",
+  "started": "2026-12-22T18:45:51Z",
+  "finished": "2026-12-22T18:51:18Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-22T14:13:40Z",
-   "note": "25 filings read, 1 new IPOs"
+   "at": "2026-12-22T18:45:57Z",
+   "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-22T14:15:05Z",
+   "at": "2026-12-22T18:49:39Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-22T14:15:08Z",
+   "at": "2026-12-22T18:49:43Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-22T14:15:46Z",
+   "at": "2026-12-22T18:49:59Z",
    "note": "5 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-22T14:17:36Z",
+   "at": "2026-12-22T18:50:57Z",
    "note": "14 IPOs with a grey market price, 0 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-22T14:17:36Z",
-   "note": "11 open or upcoming IPOs; missing here: none"
+   "at": "2026-12-22T18:50:57Z",
+   "note": "9 open or upcoming IPOs; missing here: none"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-22T14:17:38Z",
+   "at": "2026-12-22T18:50:59Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-22T14:17:41Z",
-   "note": "4 IPOs on the page, 18 known"
+   "at": "2026-12-22T18:51:01Z",
+   "note": "5 IPOs on the page, 19 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-22T14:17:41Z",
+   "at": "2026-12-22T18:51:01Z",
    "note": "0 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-22T14:17:41Z",
+   "at": "2026-12-22T18:51:02Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
+  },
+  "issuePriceBoa": {
+   "ok": true,
+   "at": "2026-12-22T18:51:17Z",
+   "note": "3 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-22T14:17:42Z",
-   "note": "0 listing days added from BSE bhavcopy"
+   "at": "2026-12-22T18:51:18Z",
+   "note": "0 listing days added from BSE bhavcopy, 7 scrip codes"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-22T14:17:42Z",
+   "at": "2026-12-22T18:51:18Z",
    "note": "20 of 147 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-22T14:17:42Z",
+   "at": "2026-12-22T18:51:18Z",
    "note": "23 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-22T14:17:42Z",
+   "at": "2026-12-22T18:51:18Z",
    "note": "0 listings added, 0 waiting"
   }
  },
  "log": [
   "Dates read from the RHP cover: Oswal Cables Limited 2026-12-28 – 2026-12-30",
+  "Dates read from the RHP cover: Krishna Buildspace Limited 2026-12-22 – 2026-12-24",
+  "Dates read from the RHP cover: Sagar Defence Engineering Limited 2026-12-22 – 2026-12-24",
+  "Dates read from the RHP cover: Supreet Chemicals Limited 2026-12-22 – 2026-12-24",
+  "Dates read from the RHP cover: Anjali LabTech Limited 2026-12-18 – 2026-12-22",
+  "Dates read from the RHP cover: Carlsberg India Limited 2026-12-17 – 2026-12-21",
+  "Dates read from the RHP cover: Hotel Polo Towers Limited 2026-12-17 – 2026-12-21",
+  "Dates read from the RHP cover: APPL Containers Limited 2026-12-17 – 2026-12-21",
+  "Dates read from the RHP cover: Sillverton Industries Limited 2026-12-16 – 2026-12-18",
+  "Dates read from the RHP cover: Svatantra Microfin Limited 2026-12-16 – 2026-12-18",
+  "Dates read from the RHP cover: UJIN PHARMA LIMITED 2026-12-17 – 2026-12-21",
+  "Dates read from the RHP cover: Veritas Finance Limited 2026-12-09 – 2026-12-11",
+  "Dates read from the RHP cover: Social Worth Technologies Limited 2026-12-10 – 2026-12-14",
+  "Dates read from the RHP cover: Oravel Stays Limited 2026-12-11 – 2026-12-15",
+  "Dates read from the RHP cover: Gujarat Victory Forgings Limited 2026-12-07 – 2026-12-09",
+  "Dates read from the RHP cover: Mehta Hitech Industries Limited 2026-12-08 – 2026-12-10",
+  "Dates read from the RHP cover: TMC TRANSFORMERS (INDIA) LIMITED 2026-12-04 – 2026-12-08",
+  "Dates read from the RHP cover: Travelstack Tech Limited 2026-12-04 – 2026-12-08",
+  "Dates read from the RHP cover: Swara Baby Products Limited 2026-12-02 – 2026-12-04",
+  "Dates read from the RHP cover: Encube Ethicals Limited 2026-12-03 – 2026-12-07",
+  "Dates read from the RHP cover: Integris Medtech Limited 2026-12-04 – 2026-12-08",
+  "Dates read from the RHP cover: Monomark Engineering (India) Limited 2026-12-02 – 2026-12-04",
+  "Dates read from the RHP cover: Matangi Rubber Limited 2026-12-01 – 2026-12-03",
+  "Dates read from the RHP cover: Foodlink F&B Holdings India Limited 2026-11-26 – 2026-11-30",
+  "Dates read from the RHP cover: Mahanadi Coalfields Limited 2026-11-19 – 2026-11-23",
+  "Dates read from the RHP cover: Crystal Crop Protection Limited 2026-11-18 – 2026-11-20",
+  "Dates read from the RHP cover: SFC Environmental Technologies Ltd. 2026-10-27 – 2026-10-29",
+  "Dates read from the RHP cover: BOMBAY COATED AND SPECIAL STEELS LIMITED 2026-10-29 – 2026-11-02",
+  "Dates read from the RHP cover: BLS Polymers Limited 2026-10-27 – 2026-10-29",
+  "Dates read from the RHP cover: Jio Platforms Limited 2026-10-21 – 2026-10-23",
   "RHP read: Oswal Cables Limited",
   "RHP read: Krishna Buildspace Limited",
   "RHP read: Sagar Defence Engineering Limited",
+  "RHP read: Supreet Chemicals Limited",
+  "RHP read: Anjali LabTech Limited",
+  "RHP read: Carlsberg India Limited",
   "RHP read: Hotel Polo Towers Limited",
+  "RHP read: APPL Containers Limited",
+  "RHP read: Sillverton Industries Limited",
+  "RHP read: Svatantra Microfin Limited",
   "UJIN PHARMA LIMITED: left out, objects[2].amountCr: out of range",
   "RHP read: UJIN PHARMA LIMITED",
+  "RHP read: Veritas Finance Limited",
+  "RHP read: Social Worth Technologies Limited",
+  "RHP read: Atomberg Technologies Limited",
+  "RHP read: Oravel Stays Limited",
+  "RHP read: Gujarat Victory Forgings Limited",
+  "RHP read: Mehta Hitech Industries Limited",
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
+  "RHP read: Travelstack Tech Limited",
+  "RHP read: Swara Baby Products Limited",
+  "RHP read: Encube Ethicals Limited",
+  "RHP read: Integris Medtech Limited",
   "RHP read: Monomark Engineering (India) Limited",
+  "RHP read: Matangi Rubber Limited",
+  "RHP read: Foodlink F&B Holdings India Limited",
+  "RHP read: Mahanadi Coalfields Limited",
+  "RHP read: Crystal Crop Protection Limited",
+  "RHP read: SFC Environmental Technologies Ltd.",
+  "RHP read: BOMBAY COATED AND SPECIAL STEELS LIMITED",
+  "RHP read: BLS Polymers Limited",
   "RHP read: Jio Platforms Limited",
-  "coverage: Anjali Labtech | MAINBOARD | BSE+NSE | 2026-12-18 to 2026-12-22 | in our records | GMPWatch, IPOGyani",
-  "coverage: Apar Advertisers | SME | BSE | 2026-12-18 to 2026-12-22 | not in our records | GMPWatch, IPOGyani",
+  "Prospectus read: Paras Healthcare Limited",
   "coverage: Eco Fuel Systems | SME | NSE | 2026-12-21 to 2026-12-23 | not in our records | IPOGyani",
   "coverage: Neptune Holidays | SME | BSE | 2026-12-21 to 2026-12-23 | not in our records | IPOGyani",
   "coverage: Krishna Buildspace | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
@@ -97,7 +153,11 @@
   "coverage: Supreet Chemicals | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
   "coverage: Oswal Cables | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | in our records | IPOGyani",
   "coverage: Shriram Food Industry | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
-  "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani"
+  "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
+  "Issue price Atomberg Technologies Limited: 127 (Basis of Allotment)",
+  "Basis of Allotment unreadable for Hotel Polo Towers Limited: HTTPError",
+  "Issue price Oravel Stays Limited: 13 (Basis of Allotment)",
+  "Issue price Travelstack Tech Limited: 175 (Basis of Allotment)"
  ],
  "pendingListings": {}
 }

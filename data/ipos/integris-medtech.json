@@ -8,7 +8,10 @@
   "registrar": "KFin Technologies Limited",
   "registrarCode": "KFIN",
   "leadManagers": [],
-  "exchanges": [],
+  "exchanges": [
+    "BSE",
+    "NSE"
+  ],
   "faceValue": 1.0,
   "issue": {
     "freshCr": 600.0,
@@ -80,6 +83,8 @@
   "rhpDate": "2026-11-28",
   "issuePrice": 473.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796811919748.pdf",
+  "issuePriceUrl": null,
+  "listing": null,
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -214,7 +219,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-15T05:22:48Z",
+    "prefilledAt": "2026-12-22T18:48:25Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -224,7 +229,7 @@
       "risks": null,
       "shareholderQuota": null
     },
-    "prefillVersion": 6,
+    "prefillVersion": 7,
     "present": [
       "financials",
       "objects",
@@ -240,5 +245,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-22T07:41:22Z"
+  "updated": "2026-12-22T18:48:26Z"
 }

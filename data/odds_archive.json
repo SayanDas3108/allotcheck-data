@@ -63,6 +63,38 @@
    },
    "url": "https://anthembio.com/wp-content/uploads/2026/01/Anthem-Biosciences-Basis-of-Allottment.pdf"
   },
+  "ATOMBERGTECHNOLOGIES": {
+   "applications": {
+    "Employee": 39715,
+    "QIB": 324,
+    "Retail": 5722084,
+    "Total": 6327600,
+    "bNII": 208485,
+    "sNII": 356939
+   },
+   "closeDate": "2026-12-15",
+   "issuePrice": 127.0,
+   "key": "ATOMBERGTECHNOLOGIES",
+   "lot": 118,
+   "name": "Atomberg Technologies Limited",
+   "ratios": {
+    "Retail": "8 : 497",
+    "bNII": "13 : 425"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 1329.66,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 161.57,
+    "nii": 147.47,
+    "overall": 73.8,
+    "qib": 143.42,
+    "retail": 83.34,
+    "snii": 119.27
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11986/BasisOfAllotment.pdf"
+  },
   "AYEFINANCE": {
    "closeDate": "2026-02-11",
    "issuePrice": 129.0,
@@ -477,6 +509,39 @@
    },
    "url": "https://matangirubber.com/wp-content/uploads/2026/12/Basis-of-Allotment-.pdf"
   },
+  "ORAVELSTAYS": {
+   "applications": {
+    "Employee": 7160,
+    "QIB": 39,
+    "Retail": 489475,
+    "Total": 515510,
+    "bNII": 3301,
+    "sNII": 15503
+   },
+   "closeDate": "2026-12-15",
+   "issuePrice": 13.0,
+   "key": "ORAVELSTAYS",
+   "lot": 1153,
+   "name": "Oravel Stays Limited",
+   "ratios": {
+    "Retail": "29 : 60",
+    "bNII": "1 : 1",
+    "sNII": "92 : 175"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 3350.0,
+   "sizeFrom": "prospectus",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 1.36,
+    "nii": 1.6,
+    "overall": 1.51,
+    "qib": 1.71,
+    "retail": 2.95,
+    "snii": 2.07
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11985/BasisOfAllotment.pdf"
+  },
   "SCHLOSSBANGALORE": {
    "applications": {
     "QIB": 62,
@@ -701,6 +766,33 @@
     "snii": 4.89
    },
    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11980/BasisOfAllotment.pdf"
+  },
+  "TRAVELSTACKTECH": {
+   "applications": {
+    "QIB": 21,
+    "Retail": 21234,
+    "Total": 21541,
+    "bNII": 50,
+    "sNII": 218
+   },
+   "closeDate": "2026-12-08",
+   "issuePrice": 175.0,
+   "key": "TRAVELSTACKTECH",
+   "name": "Travelstack Tech Limited",
+   "ratios": {},
+   "segment": "MAINBOARD",
+   "sizeCr": 647.66,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 0.09,
+    "nii": 0.12,
+    "overall": 1.0,
+    "qib": 1.51,
+    "retail": 0.87,
+    "snii": 0.18
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11979/BasisOfAllotment.pdf"
   }
  }
 }

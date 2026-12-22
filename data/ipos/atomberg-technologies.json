@@ -25,8 +25,71 @@
     "totalShares": 106650971.0,
     "mandateEnd": "17:00"
   },
-  "applications": null,
-  "boaSubscription": null,
+  "applications": {
+    "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11986/BasisOfAllotment.pdf",
+    "lot": 118,
+    "asOf": "2026-12-22",
+    "rows": [
+      {
+        "category": "Retail",
+        "applied": 5722084,
+        "valid": 5493580,
+        "uniquePans": null,
+        "ratio": "8 : 497",
+        "reserved": 10435892
+      },
+      {
+        "category": "sNII",
+        "applied": 356939,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 5217946
+      },
+      {
+        "category": "bNII",
+        "applied": 208485,
+        "valid": 206509,
+        "uniquePans": null,
+        "ratio": "13 : 425",
+        "reserved": 10435892
+      },
+      {
+        "category": "Employee",
+        "applied": 39715,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 338983
+      },
+      {
+        "category": "QIB",
+        "applied": 324,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 31307679
+      },
+      {
+        "category": "Total",
+        "applied": 6327600,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 104697909
+      }
+    ]
+  },
+  "boaSubscription": {
+    "overall": 73.8,
+    "qib": 143.42,
+    "nii": 147.47,
+    "snii": 119.27,
+    "bnii": 161.57,
+    "retail": 83.34,
+    "employee": 22.02
+  },
   "openDate": "2026-12-11",
   "closeDate": "2026-12-15",
   "rhpDate": "2026-12-07",
@@ -274,8 +337,10 @@
     ],
     "absent": [
       "issue"
-    ]
+    ],
+    "boaSearchedAt": "2026-12-22T23:16:46Z",
+    "boaSearches": 1
   },
   "notes": "issue.totalShares 10,66,50,971 = BSE 'Issue Size – No. of Shares' read on 10 Dec 2026 before the anchor allocation (matches RHP fresh issue + OFS).",
-  "updated": "2026-12-22T18:51:07Z"
+  "updated": "2026-12-22T23:17:20Z"
 }

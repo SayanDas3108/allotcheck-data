@@ -7,6 +7,8 @@ Sources: GMPWatch first, IPOGyani fills what it doesn't have. robots.txt and eve
 copying, redistributing or entering its content into a database) and Chittorgarh (forbids automated access).
 
 Only the fields above are kept: no grey-market price, no subscription figure, no opinion.
+"closed" (owner, 22 Dec 2026): the same fields for issues closed in the last 45 days, read from the same list pages, so a
+fresh install isn't missing them while the phone hasn't read the exchanges' own past lists yet.
 The same pages are already fetched for gmp.json, so this step costs no extra request while that step runs first.
 
 `coverage` = the daily check on our side: what these sites list against our own records (SEBI). An open mainboard IPO that
@@ -106,10 +108,23 @@ def current(r, today):
         and r["closeDate"] >= today and r["openDate"] <= last
 
 
+CLOSED_DAYS = 45
+
+
+def recent(r, today):
+    """Closed in the last [CLOSED_DAYS] days (owner, 22 Dec 2026, F1: a fresh install shows the same closed issues)."""
+    first = (date.fromisoformat(today) - timedelta(days=CLOSED_DAYS)).isoformat()
+    return bool(r["name"]) and r["openDate"] and r["closeDate"] and r["openDate"] <= r["closeDate"] \
+        and first <= r["closeDate"] < today
+
+
 def collect(client, previous, records, today, log, blocked=Exception):
-    """-> (doc, coverage, notes). [previous] = the last fallback.json: kept (with its own older time) when no site answers."""
+    """-> (doc, coverage, notes). [previous] = the last fallback.json: kept (with its own older time) when no site answers.
+
+    doc["closed"]: issues closed in the last 45 days, from the same list pages (no extra request, no detail page), for a
+    fresh install while the phone's own reads of the exchanges' past lists are not done yet."""
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    notes, rows, refused, seen = [], {}, set(), {}
+    notes, rows, refused, seen, closed = [], {}, set(), {}, {}
 
     def get(src, url):
         if src in refused:
@@ -133,6 +148,15 @@ def collect(client, previous, records, today, log, blocked=Exception):
             notes.append(f"{src}: no list in the page")
         found = [r for r in all_rows if current(r, today)]
         seen[src] = [r for r in found if not _not_an_ipo(r["name"])]
+        for r in all_rows:
+            if recent(r, today) and not _not_an_ipo(r["name"]):
+                c = {k: v for k, v in r.items() if k != "url"}
+                k = key(r["name"])
+                if k in closed:
+                    if not closed[k]["exchanges"] and c["exchanges"]:
+                        closed[k]["exchanges"] = c["exchanges"]
+                    continue
+                closed[k] = dict(c, source=SOURCES[src]["name"], asOf=now)
         for r in seen[src][:MAX_PAGES]:
             k = key(r["name"])
             url = r.pop("url", None)
@@ -147,7 +171,9 @@ def collect(client, previous, records, today, log, blocked=Exception):
             rows[k] = dict(r, source=SOURCES[src]["name"], asOf=now)
     if not seen:
         rows = {key(r["name"]): r for r in (previous or {}).get("ipos") or [] if current(r, today)}
-    doc = {"schema": 1, "generated": now, "ipos": sorted(rows.values(), key=lambda r: (r["openDate"], r["name"]))}
+        closed = {key(r["name"]): r for r in (previous or {}).get("closed") or [] if recent(r, today)}
+    doc = {"schema": 1, "generated": now, "ipos": sorted(rows.values(), key=lambda r: (r["openDate"], r["name"])),
+           "closed": sorted(closed.values(), key=lambda r: (r["closeDate"], r["name"]), reverse=True)}
     return doc, coverage(seen, rows, records, today), notes
 
 
@@ -167,4 +193,4 @@ def coverage(seen, rows, records, today):
 
 
 def empty():
-    return {"schema": 1, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ipos": []}
+    return {"schema": 1, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "ipos": [], "closed": []}

@@ -29,7 +29,7 @@ ALLOWED_KEYS = {
     "exchanges", "faceValue", "issue", "objects", "financials", "kpis", "promoter", "rhpUrl", "sources",
     "updated", "review", "notes", "company", "registrarContact", "reservation", "strengths", "risks",
     "applications", "bse", "shareholderQuota", "preIpo", "analysts", "issuePrice", "prospectusUrl", "boaSubscription", "closeDate",
-    "openDate", "rhpDate",
+    "openDate", "rhpDate", "issuePriceUrl", "listing",
 }
 APP_CATEGORIES = {"QIB", "NII", "bNII", "sNII", "Retail", "Employee", "Shareholder", "Total"}
 # Application counts must link to an official document: an exchange, SEBI, or the registrar's own site.
@@ -170,6 +170,9 @@ def validate(rec: dict) -> dict:
     out["issue"]["mandateEnd"] = me
     out["issuePrice"] = _num(rec.get("issuePrice"), "issuePrice", 0, 1e6)
     out["prospectusUrl"] = _official(rec.get("prospectusUrl"), "prospectusUrl")
+    # Issue price from the registrar's Basis of Allotment, while SEBI hasn't listed the final Prospectus yet.
+    out["issuePriceUrl"] = _official(rec.get("issuePriceUrl"), "issuePriceUrl", (company_host(rec),) if company_host(rec) else ())
+    out["listing"] = _listing(rec.get("listing"))
     out["bse"] = _bse(rec.get("bse"))
     out["shareholderQuota"] = _quota(rec.get("shareholderQuota"))
     out["preIpo"] = _pre_ipo(rec.get("preIpo"))
@@ -324,6 +327,22 @@ def validate_listing_day(r: dict, i: int = 0) -> dict:
     src = r.get("sources") or {}
     out["sources"] = {k: _official(u, f"listingDays[{i}].sources.{k}") for k, u in src.items() if k in ("listing", "issuePrice")}
     return out
+
+
+def _listing(v):
+    """BSE's scrip code and symbol from the listing day's bhavcopy row (an official BSE download file)."""
+    if not v:
+        return None
+    code = _str(v.get("scripCode"), "listing.scripCode", 8)
+    if not code or not re.fullmatch(r"\d{6}", code):
+        raise Invalid("listing.scripCode: six digits")
+    d = _str(v.get("listedOn"), "listing.listedOn", 10)
+    if d and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+        raise Invalid("listing.listedOn: YYYY-MM-DD")
+    sym = _str(v.get("symbol"), "listing.symbol", 20)
+    if sym and not re.fullmatch(r"[A-Z0-9&\-]{1,20}", sym):
+        raise Invalid("listing.symbol")
+    return {"scripCode": code, "symbol": sym, "listedOn": d, "source": _official(v.get("source"), "listing.source")}
 
 
 def _bse(v):
@@ -549,8 +568,8 @@ class Store:
         if self.listings():
             self.save_listings([])
         for rec in self.all():
-            if rec.get("bse"):
-                rec["bse"] = None
+            if rec.get("bse") or rec.get("listing"):
+                rec["bse"], rec["listing"] = None, None
                 self.save(rec)
 
     def build(self, status: dict | None = None) -> dict:
@@ -559,7 +578,7 @@ class Store:
         from . import checks as _checks
 
         bse = self.feature("bseAutomation")
-        pub = [r if bse else {**r, "bse": None} for r in self.all()]
+        pub = [r if bse else {**r, "bse": None, "listing": None} for r in self.all()]
         pub = [r for r in pub if r.get("rhpUrl") or r.get("prospectusUrl") or r.get("bse")]
         out_ipos = []
         for r in pub:

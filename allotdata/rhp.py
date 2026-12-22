@@ -297,16 +297,76 @@ def parse_registrar(text: str, lead_managers=()):
     return None, None
 
 
+_LM_END = re.compile(r"\b(?:Private Limited|Limited|LLP)\b")
+# A line that is only the tail of a name broken over two lines: "Private Limited", "Advisors Limited", "Limited#".
+_LM_TAIL = re.compile(r"^(?:(?:Advisors|Securities|Brokers|Company|Capital|Services|Markets|Investment|Financial|Management|"
+                      r"Wealth|India|\(India\)|Private)\s+){0,3}(?:Limited|LLP)\b")
+_LM_HEADER = re.compile(r"\b(?:NAME|LOGO|TELEPHONE|CONTACT|E-?MAIL|BRLMS?|BOOK RUNNING)\b", re.I)
+_LM_GENERIC = {"advisors", "securities", "brokers", "company", "capital", "services", "markets", "private", "india"}
+
+
+def _lm_name(n):
+    """A lead manager's name, or None for a fragment ("Private Limited", "Advisors Limited") or a stray line."""
+    n = re.sub(r"\s+", " ", n).strip(" ,;#*)")
+    core = [w for w in n.split() if w not in ("Private", "Limited", "LLP")]
+    if not core or all(w.lower() in _LM_GENERIC for w in core) or "@" in n or len(n) > 100:
+        return None
+    return n
+
+
+def _lm_nameish(line):
+    """A line that can be the start of a name broken over several lines: short, capitalised, no contact or header text."""
+    return (bool(line) and (line[:1].isupper() or line[:1] == "(") and len(line.split()) <= 5 and not re.search(r"[:@\d/]", line)
+            and not _LM_HEADER.search(line) and not _LM_END.search(line))
+
+
+def _lm_lines(block):
+    """The block's lines with names broken over several lines joined again ("Citigroup Global Markets India" + "Private
+    Limited", "Anand" + "Rathi" + "Advisors" + "Limited"), and "(formerly known as ...)" dropped. A tail ("Private
+    Limited", "Advisors Limited", "Limited") takes up to 4 name-like lines right above it, stopping at a blank line, a
+    contact line or a header cell."""
+    block = re.sub(r"\(\s*formerly[^)]*\)", " ", block, flags=re.I | re.S)
+    out = []
+    for line in (l.strip() for l in block.splitlines()):
+        if line and _LM_TAIL.match(line):
+            head = []
+            while out and len(head) < 4 and _lm_nameish(out[-1]):
+                head.insert(0, out.pop())
+            out.append(" ".join(head + [line]))
+        else:
+            out.append(line)
+    return out
+
 def parse_lead_managers(cover: str):
     block = re.search(r"BOOK RUNNING LEAD MANAGERS?(.*?)REGISTRAR TO THE (?:OFFER|ISSUE)", cover, re.S)
     if not block:
         return []
-    names = re.findall(r"([A-Z][A-Za-z&.,() ]{2,80}?(?:Private Limited|Limited|LLP))", block.group(1))
     out = []
-    for n in names:
-        n = re.sub(r"\s+", " ", n).strip(" ,")
-        if n not in out and len(out) < 8:
-            out.append(n)
+    for line in _lm_lines(block.group(1)):
+        for n in re.findall(r"([A-Z][A-Za-z&.,() ]{2,80}?(?:Private Limited|Limited|LLP))", line):
+            n = _lm_name(n)
+            if n and n not in out and len(out) < 12:
+                out.append(n)
+    return out
+
+def parse_exchanges(cover: str):
+    """The exchanges the cover says the shares are "proposed to be listed on": ["BSE", "NSE"], ["BSE"] (BSE SME) or
+    ["NSE"] (NSE Emerge). Read from the sentence itself (up to its full stop), so an "in-principle approval" from an
+    exchange elsewhere on the page doesn't count. [] when the cover doesn't say."""
+    flat = re.sub(r"\s+", " ", cover)
+    m = re.search(r"proposed to be listed on (.{0,400}?)(?:\.\s|\.$)", flat, re.I)
+    if not m:
+        return []
+    s = m.group(1)
+    if re.fullmatch(r"(?:the )?stock exchanges?", s.strip(), re.I):
+        # "proposed to be listed on the Stock Exchanges." -> the definition right after names them
+        s = flat[m.end():m.end() + 400]
+        s = s[:re.search(r"(?:\.\s)", s).start()] if re.search(r"\.\s", s) else s
+    out = []
+    if re.search(r"\bBSE\b|Bombay Stock Exchange", s):
+        out.append("BSE")
+    if re.search(r"\bNSE\b|National Stock Exchange|EMERGE", s, re.I):
+        out.append("NSE")
     return out
 
 
@@ -724,6 +784,7 @@ def extract_pages(pages):
     """All pre-fill values from a list of page texts."""
     cover = "\n".join(pages[:4])
     result = {"registrar": None, "registrarCode": None, "leadManagers": parse_lead_managers(cover),
+              "exchanges": parse_exchanges(cover),
               "faceValue": parse_face_value(cover), "issue": parse_issue(cover), "objects": parse_objects(pages),
               "financials": {"periods": []}, "warnings": []}
     for t in pages[:8]:

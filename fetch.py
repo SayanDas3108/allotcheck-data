@@ -34,14 +34,14 @@ from allotdata.http import Blocked, GivenUp, PoliteClient, no_answer  # noqa: E4
 from allotdata.normalize import nkey  # noqa: E402
 from allotdata.store import Invalid, Store, validate_listing, validate_listing_day  # noqa: E402
 
-PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "faceValue", "objects", "financials", "company",
+PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "exchanges", "faceValue", "objects", "financials", "company",
                   "registrarContact", "reservation", "strengths", "risks", "closeDate", "openDate")
 # No count limit on RHP reads: every pending RHP is read, newest first, until this time budget is spent; the
 # rest (only after a large backlog) is first in line next run.
 RHP_BUDGET_S = 60 * 60
 MAX_DATES_PER_RUN = 30
 RADAR_BUDGET_S = 20 * 60
-PREFILL_VERSION = 6   # bump when an RHP parser is fixed: records read by an older version are read again
+PREFILL_VERSION = 7   # bump when an RHP parser is fixed: records read by an older version are read again
 MAX_PROSPECTUS_PER_RUN = 10
 MAX_BOA_PER_RUN = 12
 BOA_SEARCH_DAYS = 30
@@ -280,7 +280,7 @@ class Run:
         n = 0
         for rec in sorted(self.store.all(), key=lambda r: r.get("rhpDate") or "", reverse=True):
             src = rec.get("rhpUrl")
-            if n >= limit or not src or (rec.get("openDate") and rec.get("closeDate")):
+            if n >= limit or not src or (rec.get("openDate") and rec.get("closeDate") and rec.get("exchanges")):
                 continue
             try:
                 pdf = self.client.get(src, ttl=365 * 86400, binary=True)
@@ -292,7 +292,7 @@ class Run:
                 self.log(f"RHP cover unreadable for {rec['name']}: {type(e).__name__}")
                 continue
             n += 1
-            got = {"openDate": rhp.parse_open_date(cover), "closeDate": rhp.parse_close_date(cover)}
+            got = {"openDate": rhp.parse_open_date(cover), "closeDate": rhp.parse_close_date(cover), "exchanges": rhp.parse_exchanges(cover) or None}
             for k, v in got.items():
                 if v and not rec.get(k):
                     rec[k] = v
@@ -654,6 +654,7 @@ class Run:
             raise
         if not hit or not hit.get("dayClose"):
             return None
+        self.last_hit = hit
         try:
             return validate_listing_day({
                 "name": name, "segment": hit.get("segment") or segment, "listedOn": hit["date"], "closeDate": close,
@@ -676,7 +677,9 @@ class Run:
             if close > (date.today() - timedelta(days=2)).isoformat() or close < (date.today() - timedelta(days=30)).isoformat():
                 continue
             try:
-                day = self._listing_day(rec["name"], price, close, rec.get("prospectusUrl"), (rec.get("segment") or "MAINBOARD").upper())
+                self.last_hit = None
+                day = self._listing_day(rec["name"], price, close, rec.get("prospectusUrl") or rec.get("issuePriceUrl"),
+                                        (rec.get("segment") or "MAINBOARD").upper())
             except Blocked as e:
                 self.log(f"bhavcopy refused: {e}")
                 break
@@ -684,8 +687,68 @@ class Run:
                 days_have.append(day)
                 day_names.add(nkey(day["name"]))
                 added += 1
+                self._remember_listing(rec, self.last_hit)
         self.store.save_listing_days(days_have)
         return added
+
+    def _remember_listing(self, rec, hit):
+        """BSE's scrip code and symbol from the listing day's bhavcopy row: the app reads the scrip's quote page with it
+        (an issue the phone never saw on BSE's lists). Nothing else of BSE's is kept."""
+        if not hit or not hit.get("scrip"):
+            return
+        rec["listing"] = {"scripCode": str(hit["scrip"]), "symbol": hit.get("symbol"), "listedOn": hit.get("date"),
+                          "source": hit.get("source")}
+        self._save(rec)
+
+    def listing_codes(self, days_back=45):
+        """Listed in the last [days_back] days without a scrip code yet: the bhavcopy of the listing day (cached) gives it."""
+        days = {nkey(d["name"]): d for d in self.store.listing_days()}
+        since = (date.today() - timedelta(days=days_back)).isoformat()
+        n = 0
+        for rec in self.store.all():
+            day = days.get(nkey(rec["name"]))
+            if rec.get("listing") or not day or day["listedOn"] < since:
+                continue
+            try:
+                hit = bhav.find_listing(self.client, rec["name"], date.fromisoformat(day["listedOn"]), days=1)
+            except Blocked as e:
+                self.log(f"bhavcopy refused: {e}")
+                break
+            if hit:
+                self._remember_listing(rec, hit)
+                n += 1
+        return n
+
+    def boa_issue_prices(self, days_back=45):
+        """Issue price of a closed issue whose final Prospectus SEBI hasn't listed yet (Oravel Stays, Atomberg, 22 Dec
+        2026): from the registrar's own Basis of Allotment, MUFG's per-IPO document or the one already read. The document
+        must name the company and print one issue price (anchor and employee prices never count)."""
+        today, since = date.today().isoformat(), (date.today() - timedelta(days=days_back)).isoformat()
+        n = 0
+        for rec in self.store.all():
+            close = rec.get("closeDate") or ""
+            if rec.get("issuePrice") or not (since <= close < today):
+                continue
+            urls = [u for u in [((rec.get("applications") or {}).get("url"))] + mufg.documents(self.mufg_ids, rec["name"]) if u]
+            for url in dict.fromkeys(urls):
+                try:
+                    text = "\n".join(_pages(self.client.get(url, ttl=365 * 86400, binary=True), 3))
+                except Blocked as e:
+                    self.log(f"Basis of Allotment refused for {rec['name']}: {e}")
+                    continue
+                except Exception as e:  # noqa: BLE001
+                    self.log(f"Basis of Allotment unreadable for {rec['name']}: {type(e).__name__}")
+                    continue
+                if not company.mentions(text, rec["name"]):
+                    continue
+                price = boa.issue_price(text)
+                if price and boa.price_matches(text, price):
+                    rec["issuePrice"], rec["issuePriceUrl"] = price, url
+                    if self._save(rec):
+                        n += 1
+                        self.log(f"Issue price {rec['name']}: {price:g} (Basis of Allotment)")
+                    break
+        return n
 
     # ---------- 4. bhavcopy -> history ----------
     def listings(self):
@@ -790,8 +853,16 @@ def main():
         failed = True
         run.log(f"boa_listings failed: {type(e).__name__}: {e}")
     try:
+        with run.client.limit(STEP_BUDGET_S):
+            n = run.boa_issue_prices()
+        run.source("issuePriceBoa", True, f"{n} issue prices read from Basis of Allotment documents")
+    except Exception as e:  # noqa: BLE001
+        failed = True
+        run.log(f"boa_issue_prices failed: {type(e).__name__}: {e}")
+    try:
         n = run.current_listing_days() if bse_on else 0
-        run.source("listing days", True, f"{n} listing days added from BSE bhavcopy")
+        c = run.listing_codes() if bse_on else 0
+        run.source("listing days", True, f"{n} listing days added from BSE bhavcopy, {c} scrip codes")
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"current_listing_days failed: {type(e).__name__}: {e}")

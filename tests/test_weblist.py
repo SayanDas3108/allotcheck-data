@@ -76,6 +76,28 @@ class WebListTest(unittest.TestCase):
             self.assertEqual([("Ujin Pharma", "coverage")], [(i["name"], i["section"]) for i in s.review_items(TODAY)])
             self.assertEqual([], s.review_items("2026-12-18"))
 
+    def test_closed_in_the_last_45_days_come_from_the_list_pages_alone(self):
+        c = FakeClient(pages())
+        doc, _, _ = run(c)
+        closed = doc["closed"]
+        self.assertTrue(closed)
+        by = {r["name"]: r for r in closed}
+        self.assertIn("Lalbaba Engineering", by)                 # closed before TODAY: here, not in "ipos"
+        self.assertNotIn("Lalbaba Engineering", [r["name"] for r in doc["ipos"]])
+        first = "2026-11-02"                                    # TODAY - 45 days
+        for r in closed:
+            self.assertTrue(first <= r["closeDate"] < TODAY, r)
+            self.assertNotRegex(r["name"], r"(?i)\b(invit|reit)\b")
+            self.assertEqual({"name", "segment", "exchanges", "openDate", "closeDate", "priceLow", "priceHigh", "lotSize", "source", "asOf"}, set(r))
+        self.assertEqual(sorted((r["closeDate"] for r in closed), reverse=True), [r["closeDate"] for r in closed])
+        # no detail page is opened for a closed issue: only the list pages and the open issues' own pages
+        self.assertFalse([u for u in c.asked if "lalbaba" in u.lower()])
+
+    def test_closed_rows_survive_a_day_with_no_site(self):
+        first, _, _ = run(FakeClient(pages()))
+        doc, _, _ = run(FakeClient({}), prev=first)
+        self.assertEqual(len(first["closed"]), len(doc["closed"]))
+
     def test_sites_that_forbid_it_are_not_sources(self):
         for s in SOURCES.values():
             self.assertNotRegex(s["host"], "groww|chittorgarh|nseindia|bseindia")

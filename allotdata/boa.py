@@ -109,6 +109,22 @@ def _adds_up(rows, key):
     return bool(total and len(parts) >= 3) and sum(r[key] for r in parts) == total[key]
 
 
+def issue_price(text):
+    """The final Issue / Offer Price the Basis of Allotment advert prints ("ISSUE PRICE: ₹13^ PER EQUITY SHARE",
+    "... FOR CASH AT A PRICE OF ₹13 PER EQUITY SHARE"), for issues whose final Prospectus SEBI hasn't listed yet. The
+    anchor investors' price and the employees' discounted price are never taken. None when unsure."""
+    t = re.sub(r"\s+", " ", clean(text))
+    rupee = r"(?:₹|rs\.?|`|inr)\s*"
+    seen = []
+    for rx in (rf"(?<!INVESTOR )(?:ISSUE|OFFER) PRICE\s*:\s*{rupee}(\d[\d,]*(?:\.\d+)?)",
+               rf"for cash at a price of {rupee}(\d[\d,]*(?:\.\d+)?)\s*[\^*#]*\s*per equity share"):
+        seen += [float(m.group(1).replace(",", "")) for m in re.finditer(rx, t, re.I)]
+        if seen:
+            break
+    vals = {v for v in seen if v > 0}
+    return vals.pop() if len(vals) == 1 else None
+
+
 def price_matches(text, price, scanned=False):
     """The advert is this issue's own: it says "... Issue / Offer Price of ₹[price]". A lead manager's site can carry
     another company's advert that also names the manager. [scanned]: the rupee sign is often read as a digit."""

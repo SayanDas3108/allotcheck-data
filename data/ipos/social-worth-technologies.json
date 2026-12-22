@@ -23,13 +23,76 @@
     "totalShares": null,
     "mandateEnd": "17:00"
   },
-  "applications": null,
-  "boaSubscription": null,
+  "applications": {
+    "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11983/BasisOfAllotment.pdf",
+    "lot": 83,
+    "asOf": "2026-12-22",
+    "rows": [
+      {
+        "category": "Retail",
+        "applied": 107257,
+        "valid": 101237,
+        "uniquePans": null,
+        "ratio": "1 : 1",
+        "reserved": 27655732
+      },
+      {
+        "category": "sNII",
+        "applied": 3947,
+        "valid": 3888,
+        "uniquePans": null,
+        "ratio": "1 : 1",
+        "reserved": 3950819
+      },
+      {
+        "category": "bNII",
+        "applied": 2403,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 7901638
+      },
+      {
+        "category": "Employee",
+        "applied": 1214,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 246913
+      },
+      {
+        "category": "QIB",
+        "applied": 64,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 15803276
+      },
+      {
+        "category": "Total",
+        "applied": 114916,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 79263290
+      }
+    ]
+  },
+  "boaSubscription": {
+    "overall": 2.32,
+    "qib": 7.29,
+    "nii": 2.16,
+    "snii": 1.23,
+    "bnii": 2.63,
+    "retail": 0.61,
+    "employee": 1.96
+  },
   "openDate": "2026-12-10",
   "closeDate": "2026-12-14",
   "rhpDate": "2026-12-08",
-  "issuePrice": null,
-  "prospectusUrl": null,
+  "issuePrice": 179.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797916535012.pdf",
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -216,8 +279,10 @@
     ],
     "absent": [
       "issue"
-    ]
+    ],
+    "boaSearchedAt": "2026-12-22T07:47:25Z",
+    "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-22T00:47:17Z"
+  "updated": "2026-12-22T07:48:34Z"
 }

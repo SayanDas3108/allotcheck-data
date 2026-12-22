@@ -571,6 +571,38 @@
    },
    "url": "https://sr-website-01.shiprocket.in/sr-website/Shiprocket-BoA-MhZhl9.pdf"
   },
+  "SOCIALWORTHTECHNOLOGIES": {
+   "applications": {
+    "Employee": 1214,
+    "QIB": 64,
+    "Retail": 107257,
+    "Total": 114916,
+    "bNII": 2403,
+    "sNII": 3947
+   },
+   "closeDate": "2026-12-14",
+   "issuePrice": 179.0,
+   "key": "SOCIALWORTHTECHNOLOGIES",
+   "lot": 83,
+   "name": "Social Worth Technologies Limited",
+   "ratios": {
+    "Retail": "1 : 1",
+    "sNII": "1 : 1"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 1418.81,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 2.63,
+    "nii": 2.16,
+    "overall": 2.32,
+    "qib": 7.29,
+    "retail": 0.61,
+    "snii": 1.23
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11983/BasisOfAllotment.pdf"
+  },
   "SUDEEPPHARMA": {
    "applications": {
     "QIB": 200,

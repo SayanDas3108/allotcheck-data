@@ -134,6 +134,15 @@
    "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797833502050.pdf",
    "quota": null,
    "parser": 2
+  },
+  "https://www.sebi.gov.in/filings/public-issues/dec-2026/saffron-speciality-papers-limited-drhp_106407.html": {
+   "date": "2026-12-18",
+   "company": "SAFFRON SPECIALITY PAPERS LIMITED",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/saffron-speciality-papers-limited-drhp_106407.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797919795251.PDF",
+   "quota": null,
+   "parser": 2
   }
  },
  "backlog": []

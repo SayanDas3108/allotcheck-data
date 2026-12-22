@@ -1,6 +1,6 @@
 # allotcheck-data
 
-Public IPO data for the AllotCheck Android app, built automatically by GitHub Actions. **No personal data**: no PANs,
+Public IPO data for the IPOwl Android app, built automatically by GitHub Actions. **No personal data**: no PANs,
 no users, no devices, no analytics. Not investment advice. Unofficial grey-market figures live only in `/v1/gmp.json`,
 each with its source, link and time; a test fails if one reaches an official file.
 

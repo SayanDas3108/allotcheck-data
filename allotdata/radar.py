@@ -1,4 +1,4 @@
-"""Shareholder quota radar (AllotCheck F3): issues whose offer document reserves shares for the shareholders of a
+"""Shareholder quota radar (IPOwl F3): issues whose offer document reserves shares for the shareholders of a
 listed parent, from the Draft RHP onwards. Facts only, each from the document: parent, where the parent is listed,
 reservation size, the eligibility sentence quoted with its PDF page, and the stage (DRHP filed → RHP filed → dates).
 

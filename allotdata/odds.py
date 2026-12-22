@@ -1,4 +1,4 @@
-"""Past allotment odds (AllotCheck F5): an archive of each closed IPO's final category subscription and the official
+"""Past allotment odds (IPOwl F5): an archive of each closed IPO's final category subscription and the official
 allotment ratios, both from its Basis of Allotment (or the Basis-of-Allotment figures kept in our listing history).
 Never pruned: data/odds_archive.json; published as public/v1/odds.json. Facts from official documents only; the app
 labels anything it computes from them as "≈ Approx."."""

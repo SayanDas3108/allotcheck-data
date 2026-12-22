@@ -621,7 +621,7 @@ class Store:
         with open(os.path.join(v1, "ipos.json"), "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
         with open(os.path.join(self.public_dir, "index.html"), "w", encoding="utf-8") as f:
-            f.write("<!doctype html><title>AllotCheck data</title><p>Public IPO data for the AllotCheck app: "
+            f.write("<!doctype html><title>IPOwl data</title><p>Public IPO data for the IPOwl app: "
                     "<a href='v1/ipos.json'>v1/ipos.json</a>. No personal data is collected or published.</p>")
         return {"published": len(out_ipos), "drafts": len(self.all()) - len(pub), "listings": len(doc["listings"])}
 

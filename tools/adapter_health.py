@@ -1,4 +1,4 @@
-"""Daily health check of the registrar allotment pages the AllotCheck app fills (adapters/adapters.json).
+"""Daily health check of the registrar allotment pages the IPOwl app fills (adapters/adapters.json).
 
 For each registrar it loads the official allotment page ONCE, in a headless browser with the honest data-service user
 agent, WITHOUT typing anything (no PAN, no captcha, no submit), and checks that:

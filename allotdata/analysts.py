@@ -1,7 +1,7 @@
 """Published IPO views of SEBI-registered research analysts, from the analysts' own public pages.
 
 What is kept for an IPO: the analyst's name, SEBI research-analyst number, the verdict word(s), the date and the link to
-the note. Never any report text. AllotCheck shows these with attribution and gives no advice of its own.
+the note. Never any report text. IPOwl shows these with attribution and gives no advice of its own.
 
 Rules for a source (owner, 15 Dec 2026): registration checked on SEBI's list of registered intermediaries; robots.txt
 obeyed by the shared polite client; a site whose terms forbid automated access, or that refuses us, is skipped; no

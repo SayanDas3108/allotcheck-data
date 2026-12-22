@@ -20,7 +20,7 @@ import requests
 
 USER_AGENT = os.environ.get(
     "ALLOTDATA_USER_AGENT",
-    "AllotCheckData/0.1 (public IPO data for the AllotCheck app; low request rate)",
+    "IPOwlData/0.1 (public IPO data for the IPOwl app; low request rate)",
 )
 MIN_INTERVAL = 3.0
 TIMEOUT = (10, 45)       # s to connect, s without a single byte

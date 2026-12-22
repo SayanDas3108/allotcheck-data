@@ -211,7 +211,7 @@ class ClientTest(unittest.TestCase):
         page_calls = [u for u, _ in s.calls if u.endswith("/a")]
         self.assertEqual(len(page_calls), 1)  # second read came from the cache
         ua = s.calls[-1][1]["User-Agent"]
-        self.assertIn("AllotCheckData", ua)
+        self.assertIn("IPOwlData", ua)
         self.assertNotIn("Mozilla", ua)
         self.assertEqual(set(s.calls[-1][1]), {"User-Agent"})  # no other headers
 

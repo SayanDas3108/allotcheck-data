@@ -120,7 +120,7 @@
    ],
    "openDate": "2026-12-28",
    "closeDate": "2026-12-30",
-   "official": false,
+   "official": true,
    "sites": [
     "IPOGyani"
    ]

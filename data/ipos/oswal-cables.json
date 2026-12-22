@@ -1,0 +1,176 @@
+{
+  "slug": "oswal-cables",
+  "name": "Oswal Cables Limited",
+  "aliases": [],
+  "status": "draft",
+  "segment": "MAINBOARD",
+  "logo": null,
+  "registrar": "MUFG Intime India Private Limited",
+  "registrarCode": "MUFG",
+  "leadManagers": [
+    "Pantomath Capital Advisors Private Limited"
+  ],
+  "exchanges": [],
+  "faceValue": null,
+  "issue": {
+    "freshCr": 300.0,
+    "ofsCr": null,
+    "totalCr": null,
+    "anchorShares": null,
+    "totalShares": null,
+    "mandateEnd": "17:00"
+  },
+  "applications": null,
+  "boaSubscription": null,
+  "openDate": "2026-12-28",
+  "closeDate": "2026-12-30",
+  "rhpDate": "2026-12-21",
+  "issuePrice": null,
+  "prospectusUrl": null,
+  "bse": null,
+  "shareholderQuota": null,
+  "preIpo": {
+    "deals": [
+      {
+        "date": "2026-12-11",
+        "price": 106.0,
+        "type": "secondary",
+        "nature": null,
+        "page": 153
+      }
+    ],
+    "waca": {
+      "primary": null,
+      "secondary": 106.0,
+      "all": null
+    },
+    "wacaPage": 154
+  },
+  "analysts": [],
+  "company": {
+    "address": "G-8, First and Second Floor, Janpath, Shyam Nagar, Jaipur - 302 019, Rajasthan, India",
+    "phone": "0141 236 9420",
+    "email": "cs@oswalcables.com",
+    "website": "https://www.oswalcables.com/"
+  },
+  "registrarContact": {
+    "phone": "+91 810 811 4949",
+    "email": "oswalcables.ipo@in.mpms.mufg.com",
+    "website": "https://www.in.mpms.mufg.com"
+  },
+  "reservation": null,
+  "strengths": [
+    {
+      "title": "Comprehensive range of product offerings up to 765 kV with customisation capabilities and quality credentials",
+      "detail": null
+    },
+    {
+      "title": "High entry and exit barriers",
+      "detail": null
+    },
+    {
+      "title": "De-risked business model with diverse end use applications / location / customers / suppliers",
+      "detail": "Our business model is diversified by a mix of products, applications, locations and customer & supplier base."
+    }
+  ],
+  "risks": [],
+  "objects": [
+    {
+      "text": "Funding capital expenditure requirements for setting up a new project",
+      "amountCr": 178.74
+    },
+    {
+      "text": "Repayment/pre-payment, in part or full, of certain borrowings availed by our Company",
+      "amountCr": 48.0
+    },
+    {
+      "text": "General Corporate Purposes",
+      "amountCr": null
+    }
+  ],
+  "financials": {
+    "unit": "INR_CR",
+    "periods": [
+      {
+        "label": "H1 FY27",
+        "end": null,
+        "revenue": 646.84,
+        "pat": 44.23,
+        "assets": 806.8,
+        "netWorth": 181.77,
+        "borrowings": 314.13
+      },
+      {
+        "label": "FY26",
+        "end": null,
+        "revenue": 614.77,
+        "pat": 28.93,
+        "assets": 571.66,
+        "netWorth": 137.45,
+        "borrowings": 233.32
+      },
+      {
+        "label": "FY25",
+        "end": null,
+        "revenue": 630.42,
+        "pat": 29.77,
+        "assets": 342.5,
+        "netWorth": 108.58,
+        "borrowings": 118.43
+      },
+      {
+        "label": "FY24",
+        "end": null,
+        "revenue": 487.75,
+        "pat": 26.74,
+        "assets": 304.73,
+        "netWorth": 78.95,
+        "borrowings": 104.34
+      }
+    ]
+  },
+  "kpis": {
+    "roe": null,
+    "roce": null,
+    "pe": null,
+    "marketCapCr": null,
+    "eps": null,
+    "debtEquity": null
+  },
+  "promoter": {
+    "pre": null,
+    "post": null
+  },
+  "rhpUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797933083646.PDF",
+  "sources": {
+    "sebi": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oswal-cables-limited-rhp_106412.html",
+    "rhp": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797933083646.PDF"
+  },
+  "review": {
+    "prefilled": "rhp",
+    "prefilledAt": "2026-12-22T14:14:25Z",
+    "checks": {
+      "financials": null,
+      "objects": null,
+      "issue": null,
+      "reservation": "none found",
+      "strengths": null,
+      "risks": "none found",
+      "shareholderQuota": null
+    },
+    "prefillVersion": 6,
+    "present": [
+      "financials",
+      "objects",
+      "strengths",
+      "risks",
+      "reservation"
+    ],
+    "absent": [
+      "issue"
+    ],
+    "failedSince": null
+  },
+  "notes": null,
+  "updated": "2026-12-22T14:17:41Z"
+}

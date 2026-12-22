@@ -41,6 +41,15 @@
   },
   "analysts": [
     {
+      "source": "canara",
+      "name": "Canara Bank Securities",
+      "raNo": "INH000001253",
+      "verdict": "SUBSCRIBE",
+      "original": "Subscribe",
+      "date": "2026-12-22",
+      "url": "https://www.canmoney.in/Reports/RR221220269cfa4.pdf"
+    },
+    {
       "source": "sushil",
       "name": "Sushil Finance",
       "raNo": "INH000000867",
@@ -172,7 +181,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-22T07:41:30Z",
+    "prefilledAt": "2026-12-22T14:14:36Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -195,5 +204,5 @@
     "failedSince": "2026-12-17T06:24:37Z"
   },
   "notes": null,
-  "updated": "2026-12-22T07:46:36Z"
+  "updated": "2026-12-22T14:17:41Z"
 }

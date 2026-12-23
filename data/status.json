@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2026-12-23T13:57:00Z",
-  "finished": "2026-12-23T14:01:46Z",
+  "started": "2026-12-23T20:41:33Z",
+  "finished": "2026-12-23T20:47:00Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-23T13:57:01Z",
+   "at": "2026-12-23T20:41:38Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-23T13:57:35Z",
+   "at": "2026-12-23T20:42:14Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-23T13:57:35Z",
+   "at": "2026-12-23T20:42:18Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-23T13:57:39Z",
+   "at": "2026-12-23T20:42:48Z",
    "note": "3 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-23T14:01:24Z",
-   "note": "35 IPOs with a grey market price (gmpwatch 10, ipogyani 17), 1 with an unlisted price (unofficial)"
+   "at": "2026-12-23T20:46:34Z",
+   "note": "35 IPOs with a grey market price (gmpwatch 8, ipogyani 17), 1 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-23T14:01:24Z",
-   "note": "9 open or upcoming IPOs; missing here: none"
+   "at": "2026-12-23T20:46:34Z",
+   "note": "7 open or upcoming IPOs; missing here: none"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-23T14:01:25Z",
+   "at": "2026-12-23T20:46:35Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-23T14:01:28Z",
-   "note": "3 IPOs on the page, 20 known"
+   "at": "2026-12-23T20:46:37Z",
+   "note": "4 IPOs on the page, 21 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-23T14:01:28Z",
+   "at": "2026-12-23T20:46:37Z",
    "note": "1 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-23T14:01:28Z",
+   "at": "2026-12-23T20:46:37Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2026-12-23T14:01:32Z",
+   "at": "2026-12-23T20:46:46Z",
    "note": "0 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-23T14:01:39Z",
+   "at": "2026-12-23T20:46:53Z",
    "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2026-12-23T14:01:46Z",
+   "at": "2026-12-23T20:47:00Z",
    "note": "daily closes of 16 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-23T14:01:46Z",
+   "at": "2026-12-23T20:47:00Z",
    "note": "28 of 156 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-23T14:01:46Z",
+   "at": "2026-12-23T20:47:00Z",
    "note": "28 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-23T14:01:46Z",
+   "at": "2026-12-23T20:47:00Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -95,8 +95,6 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
-  "coverage: Eco Fuel Systems | SME | NSE | 2026-12-21 to 2026-12-23 | not in our records | IPOGyani",
-  "coverage: Neptune Holidays | SME | BSE | 2026-12-21 to 2026-12-23 | not in our records | IPOGyani",
   "coverage: Krishna Buildspace | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
   "coverage: Maharaja Polyfab | SME | BSE | 2026-12-22 to 2026-12-24 | not in our records | IPOGyani",
   "coverage: Sagar Defence Engineering | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
@@ -105,7 +103,7 @@
   "coverage: Shriram Food Industry | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "Application counts from the Basis of Allotment (MUFG Intime): Travelstack Tech Limited",
-  "Basis of Allotment unreadable for Hotel Polo Towers Limited: HTTPError"
+  "Basis of Allotment unreadable for Anjali LabTech Limited: HTTPError"
  ],
  "pendingListings": {}
 }

@@ -1,3 +1,70 @@
 {
- "results": []
+ "results": [
+  {
+   "name": "Oravel Stays Limited",
+   "source": "gmpwatch",
+   "listedOn": "2026-12-18",
+   "issuePrice": 13.0,
+   "listingOpen": 13.5,
+   "predicted": 13.0,
+   "figureDate": "2026-12-17",
+   "errorPct": 3.7,
+   "right": false
+  },
+  {
+   "name": "Oravel Stays Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-18",
+   "issuePrice": 13.0,
+   "listingOpen": 13.5,
+   "predicted": 13.3,
+   "figureDate": "2026-12-16",
+   "errorPct": 1.48,
+   "right": true
+  },
+  {
+   "name": "Atomberg Technologies Limited",
+   "source": "gmpwatch",
+   "listedOn": "2026-12-18",
+   "issuePrice": 127.0,
+   "listingOpen": 164.9,
+   "predicted": 176.0,
+   "figureDate": "2026-12-17",
+   "errorPct": 6.73,
+   "right": true
+  },
+  {
+   "name": "Atomberg Technologies Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-18",
+   "issuePrice": 127.0,
+   "listingOpen": 164.9,
+   "predicted": 183.0,
+   "figureDate": "2026-12-16",
+   "errorPct": 10.98,
+   "right": true
+  },
+  {
+   "name": "Social Worth Technologies Limited",
+   "source": "gmpwatch",
+   "listedOn": "2026-12-17",
+   "issuePrice": 179.0,
+   "listingOpen": 175.1,
+   "predicted": 182.0,
+   "figureDate": "2026-12-17",
+   "errorPct": 3.94,
+   "right": false
+  },
+  {
+   "name": "Social Worth Technologies Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-17",
+   "issuePrice": 179.0,
+   "listingOpen": 175.1,
+   "predicted": 180.5,
+   "figureDate": "2026-12-16",
+   "errorPct": 3.08,
+   "right": false
+  }
+ ]
 }

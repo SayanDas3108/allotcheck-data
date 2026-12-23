@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2026-12-23T03:32:25Z",
-  "finished": "2026-12-23T03:33:20Z",
+  "started": "2026-12-23T06:09:43Z",
+  "finished": "2026-12-23T06:15:05Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-23T03:32:26Z",
+   "at": "2026-12-23T06:09:48Z",
    "note": "25 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-23T03:33:05Z",
+   "at": "2026-12-23T06:10:19Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-23T03:33:05Z",
+   "at": "2026-12-23T06:10:23Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-23T03:33:08Z",
+   "at": "2026-12-23T06:10:39Z",
    "note": "3 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-23T03:33:09Z",
+   "at": "2026-12-23T06:14:44Z",
    "note": "35 IPOs with a grey market price (gmpwatch 10, ipogyani 19), 1 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-23T03:33:09Z",
+   "at": "2026-12-23T06:14:44Z",
    "note": "9 open or upcoming IPOs; missing here: none"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-23T03:33:10Z",
+   "at": "2026-12-23T06:14:45Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-23T03:33:12Z",
+   "at": "2026-12-23T06:14:48Z",
    "note": "6 IPOs on the page, 20 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-23T03:33:13Z",
+   "at": "2026-12-23T06:14:48Z",
    "note": "1 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-23T03:33:13Z",
+   "at": "2026-12-23T06:14:58Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2026-12-23T03:33:16Z",
+   "at": "2026-12-23T06:15:02Z",
    "note": "0 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-23T03:33:17Z",
+   "at": "2026-12-23T06:15:02Z",
    "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2026-12-23T03:33:20Z",
+   "at": "2026-12-23T06:15:05Z",
    "note": "daily closes of 14 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-23T03:33:20Z",
+   "at": "2026-12-23T06:15:05Z",
    "note": "27 of 154 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-23T03:33:20Z",
+   "at": "2026-12-23T06:15:05Z",
    "note": "28 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-23T03:33:20Z",
+   "at": "2026-12-23T06:15:05Z",
    "note": "0 listings added, 0 waiting"
   }
  },

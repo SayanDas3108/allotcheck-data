@@ -478,6 +478,7 @@ class Run:
                 self.log(f"grey history started from git: {len(kept)} source rows")
             kept = greyacc.remember(kept, doc["ipos"], today)
             greyacc.save(hist_path, {"rows": kept})
+            doc = greymarket.validate({**doc, "ipos": greyacc.restore(doc["ipos"], kept, today)})
             res = greyacc.results(kept, self.store.listing_days())
             greyacc.save(os.path.join(HERE, "data", "grey_accuracy.json"), {"results": res})
             doc["accuracy"] = greyacc.summary(res)

@@ -48,6 +48,16 @@ def remember(kept, rows, today):
     return sorted((r for r in by.values() if r["history"] and r["history"][-1]["date"] >= floor), key=lambda r: (r["name"], r["source"]))
 
 
+def restore(rows, kept, today, keep_days=g.KEEP_DAYS):
+    """gmp.json rows + the kept rows that a site no longer lists (it drops an IPO once it lists) whose last figure is at
+    most [keep_days] old: the app's price chart shows the dashed part before the listing (owner, 23 Dec 2026)."""
+    have = {(r["source"], _k(r["name"])) for r in rows}
+    floor = (date.fromisoformat(today) - timedelta(days=keep_days)).isoformat()
+    back = [dict(r) for r in kept or [] if (r.get("source"), _k(r.get("name") or "")) not in have and r.get("url")
+            and r.get("history") and r["history"][-1]["date"] >= floor]
+    return sorted(list(rows) + back, key=lambda r: (r["name"], r["source"]))
+
+
 def _merge(old, new):
     by = {p["date"]: p for p in old or [] if p.get("date")}
     by.update({p["date"]: p for p in new or [] if p.get("date")})

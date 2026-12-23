@@ -52,6 +52,15 @@ class Call(unittest.TestCase):
         self.assertEqual([("gmpwatch", 2), ("ipogyani", 1)], [(r["source"], len(r["history"])) for r in b])
         self.assertEqual([], greyacc.remember(b, [], "2028-12-16"))
 
+    def test_restore_brings_back_what_a_site_dropped_after_listing(self):
+        kept = greyacc.remember([], [row("Oravel Stays", "gmpwatch", ("2026-12-17", 0.5, None)),
+                                     row("Old Co", "gmpwatch", ("2026-10-01", 5.0, None)),
+                                     row("Lalbaba Engineering", "gmpwatch", ("2026-12-12", 60.0, None))], "2026-12-23")
+        now = [row("Lalbaba Engineering", "gmpwatch", ("2026-12-22", 61.0, None))]
+        out = greyacc.restore(now, kept, "2026-12-23")
+        self.assertEqual(["Lalbaba Engineering", "Oravel Stays"], [r["name"] for r in out])
+        self.assertEqual("2026-12-22", out[0]["history"][-1]["date"])      # the site's current row wins
+
 
 class Health(unittest.TestCase):
     def test_two_empty_runs_in_a_row_open_an_issue_and_rows_close_it(self):

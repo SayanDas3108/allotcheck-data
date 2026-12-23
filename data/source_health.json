@@ -1,28 +1,28 @@
 {
  "grey:gmpwatch": {
-  "at": "2026-12-23T06:14:44Z",
+  "at": "2026-12-23T12:47:02Z",
   "lastGood": "2026-12-23T06:14:44Z",
-  "note": "",
-  "rows": 10,
-  "zeroRuns": 0
+  "note": "gmpwatch: no list (12292 characters, title \"One moment, please...\")",
+  "rows": 0,
+  "zeroRuns": 1
  },
  "grey:ipogyani": {
-  "at": "2026-12-23T06:14:44Z",
-  "lastGood": "2026-12-23T06:14:44Z",
+  "at": "2026-12-23T12:47:02Z",
+  "lastGood": "2026-12-23T12:47:02Z",
   "note": "",
   "rows": 19,
   "zeroRuns": 0
  },
  "list:gmpwatch": {
-  "at": "2026-12-23T06:14:44Z",
+  "at": "2026-12-23T12:47:32Z",
   "lastGood": "2026-12-23T06:14:44Z",
-  "note": "",
-  "rows": 158,
-  "zeroRuns": 0
+  "note": "gmpwatch: no list in the page",
+  "rows": 0,
+  "zeroRuns": 1
  },
  "list:ipogyani": {
-  "at": "2026-12-23T06:14:44Z",
-  "lastGood": "2026-12-23T06:14:44Z",
+  "at": "2026-12-23T12:47:32Z",
+  "lastGood": "2026-12-23T12:47:32Z",
   "note": "",
   "rows": 19,
   "zeroRuns": 0

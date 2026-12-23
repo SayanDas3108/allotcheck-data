@@ -1,6 +1,36 @@
 {
  "listingDays": [
   {
+   "name": "Sillverton Industries Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-23",
+   "closeDate": "2026-12-18",
+   "issuePrice": 72.0,
+   "listingOpen": 70.9,
+   "dayHigh": 74.7,
+   "dayLow": 69.65,
+   "dayClose": 73.33,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261223_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797915924440.pdf"
+   }
+  },
+  {
+   "name": "Svatantra Microfin Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-23",
+   "closeDate": "2026-12-18",
+   "issuePrice": 110.0,
+   "listingOpen": 112.1,
+   "dayHigh": 114.0,
+   "dayLow": 110.85,
+   "dayClose": 112.5,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261223_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797832965375.pdf"
+   }
+  },
+  {
    "name": "Atomberg Technologies Limited",
    "segment": "MAINBOARD",
    "listedOn": "2026-12-18",

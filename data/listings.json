@@ -1,6 +1,25 @@
 {
  "listings": [
   {
+   "name": "Svatantra Microfin Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-23",
+   "issuePrice": 110.0,
+   "listingOpen": 112.1,
+   "dayHigh": 114.0,
+   "dayLow": 110.85,
+   "overall": 2.02,
+   "retail": 1.14,
+   "qib": 5.35,
+   "nii": 1.69,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261223_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11988/BasisOfAllotment.pdf",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797832965375.pdf",
+    "site": "svatantramicrofin.com"
+   }
+  },
+  {
    "name": "Atomberg Technologies Limited",
    "segment": "MAINBOARD",
    "listedOn": "2026-12-18",

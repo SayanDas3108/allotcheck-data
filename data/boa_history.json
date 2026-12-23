@@ -886,6 +886,13 @@
   "siteTries": 1,
   "why": "company: no Basis of Allotment link found"
  },
+ "SILLVERTONINDUSTRIES": {
+  "name": "Sillverton Industries Limited",
+  "site": "https://www.sillvertonindustries.com",
+  "siteOn": "2026-12-23",
+  "siteTries": 1,
+  "why": "company: no Basis of Allotment link found"
+ },
  "SKYWAYSAIRSERVICES": {
   "name": "Skyways Air Services Limited",
   "site": "https://skyways-air.in",

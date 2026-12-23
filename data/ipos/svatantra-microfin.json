@@ -98,7 +98,12 @@
   "issuePrice": 110.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797832965375.pdf",
   "issuePriceUrl": null,
-  "listing": null,
+  "listing": {
+    "scripCode": "545077",
+    "symbol": "SVATANTRA",
+    "listedOn": "2026-12-23",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261223_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -303,5 +308,5 @@
     "boaSearches": 3
   },
   "notes": null,
-  "updated": "2026-12-23T06:09:48Z"
+  "updated": "2026-12-23T12:47:51Z"
 }

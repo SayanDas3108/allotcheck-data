@@ -413,6 +413,14 @@
   "url": "https://cdn.prod.website-files.com/64a41d7fe20bb4386d083958/69c14b43377500e25c6f022a_BasisOfAllotment-GSP.pdf",
   "why": null
  },
+ "GUJARATVICTORYFORGINGS": {
+  "name": "Gujarat Victory Forgings Limited",
+  "site": "https://www.gvfpl.com",
+  "siteOn": "2026-12-23",
+  "siteTries": 1,
+  "url": "https://www.gvfpl.com/wp-content/uploads/2026/12/Basis-of-Allotment-GVFL-IPO.pdf",
+  "why": null
+ },
  "HDFIREPROTECT": {
   "name": "HD Fire Protect Limited",
   "site": "https://hdfire.com",

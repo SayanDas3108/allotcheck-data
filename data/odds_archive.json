@@ -75,6 +75,7 @@
    "closeDate": "2026-12-15",
    "issuePrice": 127.0,
    "key": "ATOMBERGTECHNOLOGIES",
+   "listedOn": "2026-12-18",
    "lot": 118,
    "name": "Atomberg Technologies Limited",
    "ratios": {
@@ -356,6 +357,39 @@
    },
    "url": "https://cdn.prod.website-files.com/64a41d7fe20bb4386d083958/69c14b43377500e25c6f022a_BasisOfAllotment-GSP.pdf"
   },
+  "GUJARATVICTORYFORGINGS": {
+   "applications": {
+    "QIB": 16,
+    "Retail": 140590,
+    "Total": 144835,
+    "bNII": 1209,
+    "sNII": 3013
+   },
+   "closeDate": "2026-12-09",
+   "issuePrice": 152.0,
+   "key": "GUJARATVICTORYFORGINGS",
+   "listedOn": "2026-12-14",
+   "lot": 98,
+   "name": "Gujarat Victory Forgings Limited",
+   "ratios": {
+    "Retail": "111 : 229",
+    "bNII": "1 : 1",
+    "sNII": "31 : 135"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 281.2,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), the company's website",
+   "times": {
+    "bnii": 6.45,
+    "nii": 5.94,
+    "overall": 2.39,
+    "qib": 1.43,
+    "retail": 2.59,
+    "snii": 4.9
+   },
+   "url": "https://www.gvfpl.com/wp-content/uploads/2026/12/Basis-of-Allotment-GVFL-IPO.pdf"
+  },
   "HEXAWARETECHNOLOGIES": {
    "applications": {
     "Employee": 6918,
@@ -401,6 +435,7 @@
    "closeDate": "2026-12-08",
    "issuePrice": 473.0,
    "key": "INTEGRISMEDTECH",
+   "listedOn": "2026-12-11",
    "lot": 31,
    "name": "Integris Medtech Limited",
    "ratios": {
@@ -521,6 +556,7 @@
    "closeDate": "2026-12-15",
    "issuePrice": 13.0,
    "key": "ORAVELSTAYS",
+   "listedOn": "2026-12-18",
    "lot": 1153,
    "name": "Oravel Stays Limited",
    "ratios": {
@@ -648,6 +684,7 @@
    "closeDate": "2026-12-14",
    "issuePrice": 179.0,
    "key": "SOCIALWORTHTECHNOLOGIES",
+   "listedOn": "2026-12-17",
    "lot": 83,
    "name": "Social Worth Technologies Limited",
    "ratios": {
@@ -700,6 +737,39 @@
    },
    "url": "https://www.sudeeppharma.com/wp-content/uploads/2025/11/Basis-of-Allotment-Advertisement.pdf"
   },
+  "SVATANTRAMICROFIN": {
+   "applications": {
+    "Employee": 3875,
+    "QIB": 48,
+    "Retail": 295699,
+    "Total": 310675,
+    "bNII": 2394,
+    "sNII": 8621
+   },
+   "closeDate": "2026-12-18",
+   "issuePrice": 110.0,
+   "key": "SVATANTRAMICROFIN",
+   "lot": 136,
+   "name": "Svatantra Microfin Limited",
+   "ratios": {
+    "Retail": "1 : 1",
+    "bNII": "1 : 1",
+    "sNII": "106 : 179"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 2115.0,
+   "sizeFrom": "prospectus",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 1.62,
+    "nii": 1.69,
+    "overall": 2.02,
+    "qib": 5.35,
+    "retail": 1.14,
+    "snii": 1.84
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11988/BasisOfAllotment.pdf"
+  },
   "SWARABABYPRODUCTS": {
    "applications": {
     "Employee": 831,
@@ -746,6 +816,7 @@
    "closeDate": "2026-12-08",
    "issuePrice": 642.0,
    "key": "TMCTRANSFORMERS",
+   "listedOn": "2026-12-11",
    "lot": 23,
    "name": "TMC TRANSFORMERS (INDIA) LIMITED",
    "ratios": {
@@ -778,6 +849,7 @@
    "closeDate": "2026-12-08",
    "issuePrice": 175.0,
    "key": "TRAVELSTACKTECH",
+   "listedOn": "2026-12-11",
    "name": "Travelstack Tech Limited",
    "ratios": {},
    "segment": "MAINBOARD",

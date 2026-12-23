@@ -1,6 +1,139 @@
 {
  "listings": [
   {
+   "name": "Atomberg Technologies Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-18",
+   "issuePrice": 127.0,
+   "listingOpen": 164.9,
+   "dayHigh": 189.35,
+   "dayLow": 164.9,
+   "overall": 73.8,
+   "retail": 83.34,
+   "qib": 143.42,
+   "nii": 147.47,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261218_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11986/BasisOfAllotment.pdf",
+    "issuePrice": null,
+    "site": "atomberg.com"
+   }
+  },
+  {
+   "name": "Oravel Stays Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-18",
+   "issuePrice": 13.0,
+   "listingOpen": 13.5,
+   "dayHigh": 16.19,
+   "dayLow": 13.49,
+   "overall": 1.51,
+   "retail": 2.95,
+   "qib": 1.71,
+   "nii": 1.6,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261218_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11985/BasisOfAllotment.pdf",
+    "issuePrice": null,
+    "site": "prismlife.com"
+   }
+  },
+  {
+   "name": "Social Worth Technologies Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-17",
+   "issuePrice": 179.0,
+   "listingOpen": 175.1,
+   "dayHigh": 194.5,
+   "dayLow": 175.1,
+   "overall": 2.32,
+   "retail": 0.61,
+   "qib": 7.29,
+   "nii": 2.16,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261217_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11983/BasisOfAllotment.pdf",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797916535012.pdf",
+    "site": "fibe.in"
+   }
+  },
+  {
+   "name": "Gujarat Victory Forgings Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-14",
+   "issuePrice": 152.0,
+   "listingOpen": 151.05,
+   "dayHigh": 160.95,
+   "dayLow": 147.5,
+   "overall": 2.39,
+   "retail": 2.59,
+   "qib": 1.43,
+   "nii": 5.94,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261214_F_0000.CSV",
+    "subscription": "https://www.gvfpl.com/wp-content/uploads/2026/12/Basis-of-Allotment-GVFL-IPO.pdf",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796878102364.pdf",
+    "site": "gvfpl.com"
+   }
+  },
+  {
+   "name": "Integris Medtech Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-11",
+   "issuePrice": 473.0,
+   "listingOpen": 475.0,
+   "dayHigh": 526.9,
+   "dayLow": 475.0,
+   "overall": 1.5901,
+   "retail": 1.9975,
+   "qib": 1.5151,
+   "nii": 2.86,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+    "subscription": "https://integrismedtech.com/wp-content/uploads/2026/12/Integris-Medtech-Limited_BOA-Ad.pdf",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796811919748.pdf",
+    "site": "integrismedtech.com"
+   }
+  },
+  {
+   "name": "TMC TRANSFORMERS (INDIA) LIMITED",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-11",
+   "issuePrice": 642.0,
+   "listingOpen": 685.1,
+   "dayHigh": 753.6,
+   "dayLow": 685.1,
+   "overall": 2.41,
+   "retail": 5.37,
+   "qib": 1.97,
+   "nii": 5.35,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11980/BasisOfAllotment.pdf",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245807314.pdf",
+    "site": "tmc-india.com"
+   }
+  },
+  {
+   "name": "Travelstack Tech Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-11",
+   "issuePrice": 175.0,
+   "listingOpen": 175.05,
+   "dayHigh": 175.05,
+   "dayLow": 142.0,
+   "overall": 1.0,
+   "retail": 0.87,
+   "qib": 1.51,
+   "nii": 0.12,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11979/BasisOfAllotment.pdf",
+    "issuePrice": null,
+    "site": "travelplusapp.com"
+   }
+  },
+  {
    "name": "Encube Ethicals Limited",
    "segment": "MAINBOARD",
    "listedOn": "2026-12-10",

@@ -1,6 +1,111 @@
 {
  "listingDays": [
   {
+   "name": "Atomberg Technologies Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-18",
+   "closeDate": "2026-12-15",
+   "issuePrice": 127.0,
+   "listingOpen": 164.9,
+   "dayHigh": 189.35,
+   "dayLow": 164.9,
+   "dayClose": 177.95,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261218_F_0000.CSV",
+    "issuePrice": "https://in.mpms.mufg.com/Initial_Offer/PDF/11986/BasisOfAllotment.pdf"
+   }
+  },
+  {
+   "name": "Oravel Stays Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-18",
+   "closeDate": "2026-12-15",
+   "issuePrice": 13.0,
+   "listingOpen": 13.5,
+   "dayHigh": 16.19,
+   "dayLow": 13.49,
+   "dayClose": 14.72,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261218_F_0000.CSV",
+    "issuePrice": "https://in.mpms.mufg.com/Initial_Offer/PDF/11985/BasisOfAllotment.pdf"
+   }
+  },
+  {
+   "name": "Social Worth Technologies Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-17",
+   "closeDate": "2026-12-14",
+   "issuePrice": 179.0,
+   "listingOpen": 175.1,
+   "dayHigh": 194.5,
+   "dayLow": 175.1,
+   "dayClose": 193.0,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261217_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797916535012.pdf"
+   }
+  },
+  {
+   "name": "Gujarat Victory Forgings Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-14",
+   "closeDate": "2026-12-09",
+   "issuePrice": 152.0,
+   "listingOpen": 151.05,
+   "dayHigh": 160.95,
+   "dayLow": 147.5,
+   "dayClose": 151.05,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261214_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796878102364.pdf"
+   }
+  },
+  {
+   "name": "Integris Medtech Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-11",
+   "closeDate": "2026-12-08",
+   "issuePrice": 473.0,
+   "listingOpen": 475.0,
+   "dayHigh": 526.9,
+   "dayLow": 475.0,
+   "dayClose": 502.95,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796811919748.pdf"
+   }
+  },
+  {
+   "name": "TMC TRANSFORMERS (INDIA) LIMITED",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-11",
+   "closeDate": "2026-12-08",
+   "issuePrice": 642.0,
+   "listingOpen": 685.1,
+   "dayHigh": 753.6,
+   "dayLow": 685.1,
+   "dayClose": 753.6,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797245807314.pdf"
+   }
+  },
+  {
+   "name": "Travelstack Tech Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-11",
+   "closeDate": "2026-12-08",
+   "issuePrice": 175.0,
+   "listingOpen": 175.05,
+   "dayHigh": 175.05,
+   "dayLow": 142.0,
+   "dayClose": 168.25,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV",
+    "issuePrice": "https://in.mpms.mufg.com/Initial_Offer/PDF/11979/BasisOfAllotment.pdf"
+   }
+  },
+  {
    "name": "Encube Ethicals Limited",
    "segment": "MAINBOARD",
    "listedOn": "2026-12-10",

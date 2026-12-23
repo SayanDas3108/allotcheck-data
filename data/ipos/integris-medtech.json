@@ -84,7 +84,12 @@
   "issuePrice": 473.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796811919748.pdf",
   "issuePriceUrl": null,
-  "listing": null,
+  "listing": {
+    "scripCode": "545050",
+    "symbol": "INTEGRIS",
+    "listedOn": "2026-12-11",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261211_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -245,5 +250,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-22T18:48:26Z"
+  "updated": "2026-12-23T03:05:21Z"
 }

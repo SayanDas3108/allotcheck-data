@@ -96,7 +96,12 @@
   "issuePrice": 127.0,
   "prospectusUrl": null,
   "issuePriceUrl": "https://in.mpms.mufg.com/Initial_Offer/PDF/11986/BasisOfAllotment.pdf",
-  "listing": null,
+  "listing": {
+    "scripCode": "545070",
+    "symbol": "ATOMBERG",
+    "listedOn": "2026-12-18",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261218_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -342,5 +347,5 @@
     "boaSearches": 1
   },
   "notes": "issue.totalShares 10,66,50,971 = BSE 'Issue Size – No. of Shares' read on 10 Dec 2026 before the anchor allocation (matches RHP fresh issue + OFS).",
-  "updated": "2026-12-22T23:17:20Z"
+  "updated": "2026-12-23T03:05:21Z"
 }

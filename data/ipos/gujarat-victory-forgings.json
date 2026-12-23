@@ -24,15 +24,75 @@
     "totalShares": null,
     "mandateEnd": "17:00"
   },
-  "applications": null,
-  "boaSubscription": null,
+  "applications": {
+    "source": "Basis of Allotment (registrar to the issue), the company's website",
+    "url": "https://www.gvfpl.com/wp-content/uploads/2026/12/Basis-of-Allotment-GVFL-IPO.pdf",
+    "lot": 98,
+    "asOf": "2026-12-23",
+    "rows": [
+      {
+        "category": "Retail",
+        "applied": 140590,
+        "valid": 136310,
+        "uniquePans": null,
+        "ratio": "111 : 229",
+        "reserved": 6475000
+      },
+      {
+        "category": "sNII",
+        "applied": 3013,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": "31 : 135",
+        "reserved": 925000
+      },
+      {
+        "category": "bNII",
+        "applied": 1209,
+        "valid": 1151,
+        "uniquePans": null,
+        "ratio": "1 : 1",
+        "reserved": 1850000
+      },
+      {
+        "category": "QIB",
+        "applied": 16,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 3700000
+      },
+      {
+        "category": "Total",
+        "applied": 144835,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 18500000
+      }
+    ]
+  },
+  "boaSubscription": {
+    "overall": 2.39,
+    "qib": 1.43,
+    "nii": 5.94,
+    "snii": 4.9,
+    "bnii": 6.45,
+    "retail": 2.59,
+    "employee": null
+  },
   "openDate": "2026-12-07",
   "closeDate": "2026-12-09",
   "rhpDate": "2026-12-02",
   "issuePrice": 152.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796878102364.pdf",
   "issuePriceUrl": null,
-  "listing": null,
+  "listing": {
+    "scripCode": "545052",
+    "symbol": "GUJVICTORY",
+    "listedOn": "2026-12-14",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261214_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
@@ -174,9 +234,9 @@
     "absent": [
       "issue"
     ],
-    "boaSearchedAt": "2026-12-22T00:47:00Z",
-    "boaSearches": 12
+    "boaSearchedAt": "2026-12-23T03:03:27Z",
+    "boaSearches": 13
   },
   "notes": null,
-  "updated": "2026-12-22T23:17:20Z"
+  "updated": "2026-12-23T03:05:21Z"
 }

@@ -1,6 +1,28 @@
 {
  "results": [
   {
+   "name": "Svatantra Microfin Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-23",
+   "issuePrice": 110.0,
+   "listingOpen": 112.1,
+   "predicted": 111.0,
+   "figureDate": "2026-12-22",
+   "errorPct": 0.98,
+   "right": true
+  },
+  {
+   "name": "Sillverton Industries Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-23",
+   "issuePrice": 72.0,
+   "listingOpen": 70.9,
+   "predicted": 74.0,
+   "figureDate": "2026-12-22",
+   "errorPct": 4.37,
+   "right": false
+  },
+  {
    "name": "Oravel Stays Limited",
    "source": "gmpwatch",
    "listedOn": "2026-12-18",

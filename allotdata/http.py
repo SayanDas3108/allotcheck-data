@@ -1,7 +1,7 @@
 """A polite HTTP client for public pages.
 
 - Honest User-Agent (no browser impersonation, no faked headers).
-- robots.txt is checked and obeyed.
+- robots.txt is checked and obeyed, its Crawl-delay included.
 - At least MIN_INTERVAL seconds between requests to the same host.
 - Responses are cached on disk; a cached copy younger than its TTL is used instead of a new request.
 - A 403/429 is reported, never retried around: we do not get past bot protection.
@@ -55,6 +55,7 @@ class PoliteClient:
         self.session = session or requests.Session()
         self._last = {}
         self._robots = {}
+        self._delay = {}
         self._strikes = {}
         self.deadline = None        # time.monotonic() after which nothing new is requested (cached copies still work)
         os.makedirs(cache_dir, exist_ok=True)
@@ -109,12 +110,23 @@ class PoliteClient:
             except requests.RequestException:
                 rp.parse([])
             self._robots[base] = rp
+            # A site's own "Crawl-delay" (IPOGyani asks 10 s, read 23 Dec 2026) is kept between our requests too.
+            try:
+                d = rp.crawl_delay(self.user_agent)
+            except Exception:  # noqa: BLE001 - a malformed line counts as none
+                d = None
+            if d:
+                self._delay[p.netloc] = float(d)
         return rp.can_fetch(self.user_agent, url)
+
+    def interval(self, host: str) -> float:
+        """Seconds between two requests to [host]: ours, or the site's Crawl-delay when that is longer."""
+        return max(self.min_interval, self._delay.get(host, 0.0))
 
     def _request(self, url: str):
         host = urlparse(url).netloc
         self._check(host)
-        wait = self._last.get(host, 0) + self.min_interval - time.time()
+        wait = self._last.get(host, 0) + self.interval(host) - time.time()
         if wait > 0:
             time.sleep(wait)
         try:
@@ -137,7 +149,7 @@ class PoliteClient:
             if time.monotonic() - start > MAX_FILE_S:
                 raise GivenUp(f"{host}: the file took longer than {MAX_FILE_S // 60} min")
             had = len(buf)
-            wait = self._last.get(host, 0) + self.min_interval - time.time()
+            wait = self._last.get(host, 0) + self.interval(host) - time.time()
             if wait > 0:
                 time.sleep(wait)
             headers = {"User-Agent": self.user_agent}

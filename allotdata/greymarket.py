@@ -19,7 +19,7 @@ from .normalize import nkey
 IST = timezone(timedelta(hours=5, minutes=30))
 SOURCES = {
     "gmpwatch": {"name": "GMPWatch", "kind": "gmp", "host": "www.gmpwatch.in", "terms": "2026-12-16", "list": "https://www.gmpwatch.in/"},
-    "ipogyani": {"name": "IPOGyani", "kind": "gmp", "host": "ipogyani.com", "terms": "2026-12-16", "list": "https://ipogyani.com/ipo-gmp-today"},
+    "ipogyani": {"name": "IPOGyani", "kind": "gmp", "host": "ipogyani.com", "terms": "2026-12-23", "list": "https://ipogyani.com/ipo-gmp-today"},
     "planify": {"name": "Planify", "kind": "unlisted", "host": "www.planify.in", "terms": "2026-12-16", "list": "https://www.planify.in/research-report/"},
 }
 GMP_ORDER = ("gmpwatch", "ipogyani")      # both read for every IPO; one chart line per source, never mixed (owner, 23 Dec 2026)
@@ -119,7 +119,12 @@ def parse_ipogyani_list(page):
 
 
 def parse_ipogyani(page):
-    """Day-wise table ("16 Dec", no year) -> [{date, gmp, at}]. Only the newest day has a time ("Last updated …")."""
+    """-> [{date, gmp, at}], oldest first, one row per IST day. Since 23 Dec 2026 the page has a table of "Recorded GMP
+    observations", each with its own time (several a day: the day's newest is kept); before that, a day-wise table
+    ("16 Dec", no year) with one "Last updated" time."""
+    new = _ipogyani_observations(page)
+    if new:
+        return new
     m = re.search(r"Last updated\s*(\d{1,2} \w{3} \d{4}), (\d{1,2}:\d{2} [ap]m) IST", _text(page), re.I)
     if not m:
         return []
@@ -136,6 +141,27 @@ def parse_ipogyani(page):
             day = day.replace(year=day.year - 1)
         out.append({"date": day.isoformat(), "gmp": v, "at": at.isoformat(timespec="minutes") if day == at.date() else None})
     return sorted(out, key=lambda p: p["date"])
+
+
+def _ipogyani_observations(page):
+    m = re.search(r'<table[^>]*data-testid="company-gmp-history-table".*?</table>', page or "", re.S)
+    if not m:
+        return []
+    by_day = {}
+    for row in re.findall(r"<tr[^>]*company-gmp-history-row-\d+.*?</tr>", m.group(0), re.S):
+        t = re.search(r'<time[^>]*dateTime="([^"]+)"', row, re.I)
+        v = re.search(r'data-testid="company-gmp-history-value-\d+"[^>]*>(.*?)</td>', row, re.S)
+        gmp = _amount(v.group(1)) if v else None
+        if not t or gmp is None:
+            continue
+        try:
+            at = datetime.fromisoformat(t.group(1).replace("Z", "+00:00")).astimezone(IST)
+        except ValueError:
+            continue
+        d = at.date().isoformat()
+        if d not in by_day or at > by_day[d][0]:
+            by_day[d] = (at, gmp)
+    return [{"date": d, "gmp": g, "at": a.isoformat(timespec="minutes")} for d, (a, g) in sorted(by_day.items())]
 
 
 # ---------- Planify (dealer quotes of unlisted shares) ----------

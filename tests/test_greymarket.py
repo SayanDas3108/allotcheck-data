@@ -68,6 +68,27 @@ class Parsers(unittest.TestCase):
         self.assertEqual({"date": "2026-12-16", "gmp": 100.5, "at": "2026-12-16T11:31+05:30"}, h[-1])
         self.assertEqual({"date": "2026-12-15", "gmp": 91.0, "at": None}, h[-2])                    # no time given: none claimed
 
+    def test_ipogyani_observations_table_since_23_dec(self):
+        """The rebuilt page (23 Dec 2026): "Recorded GMP observations", each with its own time; the day's newest is kept."""
+        h = g.parse_ipogyani(fx("gm_ipogyani_sagar_2026-12-23.html"))
+        self.assertEqual({"date": "2026-12-22", "gmp": 3.75, "at": "2026-12-22T12:00+05:30"}, h[-1])
+        self.assertEqual({"date": "2026-12-20", "gmp": 4.5, "at": "2026-12-20T12:01+05:30"}, h[-3])   # 10:13 am (₹4.6) and 12:01 pm: the later one
+        self.assertEqual(len({p["date"] for p in h}), len(h))
+        self.assertEqual(sorted(p["date"] for p in h), [p["date"] for p in h])
+
+    def test_a_sites_crawl_delay_is_kept(self):
+        from allotdata.http import PoliteClient
+        import tempfile
+        c = PoliteClient(tempfile.mkdtemp())
+
+        class Robots:
+            status_code = 200
+            text = "User-Agent: *\nAllow: /\nDisallow: /api/\nCrawl-delay: 10\n"
+        with mock.patch.object(c, "_request", lambda url: Robots()):
+            self.assertTrue(c._allowed("https://ipogyani.com/ipo/x-ipo/gmp"))
+        self.assertEqual(10.0, c.interval("ipogyani.com"))
+        self.assertEqual(c.min_interval, c.interval("www.gmpwatch.in"))
+
     def test_brand_behind_the_name_when_only_the_second_source_answers(self):
         """GitHub, 17 Dec 2026: GMPWatch gave no list, IPOGyani writes "Oravel Stays Oyo": still our IPO, and the dealer's OYO."""
         rows = [{"name": "Oravel Stays Oyo", "url": IG.format("oravel-stays-oyo"), "brand": None}]

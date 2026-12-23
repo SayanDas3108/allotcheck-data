@@ -55,16 +55,26 @@ def listing_row(rows: list, ipo_name: str):
     return None
 
 
+def day_rows(client: PoliteClient, d: date) -> list:
+    """One trading day's rows. A file is kept for good once it's a few days old; a recent one is read again after an
+    hour, and a kept copy without a single share row (a page read before the file was out) is read once more."""
+    recent = (date.today() - d).days <= 3
+    try:
+        rows = parse(client.get(url(d), ttl=3600 if recent else 3650 * 86400))
+        if not rows and not recent:
+            rows = parse(client.get(url(d), ttl=0))
+    except requests.HTTPError:
+        rows = []
+    return rows
+
+
 def find_listing(client: PoliteClient, ipo_name: str, start: date, days: int = 8):
     """Looks at up to [days] calendar days of bhavcopies from [start] (normally the issue's close + 1) for the listing
     day. Weekends are skipped; a missing file (holiday) is skipped. Raises Blocked if BSE refuses us."""
     d = start
     for _ in range(days):
-        if d.weekday() < 5:
-            try:
-                rows = parse(client.get(url(d), ttl=3650 * 86400))
-            except requests.HTTPError:
-                rows = []
+        if d.weekday() < 5 and d <= date.today():
+            rows = day_rows(client, d)
             hit = listing_row(rows, ipo_name)
             if hit:
                 hit["source"] = url(d)
@@ -73,4 +83,28 @@ def find_listing(client: PoliteClient, ipo_name: str, start: date, days: int = 8
     return None
 
 
-__all__ = ["Blocked", "find_listing", "listing_row", "parse", "url"]
+def close_row(rows: list, scrip: str = None, ipo_name: str = None):
+    """The day's close of one scrip: by BSE's scrip code when known, else by name. None when it didn't trade."""
+    for r in rows:
+        if (scrip and str(r.get("FinInstrmId")) == str(scrip)) or (not scrip and ipo_name and _matches(r.get("FinInstrmNm", ""), ipo_name)):
+            c = _f(r.get("ClsPric"))
+            if c:
+                return {"date": r.get("TradDt"), "close": c}
+    return None
+
+
+def closes(client: PoliteClient, scrip: str, ipo_name: str, listed_on: date, until: date):
+    """Official daily closes from the listing day up to [until] (owner, 23 Dec 2026: the price chart's solid line after
+    listing). One bhavcopy per trading day, each cached for good; a day without a file (holiday, not out yet) is skipped.
+    Raises Blocked if BSE refuses us."""
+    out, d = [], listed_on
+    while d <= until:
+        if d.weekday() < 5:
+            hit = close_row(day_rows(client, d), scrip, ipo_name)
+            if hit:
+                out.append({"date": d.isoformat(), "close": hit["close"]})
+        d += timedelta(days=1)
+    return out
+
+
+__all__ = ["Blocked", "close_row", "closes", "find_listing", "listing_row", "parse", "url"]

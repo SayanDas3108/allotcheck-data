@@ -28,7 +28,7 @@ from datetime import date, datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from allotdata import analysts, bhav, boa, boahistory, checks, company, greymarket, mufg, odds, preipo, quota, radar, rhp, rules, sebi, weblist  # noqa: E402
+from allotdata import analysts, bhav, boa, boahistory, checks, company, greyacc, greymarket, mufg, odds, preipo, quota, radar, rhp, rules, sebi, sourcehealth, weblist  # noqa: E402
 from allotdata import store as store_mod  # noqa: E402
 from allotdata.http import Blocked, GivenUp, PoliteClient, no_answer  # noqa: E402
 from allotdata.normalize import nkey  # noqa: E402
@@ -465,14 +465,46 @@ class Run:
         if os.path.exists(out):
             with open(out, encoding="utf-8") as f:
                 prev = json.load(f)
+        today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")      # IST
+        counts = {}
         if on:
-            doc, notes = greymarket.collect(self.client, prev, self.store.all(), now_iso()[:10], self.log, blocked=Blocked)
+            doc, notes, counts = greymarket.collect(self.client, prev, self.store.all(), today, self.log, blocked=Blocked)
+            # Accuracy against the official listing-day open (owner, 23 Dec 2026): each source's day-by-day figures are
+            # kept in data/grey_history.json, first filled from the git history of gmp.json.
+            hist_path = os.path.join(HERE, "data", "grey_history.json")
+            kept = (greyacc.load(hist_path) or {}).get("rows")
+            if kept is None:
+                kept = greyacc.seed_from_git(HERE)
+                self.log(f"grey history started from git: {len(kept)} source rows")
+            kept = greyacc.remember(kept, doc["ipos"], today)
+            greyacc.save(hist_path, {"rows": kept})
+            res = greyacc.results(kept, self.store.listing_days())
+            greyacc.save(os.path.join(HERE, "data", "grey_accuracy.json"), {"results": res})
+            doc["accuracy"] = greyacc.summary(res)
         else:
             doc, notes = greymarket.empty(), ["switched off in rules.json"]
         with open(out, "w", encoding="utf-8", newline="\n") as f:
             json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+        self._health({f"grey:{k}": v for k, v in counts.items()}, notes)
+        names = sorted({r["name"] for r in doc["ipos"]})
         self.source("greyMarket", bool(doc["ipos"]) or not on,
-                    "; ".join([f"{len(doc['ipos'])} IPOs with a grey market price, {len(doc['unlisted'])} with an unlisted price (unofficial)"] + notes))
+                    "; ".join([f"{len(names)} IPOs with a grey market price ({', '.join(f'{k} {v}' for k, v in counts.items()) or 'none read'}), "
+                               f"{len(doc['unlisted'])} with an unlisted price (unofficial)"] + notes))
+
+    def _health(self, counts, notes=()):
+        """Rows per third-party source now -> data/source_health.json; the watchdog opens an issue after two empty runs."""
+        if not counts:
+            return
+        path = os.path.join(HERE, "data", "source_health.json")
+        by = {}
+        for n in notes or ():
+            for k in counts:
+                if n.startswith(k.split(":", 1)[1]):
+                    by[k] = n
+        health = sourcehealth.update(sourcehealth.load(path), counts, now_iso(), by)
+        sourcehealth.save(path, health)
+        for k, v in sourcehealth.failing(health).items():
+            self.log(f"ERROR: source {k} gave nothing {v['zeroRuns']} runs in a row (last rows {v.get('lastGood') or 'never'})")
 
     # ---------- 3d. third-party IPO list: the app's fallback while an exchange's own list can't be read; daily coverage check ----------
     def web_list(self):
@@ -482,7 +514,8 @@ class Run:
             with open(out, encoding="utf-8") as f:
                 prev = json.load(f)
         today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).strftime("%Y-%m-%d")      # IST
-        doc, cov, notes = weblist.collect(self.client, prev, self.store.all(), today, self.log, blocked=Blocked)
+        doc, cov, notes, counts = weblist.collect(self.client, prev, self.store.all(), today, self.log, blocked=Blocked)
+        self._health({f"list:{k}": v for k, v in counts.items()}, notes)
         with open(out, "w", encoding="utf-8", newline="\n") as f:
             json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
         with open(os.path.join(HERE, "data", "coverage.json"), "w", encoding="utf-8", newline="\n") as f:
@@ -688,6 +721,8 @@ class Run:
                 day_names.add(nkey(day["name"]))
                 added += 1
                 self._remember_listing(rec, self.last_hit)
+            elif close <= (date.today() - timedelta(days=5)).isoformat():
+                self.log(f"listing day not found yet: {rec['name']} (closed {close}) in BSE's bhavcopy files")
         self.store.save_listing_days(days_have)
         return added
 
@@ -718,6 +753,34 @@ class Run:
                 self._remember_listing(rec, hit)
                 n += 1
         return n
+
+    def listing_closes(self, days_back=30):
+        """Official daily closes from BSE's bhavcopy for IPOs listed in the last [days_back] days -> public/v1/closes.json
+        (owner, 23 Dec 2026: the price chart's solid line after listing). Listing-day open from the listing day itself."""
+        out_path = os.path.join(HERE, "public", "v1", "closes.json")
+        now_ist = datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)
+        # Today's file is out in the evening; before that, up to yesterday.
+        until = now_ist.date() if now_ist.hour >= 19 else now_ist.date() - timedelta(days=1)
+        since = (now_ist.date() - timedelta(days=days_back)).isoformat()
+        recs = {nkey(r["name"]): r for r in self.store.all()}
+        ipos = []
+        for day in sorted(self.store.listing_days(), key=lambda d: d["listedOn"], reverse=True):
+            if day["listedOn"] < since:
+                continue
+            rec = recs.get(nkey(day["name"])) or {}
+            scrip = (rec.get("listing") or {}).get("scripCode")
+            try:
+                closes = bhav.closes(self.client, scrip, day["name"], date.fromisoformat(day["listedOn"]), until)
+            except Blocked as e:
+                self.log(f"bhavcopy refused: {e}")
+                break
+            if closes:
+                ipos.append({"name": day["name"], "scripCode": scrip, "listedOn": day["listedOn"], "issuePrice": day["issuePrice"],
+                             "listingOpen": day["listingOpen"], "closes": closes})
+        doc = {"schema": 1, "generated": now_iso(), "source": "BSE bhavcopy", "ipos": ipos}
+        with open(out_path, "w", encoding="utf-8", newline="\n") as f:
+            json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+        return len(ipos)
 
     def boa_issue_prices(self, days_back=45):
         """Issue price of a closed issue whose final Prospectus SEBI hasn't listed yet (Oravel Stays, Atomberg, 22 Dec
@@ -866,6 +929,17 @@ def main():
     except Exception as e:  # noqa: BLE001
         failed = True
         run.log(f"current_listing_days failed: {type(e).__name__}: {e}")
+    try:
+        with run.client.limit(STEP_BUDGET_S):
+            if bse_on:
+                k = run.listing_closes()
+            else:
+                with open(os.path.join(HERE, "public", "v1", "closes.json"), "w", encoding="utf-8", newline="\n") as f:
+                    json.dump({"schema": 1, "generated": now_iso(), "source": "BSE bhavcopy", "ipos": []}, f)
+                k = 0
+        run.source("closes", True, f"daily closes of {k} IPOs listed in the last 30 days (BSE bhavcopy)" if bse_on else "switched off in rules.json")
+    except Exception as e:  # noqa: BLE001
+        run.log(f"listing_closes failed: {type(e).__name__}: {e}")
     try:
         with run.client.limit(STEP_BUDGET_S):
             run.boa_history()

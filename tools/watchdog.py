@@ -73,9 +73,28 @@ def worker_silent(runs, now):
     return days if days >= WORKER_SILENT_DAYS else None
 
 
-def wanted(workflows, tokens, today, silent):
-    """{issue title: text} of everything that is wrong now. [workflows] = {name: runs, newest first}."""
+HEALTH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "source_health.json")
+SOURCE_ALERT = 2
+
+
+def sources_failing(health):
+    """{issue title: text} for third-party sources that gave 0 rows [SOURCE_ALERT] fetch runs in a row (owner, 23 Dec 2026)."""
     out = {}
+    for name, e in sorted((health or {}).items()):
+        if e.get("zeroRuns", 0) >= SOURCE_ALERT:
+            kind, _, site = name.partition(":")
+            what = {"grey": "grey-market prices", "list": "IPO list fallback"}.get(kind, kind)
+            out[f"Source gives nothing: {site} ({what})"] = (
+                f"**{site}** gave 0 rows for the {what} in {e['zeroRuns']} fetch runs in a row (last good rows: {e.get('lastGood') or 'never'}).\n\n"
+                f"Last note: {e.get('note') or '-'}\n\nIts last good rows stay published with their own times; the app hides grey-market "
+                "prices older than 3 days. Don't work around a block: if the site refuses us or shows a bot check, it stays skipped. "
+                "This issue closes by itself once the source gives rows again.")
+    return out
+
+
+def wanted(workflows, tokens, today, silent, health=None):
+    """{issue title: text} of everything that is wrong now. [workflows] = {name: runs, newest first}."""
+    out = dict(sources_failing(health))
     for name, runs in workflows.items():
         n = failures_in_a_row(runs)
         if n >= 2:
@@ -135,7 +154,11 @@ def main():
         tokens["GH_TOKEN in the Cloudflare Worker"] = os.environ["TOKEN_EXPIRES"]
     calls = json.loads(gh("run", "list", "--workflow", SELF, "--event", "workflow_dispatch", "--limit", "20", "--json", "createdAt,displayTitle", check=False) or "[]")
     calls += json.loads(gh("run", "list", "--workflow", "health.yml", "--event", "workflow_dispatch", "--limit", "5", "--json", "createdAt,displayTitle,workflowName", check=False) or "[]")
-    want = wanted({k: v for k, v in runs.items() if k != SELF}, tokens, now.date(), worker_silent(calls, now))
+    health = {}
+    if os.path.exists(HEALTH):
+        with open(HEALTH, encoding="utf-8") as f:
+            health = json.load(f)
+    want = wanted({k: v for k, v in runs.items() if k != SELF}, tokens, now.date(), worker_silent(calls, now), health)
     have = {i["title"]: i["number"] for i in json.loads(gh("issue", "list", "--label", LABEL, "--state", "open", "--limit", "100", "--json", "number,title"))}
     for t, text in want.items():
         if t not in have:

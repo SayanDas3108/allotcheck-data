@@ -43,8 +43,9 @@ PAGES = {
 }
 
 
-def run(client, prev=None, records=(), today=TODAY):
-    return g.collect(client, prev, list(records), today, lambda m: None, blocked=PermissionError)
+def run(client, prev=None, records=(), today=TODAY, full=False):
+    out = g.collect(client, prev, list(records), today, lambda m: None, blocked=PermissionError, sleep=lambda s: None)
+    return out if full else out[:2]
 
 
 class Parsers(unittest.TestCase):
@@ -89,11 +90,14 @@ class Parsers(unittest.TestCase):
 
 
 class Collect(unittest.TestCase):
-    def test_one_source_per_ipo_with_link_and_dates(self):
+    def test_both_sources_per_ipo_with_link_and_dates(self):
+        """Owner, 23 Dec 2026: both allowed sources are kept for every IPO (one row each, never mixed)."""
         d, notes = run(FakeClient(PAGES), records=[{"name": "Oravel Stays Limited", "closeDate": "2026-12-15"}])
-        by = {r["name"]: r for r in d["ipos"]}
-        self.assertEqual("gmpwatch", by["Lalbaba Engineering"]["source"])
-        self.assertEqual(GW.format("lalbaba-engineering"), by["Lalbaba Engineering"]["url"])
+        by = {(g.key(r["name"]), r["source"]): r for r in d["ipos"]}
+        lal = g.key("Lalbaba Engineering")
+        self.assertEqual(GW.format("lalbaba-engineering"), by[(lal, "gmpwatch")]["url"])
+        self.assertEqual(IG.format("lalbaba-engineering"), by[(lal, "ipogyani")]["url"])
+        self.assertEqual(100.5, by[(lal, "ipogyani")]["history"][-1]["gmp"])
         self.assertEqual(("Oravel Stays Limited", "planify"), (d["unlisted"][0]["name"], d["unlisted"][0]["source"]))   # dealer calls it OYO
         for r in d["ipos"] + d["unlisted"]:
             self.assertIn(r["source"], d["sources"])
@@ -101,24 +105,53 @@ class Collect(unittest.TestCase):
             self.assertTrue(all(p["date"] for p in r.get("history") or r["points"]))
         self.assertIn("SEBI", d["notice"])
 
-    def test_refusal_stops_that_source_and_the_second_takes_over(self):
+    def test_refusal_stops_that_source_and_keeps_its_last_rows(self):
+        prev = run(FakeClient(PAGES))[0]
         c = FakeClient(PAGES, refuse=("gmpwatch",))
-        d, notes = run(c)
-        self.assertEqual(1, sum("gmpwatch" in u for u in c.asked))            # asked once, never retried another way
+        d, notes, counts = run(c, prev, full=True)
+        self.assertEqual(1, sum("gmpwatch" in u for u in c.asked))            # asked once, never retried after a refusal
         self.assertIn("gmpwatch refused", notes)
-        self.assertEqual({"ipogyani"}, {r["source"] for r in d["ipos"]})
+        self.assertEqual({"gmpwatch": 0, "ipogyani": 1}, counts)
+        # Its last good rows stay, with their own (older) times; the other source's rows are fresh.
+        old = [r for r in prev["ipos"] if r["source"] == "gmpwatch"]
+        self.assertEqual(old, [r for r in d["ipos"] if r["source"] == "gmpwatch"])
+
+    def test_a_list_that_gives_nothing_is_tried_once_more(self):
+        """GitHub, 23 Dec 2026 04:43 IST: GMPWatch answered "One moment, please..." (a bot check)."""
+        class Flaky(FakeClient):
+            n = 0
+
+            def get(self, url, ttl=0):
+                if url == g.SOURCES["gmpwatch"]["list"]:
+                    self.n += 1
+                    if self.n == 1:
+                        return "<title>One moment, please...</title>"
+                return super().get(url, ttl)
+        waits = []
+        c = Flaky(PAGES)
+        d, notes, counts = g.collect(c, None, [], TODAY, lambda m: None, blocked=PermissionError, sleep=waits.append)
+        self.assertEqual((2, [g.RETRY_WAIT_S]), (c.n, waits))
+        self.assertEqual(2, counts["gmpwatch"])          # Lalbaba and Oravel (the fixtures have no Dasra page)
+        # A bot check twice: no third try, no other way round it; noted with the page's title.
+        c2 = FakeClient({**PAGES, g.SOURCES["gmpwatch"]["list"]: "<title>One moment, please...</title>"})
+        d, notes, counts = g.collect(c2, None, [], TODAY, lambda m: None, blocked=PermissionError, sleep=lambda s: None)
+        self.assertEqual(2, c2.asked.count(g.SOURCES["gmpwatch"]["list"]))
+        self.assertEqual(0, counts["gmpwatch"])
+        self.assertTrue(any("One moment" in n for n in notes), notes)
 
     def test_history_is_kept_but_never_mixed_between_sources(self):
         old = {"ipos": [{"name": "Lalbaba Engineering", "source": "gmpwatch", "url": GW.format("lalbaba-engineering"),
                          "history": [{"date": "2026-11-30", "gmp": 5.0, "at": None}]}]}
-        self.assertEqual("2026-11-30", next(r for r in run(FakeClient(PAGES), old)[0]["ipos"] if "Lalb" in r["name"])["history"][0]["date"])
-        d = run(FakeClient(PAGES, refuse=("gmpwatch",)), old)[0]
-        self.assertNotIn("2026-11-30", [p["date"] for p in d["ipos"][0]["history"]])
+        d = run(FakeClient(PAGES), old)[0]
+        lal = [r for r in d["ipos"] if "Lalb" in r["name"]]
+        self.assertEqual("2026-11-30", next(r for r in lal if r["source"] == "gmpwatch")["history"][0]["date"])
+        self.assertNotIn("2026-11-30", [p["date"] for p in next(r for r in lal if r["source"] == "ipogyani")["history"]])
 
-    def test_everything_down_keeps_recent_figures_with_their_old_time_only(self):
+    def test_everything_down_keeps_figures_with_their_old_time_for_45_days(self):
         prev = run(FakeClient(PAGES))[0]
         self.assertEqual(len(prev["ipos"]), len(run(FakeClient({}), prev)[0]["ipos"]))
-        self.assertEqual([], run(FakeClient({}), prev, today="2026-12-25")[0]["ipos"])
+        self.assertEqual(len(prev["ipos"]), len(run(FakeClient({}), prev, today="2027-01-25")[0]["ipos"]))
+        self.assertEqual([], run(FakeClient({}), prev, today="2027-02-05")[0]["ipos"])
 
     def test_validate_drops_figures_without_a_known_source_or_own_link(self):
         p = [{"date": TODAY, "gmp": 5.0, "at": None}]

@@ -118,19 +118,25 @@ def recent(r, today):
         and first <= r["closeDate"] < today
 
 
-def collect(client, previous, records, today, log, blocked=Exception):
-    """-> (doc, coverage, notes). [previous] = the last fallback.json: kept (with its own older time) when no site answers.
+RETRY_WAIT_S = 30
 
-    doc["closed"]: issues closed in the last 45 days, from the same list pages (no extra request, no detail page), for a
-    fresh install while the phone's own reads of the exchanges' past lists are not done yet."""
+
+def collect(client, previous, records, today, log, blocked=Exception, sleep=None):
+    """-> (doc, coverage, notes, counts). [previous] = the last fallback.json: a site that gives nothing now (down, refused,
+    a bot check) keeps its last good rows, with their own older time (owner, 23 Dec 2026). [counts] = rows per site now.
+
+    doc["closed"]: issues closed in the last 45 days, from the same list pages (no extra request, no detail page): the app
+    shows one when no exchange list it has read carries it (owner, 23 Dec 2026, BSE's short historical list)."""
+    import time as _time
+    sleep = sleep or _time.sleep
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    notes, rows, refused, seen, closed = [], {}, set(), {}, {}
+    notes, rows, refused, seen, closed, counts = [], {}, set(), {}, {}, {}
 
-    def get(src, url):
+    def get(src, url, ttl=3600):
         if src in refused:
             return None
         try:
-            return client.get(url, ttl=3600)
+            return client.get(url, ttl=ttl)
         except blocked as e:
             refused.add(src)
             notes.append(f"{src} refused")
@@ -139,13 +145,22 @@ def collect(client, previous, records, today, log, blocked=Exception):
             log(f"List page unreadable ({src}): {type(e).__name__}: {e}")
         return None
 
+    def parse(src, page):
+        return (parse_gmpwatch(page) if src == "gmpwatch" else parse_ipogyani(page)) if page else []
+
     for src in ORDER:
         page = get(src, SOURCES[src]["list"])
-        if page is None:
-            continue
-        all_rows = parse_gmpwatch(page) if src == "gmpwatch" else parse_ipogyani(page)
+        all_rows = parse(src, page)
+        if not all_rows and src not in refused:
+            sleep(RETRY_WAIT_S)                       # one plain second try, the same honest request
+            page = get(src, SOURCES[src]["list"], ttl=0)
+            all_rows = parse(src, page)
+        counts[src] = len(all_rows)
         if not all_rows:
-            notes.append(f"{src}: no list in the page")
+            log(f"ERROR: list source {src} gave 0 rows; its last good rows are kept")
+            if page is not None:
+                notes.append(f"{src}: no list in the page")
+            continue
         found = [r for r in all_rows if current(r, today)]
         seen[src] = [r for r in found if not _not_an_ipo(r["name"])]
         for r in all_rows:
@@ -169,12 +184,20 @@ def collect(client, previous, records, today, log, blocked=Exception):
                     old["exchanges"] = r["exchanges"]
                 continue
             rows[k] = dict(r, source=SOURCES[src]["name"], asOf=now)
-    if not seen:
-        rows = {key(r["name"]): r for r in (previous or {}).get("ipos") or [] if current(r, today)}
-        closed = {key(r["name"]): r for r in (previous or {}).get("closed") or [] if recent(r, today)}
+    # A site that gave nothing now: its last good rows stay (with their own time), where the other site hasn't the issue.
+    names = {src: SOURCES[src]["name"] for src in ORDER}
+    for src in ORDER:
+        if counts.get(src):
+            continue
+        for r in (previous or {}).get("ipos") or []:
+            if r.get("source") == names[src] and current(r, today):
+                rows.setdefault(key(r["name"]), r)
+        for r in (previous or {}).get("closed") or []:
+            if r.get("source") == names[src] and recent(r, today):
+                closed.setdefault(key(r["name"]), r)
     doc = {"schema": 1, "generated": now, "ipos": sorted(rows.values(), key=lambda r: (r["openDate"], r["name"])),
            "closed": sorted(closed.values(), key=lambda r: (r["closeDate"], r["name"]), reverse=True)}
-    return doc, coverage(seen, rows, records, today), notes
+    return doc, coverage(seen, rows, records, today), notes, counts
 
 
 def coverage(seen, rows, records, today):

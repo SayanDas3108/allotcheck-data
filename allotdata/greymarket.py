@@ -5,7 +5,7 @@ number (owner, 16 Dec 2026; SEBI PR No. 75/2026 asks the market to stop publishi
 Rules for a source: its robots.txt allows the page (the polite client checks every address), no legal page of the site
 forbids automated access or reuse (all of them read on the `terms` date), the figure is in the public page itself (no
 private API, no log-in) and carries its own date. A site that refuses us is skipped for the run and never retried another
-way. Every figure keeps its source, link and time. One chart never mixes two sources.
+way. Every figure keeps its source, link and time. One chart line never mixes two sources.
 
 Switch: rules/rules.json -> "features": {"greyMarket": false} empties gmp.json and hides everything in the app.
 """
@@ -22,7 +22,7 @@ SOURCES = {
     "ipogyani": {"name": "IPOGyani", "kind": "gmp", "host": "ipogyani.com", "terms": "2026-12-16", "list": "https://ipogyani.com/ipo-gmp-today"},
     "planify": {"name": "Planify", "kind": "unlisted", "host": "www.planify.in", "terms": "2026-12-16", "list": "https://www.planify.in/research-report/"},
 }
-GMP_ORDER = ("gmpwatch", "ipogyani")      # the first source that has a dated figure for an IPO is the only one used for it
+GMP_ORDER = ("gmpwatch", "ipogyani")      # both read for every IPO; one chart line per source, never mixed (owner, 23 Dec 2026)
 MAX_PAGES = 40
 MAX_DAYS = 60
 MAX_UNLISTED_POINTS = 60
@@ -179,11 +179,25 @@ def merge(old, new):
     return [by[d] for d in sorted(by)][-MAX_DAYS:]
 
 
-def collect(client, previous, records, today, log, blocked=Exception):
-    """-> (doc, notes). [previous] is the last gmp.json: its history is kept. [records] = our official IPO records, used
-    only to know which companies to look for at the unlisted-share dealer."""
-    ipos, notes, refused = {}, [], set()
-    prev = {key(r["name"]): r for r in (previous or {}).get("ipos") or []}
+KEEP_DAYS = 45            # an IPO's rows stay this long after their last figure: the app's price chart shows them after listing
+RETRY_WAIT_S = 30         # one more try of a source's list page that gave nothing (owner, 23 Dec 2026)
+
+
+def title(page):
+    return ((re.search(r"<title[^>]*>([^<]*)", page or "") or [0, "none"])[1]).strip()[:60]
+
+
+def collect(client, previous, records, today, log, blocked=Exception, sleep=None):
+    """-> (doc, notes, counts). Both sources are read for every IPO and both kept (owner, 23 Dec 2026): the app shows the
+    newer of the two when they agree within ₹2, both when they don't, the other when one is missing. [previous] is the
+    last gmp.json: every source's rows are kept, with their own old times, until [KEEP_DAYS] after their last figure, so
+    a site that gives nothing (down, refused, a bot check) leaves its last good rows in place. [counts] = rows read now
+    per source (0 = nothing: the run logs an ERROR and the watchdog opens an issue after two such runs). [records] = our
+    official IPO records, used only to know which companies to look for at the unlisted-share dealer."""
+    import time as _time
+    sleep = sleep or _time.sleep
+    ipos, notes, refused, counts = {}, [], set(), {}
+    prev = {(r.get("source"), key(r["name"])): r for r in (previous or {}).get("ipos") or [] if r.get("name")}
 
     def get(src, url, ttl):
         if src in refused:
@@ -198,32 +212,38 @@ def collect(client, previous, records, today, log, blocked=Exception):
             log(f"Grey-market page unreadable ({src}): {type(e).__name__}: {e}")
         return None
 
-    wanted, known = {}, set()
+    def listed(src, page):
+        return (parse_gmpwatch_list(page, today) if src == "gmpwatch" else parse_ipogyani_list(page)) if page else []
+
+    wanted = {}
     for src in GMP_ORDER:
         page = get(src, SOURCES[src]["list"], 3600)
-        if page is None:
-            continue
-        rows = parse_gmpwatch_list(page, today) if src == "gmpwatch" else parse_ipogyani_list(page)
-        if not rows:
-            notes.append(f"{src}: no list ({len(page)} characters, title \"{(re.search(r'<title[^>]*>([^<]*)', page) or [0, 'none'])[1].strip()[:60]}\")")
-        if src == GMP_ORDER[0]:
-            known = {key(r["name"]) for r in rows}
+        rows = listed(src, page)
+        if not rows and src not in refused:
+            # One plain second try, same honest request (never another way round a refusal or a bot check).
+            sleep(RETRY_WAIT_S)
+            page = get(src, SOURCES[src]["list"], 0)
+            rows = listed(src, page)
+        if not rows and page is not None:
+            notes.append(f"{src}: no list ({len(page)} characters, title \"{title(page)}\")")
+        counts[src] = 0
         for r in rows[:MAX_PAGES]:
             k = key(r["name"])
-            if k in ipos or (known and k not in known):
-                continue        # the first source has it, or knows it as listed
             wanted.setdefault(k, r)
             p = get(src, r["url"], 3600)
             hist = (parse_gmpwatch if src == "gmpwatch" else parse_ipogyani)(p) if p else []
             if not hist:
                 continue
-            old = prev.get(k) or {}
-            ipos[k] = {"name": r["name"], "source": src, "url": r["url"],
-                       "history": merge(old.get("history") if old.get("source") == src else [], hist)}
-    if not ipos:
-        # Nothing could be read: keep what we had (each figure still shows its own old time), but not for long.
-        floor = (date.fromisoformat(today) - timedelta(days=3)).isoformat()
-        ipos = {k: r for k, r in prev.items() if r["history"] and r["history"][-1]["date"] >= floor}
+            old = prev.get((src, k)) or {}
+            ipos[(src, k)] = {"name": r["name"], "source": src, "url": r["url"], "history": merge(old.get("history"), hist)}
+            counts[src] += 1
+        if counts[src] == 0:
+            log(f"ERROR: grey-market source {src} gave 0 rows; its last good rows are kept with their own times")
+    # Rows not read now (a site down, an IPO gone from its list after listing): kept with their own times for a while.
+    floor = (date.fromisoformat(today) - timedelta(days=KEEP_DAYS)).isoformat()
+    for k, r in prev.items():
+        if k not in ipos and k[0] in SOURCES and r.get("history") and r["history"][-1]["date"] >= floor:
+            ipos[k] = r
 
     unlisted = []
     names = {}
@@ -238,8 +258,9 @@ def collect(client, previous, records, today, log, blocked=Exception):
         if own and k not in names:
             names[k] = names[own]
             r = dict(r, brand=r.get("brand") or k[len(own):])
-            if k in ipos:
-                ipos[k]["name"] = names[own]
+            for src in GMP_ORDER:
+                if (src, k) in ipos:
+                    ipos[(src, k)]["name"] = names[own]
         for n in (k, r.get("brand")):
             if n:
                 names.setdefault(n, names.get(k, r["name"]))
@@ -253,8 +274,8 @@ def collect(client, previous, records, today, log, blocked=Exception):
             unlisted.append({"name": names[k], "source": "planify", "url": r["url"], "points": pts})
     doc = {"schema": 1, "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "notice": NOTICE,
            "sources": {k: {"name": s["name"], "url": "https://" + s["host"] + "/"} for k, s in SOURCES.items()},
-           "ipos": sorted(ipos.values(), key=lambda r: r["name"]), "unlisted": sorted(unlisted, key=lambda r: r["name"])}
-    return validate(doc), notes
+           "ipos": sorted(ipos.values(), key=lambda r: (r["name"], r["source"])), "unlisted": sorted(unlisted, key=lambda r: r["name"])}
+    return validate(doc), notes, counts
 
 
 def empty():

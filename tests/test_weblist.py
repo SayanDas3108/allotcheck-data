@@ -18,8 +18,9 @@ def pages():
             SOURCES["ipogyani"]["list"]: fx("ipogyani_list_2026-12-17.html"), ALPS: fx("gmpwatch_alps_2026-12-17.html")}
 
 
-def run(client, records=(), prev=None):
-    return w.collect(client, prev, list(records), TODAY, lambda m: None, blocked=PermissionError)
+def run(client, records=(), prev=None, full=False):
+    out = w.collect(client, prev, list(records), TODAY, lambda m: None, blocked=PermissionError, sleep=lambda s: None)
+    return out if full else out[:3]
 
 
 class WebListTest(unittest.TestCase):
@@ -97,6 +98,20 @@ class WebListTest(unittest.TestCase):
         first, _, _ = run(FakeClient(pages()))
         doc, _, _ = run(FakeClient({}), prev=first)
         self.assertEqual(len(first["closed"]), len(doc["closed"]))
+
+    def test_one_site_giving_nothing_keeps_its_own_last_rows(self):
+        """GitHub, 23 Dec 2026 04:43 IST: GMPWatch showed a bot check; the closed list fell from 45 to IPOGyani's 9."""
+        first, _, _ = run(FakeClient(pages()))
+        p = dict(pages())
+        p[SOURCES["gmpwatch"]["list"]] = "<title>One moment, please...</title>"
+        c = FakeClient(p)
+        doc, _, notes, counts = run(c, prev=first, full=True)
+        self.assertEqual(2, c.asked.count(SOURCES["gmpwatch"]["list"]))         # tried once more, the same way
+        self.assertEqual(0, counts["gmpwatch"])
+        self.assertTrue(counts["ipogyani"] > 0)
+        gw = {r["name"] for r in first["closed"] if r["source"] == "GMPWatch"}
+        self.assertTrue(gw and gw <= {r["name"] for r in doc["closed"]})
+        self.assertEqual({r["name"] for r in first["closed"]}, {r["name"] for r in doc["closed"]})
 
     def test_sites_that_forbid_it_are_not_sources(self):
         for s in SOURCES.values():

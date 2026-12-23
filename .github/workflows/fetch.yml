@@ -23,6 +23,8 @@ jobs:
     timeout-minutes: 200      # fetch.py stops asking after 150 min and still publishes
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0      # greyacc.seed_from_git: the accuracy tracker starts from every published gmp.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

@@ -1,6 +1,28 @@
 {
  "results": [
   {
+   "name": "Carlsberg India Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-24",
+   "issuePrice": 425.0,
+   "listingOpen": 510.0,
+   "predicted": 547.0,
+   "figureDate": "2026-12-23",
+   "errorPct": 7.25,
+   "right": true
+  },
+  {
+   "name": "APPL Containers Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-24",
+   "issuePrice": 819.0,
+   "listingOpen": 865.0,
+   "predicted": 840.38,
+   "figureDate": "2026-12-23",
+   "errorPct": 2.85,
+   "right": true
+  },
+  {
    "name": "Svatantra Microfin Limited",
    "source": "ipogyani",
    "listedOn": "2026-12-23",

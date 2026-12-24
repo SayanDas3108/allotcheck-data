@@ -1,28 +1,28 @@
 {
  "grey:gmpwatch": {
-  "at": "2026-12-24T14:00:31Z",
-  "lastGood": "2026-12-24T14:00:31Z",
+  "at": "2026-12-24T20:45:32Z",
+  "lastGood": "2026-12-24T20:45:32Z",
   "note": "",
-  "rows": 8,
+  "rows": 3,
   "zeroRuns": 0
  },
  "grey:ipogyani": {
-  "at": "2026-12-24T14:00:31Z",
-  "lastGood": "2026-12-24T14:00:31Z",
+  "at": "2026-12-24T20:45:32Z",
+  "lastGood": "2026-12-24T20:45:32Z",
   "note": "",
   "rows": 17,
   "zeroRuns": 0
  },
  "list:gmpwatch": {
-  "at": "2026-12-24T14:00:31Z",
-  "lastGood": "2026-12-24T14:00:31Z",
+  "at": "2026-12-24T20:45:32Z",
+  "lastGood": "2026-12-24T20:45:32Z",
   "note": "",
   "rows": 158,
   "zeroRuns": 0
  },
  "list:ipogyani": {
-  "at": "2026-12-24T14:00:31Z",
-  "lastGood": "2026-12-24T14:00:31Z",
+  "at": "2026-12-24T20:45:32Z",
+  "lastGood": "2026-12-24T20:45:32Z",
   "note": "",
   "rows": 17,
   "zeroRuns": 0

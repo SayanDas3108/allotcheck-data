@@ -1,61 +1,6 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "table": [
-  {
-   "name": "Krishna Buildspace",
-   "segment": "MAINBOARD",
-   "exchanges": [
-    "BSE",
-    "NSE"
-   ],
-   "openDate": "2026-12-22",
-   "closeDate": "2026-12-24",
-   "official": true,
-   "sites": [
-    "IPOGyani"
-   ]
-  },
-  {
-   "name": "Maharaja Polyfab",
-   "segment": "SME",
-   "exchanges": [
-    "BSE"
-   ],
-   "openDate": "2026-12-22",
-   "closeDate": "2026-12-24",
-   "official": false,
-   "sites": [
-    "IPOGyani"
-   ]
-  },
-  {
-   "name": "Sagar Defence Engineering",
-   "segment": "MAINBOARD",
-   "exchanges": [
-    "BSE",
-    "NSE"
-   ],
-   "openDate": "2026-12-22",
-   "closeDate": "2026-12-24",
-   "official": true,
-   "sites": [
-    "IPOGyani"
-   ]
-  },
-  {
-   "name": "Supreet Chemicals",
-   "segment": "MAINBOARD",
-   "exchanges": [
-    "BSE",
-    "NSE"
-   ],
-   "openDate": "2026-12-22",
-   "closeDate": "2026-12-24",
-   "official": true,
-   "sites": [
-    "IPOGyani"
-   ]
-  },
   {
    "name": "Oswal Cables",
    "segment": "MAINBOARD",

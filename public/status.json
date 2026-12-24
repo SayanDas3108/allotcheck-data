@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2026-12-24T14:00:00Z",
-  "finished": "2026-12-24T14:00:44Z",
+  "started": "2026-12-24T20:41:15Z",
+  "finished": "2026-12-24T20:45:57Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-24T14:00:01Z",
+   "at": "2026-12-24T20:41:20Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-24T14:00:26Z",
+   "at": "2026-12-24T20:41:51Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-24T14:00:26Z",
+   "at": "2026-12-24T20:41:55Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-24T14:00:31Z",
+   "at": "2026-12-24T20:42:09Z",
    "note": "3 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-24T14:00:31Z",
-   "note": "35 IPOs with a grey market price (gmpwatch 8, ipogyani 17), 1 with an unlisted price (unofficial)"
+   "at": "2026-12-24T20:45:32Z",
+   "note": "35 IPOs with a grey market price (gmpwatch 3, ipogyani 17), 1 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-24T14:00:31Z",
-   "note": "7 open or upcoming IPOs; missing here: none"
+   "at": "2026-12-24T20:45:32Z",
+   "note": "3 open or upcoming IPOs; missing here: none"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-24T14:00:32Z",
+   "at": "2026-12-24T20:45:34Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-24T14:00:35Z",
+   "at": "2026-12-24T20:45:36Z",
    "note": "4 IPOs on the page, 21 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-24T14:00:35Z",
+   "at": "2026-12-24T20:45:36Z",
    "note": "1 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-24T14:00:35Z",
+   "at": "2026-12-24T20:45:36Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2026-12-24T14:00:39Z",
-   "note": "0 issue prices read from Basis of Allotment documents"
+   "at": "2026-12-24T20:45:41Z",
+   "note": "1 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-24T14:00:39Z",
+   "at": "2026-12-24T20:45:48Z",
    "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2026-12-24T14:00:43Z",
+   "at": "2026-12-24T20:45:57Z",
    "note": "daily closes of 18 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-24T14:00:43Z",
+   "at": "2026-12-24T20:45:57Z",
    "note": "29 of 158 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-24T14:00:44Z",
+   "at": "2026-12-24T20:45:57Z",
    "note": "29 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-24T14:00:44Z",
+   "at": "2026-12-24T20:45:57Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -95,20 +95,16 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
-  "coverage: Krishna Buildspace | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
-  "coverage: Maharaja Polyfab | SME | BSE | 2026-12-22 to 2026-12-24 | not in our records | IPOGyani",
-  "coverage: Sagar Defence Engineering | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
-  "coverage: Supreet Chemicals | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
   "coverage: Oswal Cables | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | in our records | IPOGyani",
   "coverage: Shriram Food Industry | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "Application counts from the Basis of Allotment (MUFG Intime): Travelstack Tech Limited",
-  "Basis of Allotment unreadable for Anjali LabTech Limited: HTTPError"
+  "Issue price Anjali LabTech Limited: 539 (Basis of Allotment)"
  ],
- "generated": "2026-12-24T14:00:44Z",
+ "generated": "2026-12-24T20:45:57Z",
  "counts": {
   "ipos": 32,
   "listings": 13,
-  "needsReview": 4
+  "needsReview": 2
  }
 }

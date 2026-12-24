@@ -1,11 +1,5 @@
 [
  {
-  "slug": "hotel-polo-towers",
-  "name": "Hotel Polo Towers Limited",
-  "section": "strengths",
-  "reason": "heading length 5"
- },
- {
   "slug": "krishna-buildspace",
   "name": "Krishna Buildspace Limited",
   "section": "strengths",
@@ -16,11 +10,5 @@
   "name": "Sagar Defence Engineering Limited",
   "section": "strengths",
   "reason": "fewer than 2 points"
- },
- {
-  "slug": "ujin-pharma",
-  "name": "UJIN PHARMA LIMITED",
-  "section": "objects",
-  "reason": "heading found in the document, content not read"
  }
 ]

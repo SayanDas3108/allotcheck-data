@@ -29,6 +29,37 @@
    },
    "url": "https://aasthaspintex.com/pdf/RHP/BasisOfAllotment-Aastha_Final.pdf"
   },
+  "ANJALILABTECH": {
+   "applications": {
+    "QIB": 240,
+    "Retail": 5629654,
+    "Total": 6065213,
+    "bNII": 140682,
+    "sNII": 294602
+   },
+   "closeDate": "2026-12-22",
+   "issuePrice": 539.0,
+   "key": "ANJALILABTECH",
+   "lot": 27,
+   "name": "Anjali LabTech Limited",
+   "ratios": {
+    "Retail": "43 : 880",
+    "sNII": "5 : 534"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 1100.0,
+   "sizeFrom": "prospectus",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 131.44,
+    "nii": 126.03,
+    "overall": 76.58,
+    "qib": 239.94,
+    "retail": 26.76,
+    "snii": 115.2
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11991/BasisOfAllotment.pdf"
+  },
   "ANTHEMBIOSCIENCES": {
    "applications": {
     "Employee": 18850,

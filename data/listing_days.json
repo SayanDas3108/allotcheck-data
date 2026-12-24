@@ -1,6 +1,36 @@
 {
  "listingDays": [
   {
+   "name": "APPL Containers Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-24",
+   "closeDate": "2026-12-21",
+   "issuePrice": 819.0,
+   "listingOpen": 865.0,
+   "dayHigh": 1009.0,
+   "dayLow": 836.15,
+   "dayClose": 970.8,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798101677247.pdf"
+   }
+  },
+  {
+   "name": "Carlsberg India Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-24",
+   "closeDate": "2026-12-21",
+   "issuePrice": 425.0,
+   "listingOpen": 510.0,
+   "dayHigh": 525.0,
+   "dayLow": 495.0,
+   "dayClose": 503.8,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797919988560.pdf"
+   }
+  },
+  {
    "name": "Sillverton Industries Limited",
    "segment": "MAINBOARD",
    "listedOn": "2026-12-23",

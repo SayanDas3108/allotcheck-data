@@ -143,6 +143,15 @@
    "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797919795251.PDF",
    "quota": null,
    "parser": 2
+  },
+  "https://www.sebi.gov.in/filings/public-issues/dec-2026/acko-technology-and-services-limited-drhp_106477.html": {
+   "date": "2026-12-24",
+   "company": "Acko Technology & Services Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/acko-technology-and-services-limited-drhp_106477.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798103759738.pdf",
+   "quota": null,
+   "parser": 2
   }
  },
  "backlog": []

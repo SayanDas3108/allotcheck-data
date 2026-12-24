@@ -29,10 +29,15 @@
   "openDate": "2026-12-17",
   "closeDate": "2026-12-21",
   "rhpDate": "2026-12-11",
-  "issuePrice": null,
-  "prospectusUrl": null,
+  "issuePrice": 819.0,
+  "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798101677247.pdf",
   "issuePriceUrl": null,
-  "listing": null,
+  "listing": {
+    "scripCode": "545080",
+    "symbol": "APPLCONTNR",
+    "listedOn": "2026-12-24",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -172,8 +177,10 @@
     "absent": [
       "issue"
     ],
-    "failedSince": null
+    "failedSince": null,
+    "boaSearchedAt": "2026-12-24T13:48:51Z",
+    "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-24T06:16:55Z"
+  "updated": "2026-12-24T13:49:30Z"
 }

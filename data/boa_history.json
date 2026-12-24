@@ -106,6 +106,13 @@
   "siteTries": 1,
   "why": "company: no Basis of Allotment link found"
  },
+ "APPLCONTAINERS": {
+  "name": "APPL Containers Limited",
+  "site": "https://www.applcontainers.com",
+  "siteOn": "2026-12-24",
+  "siteTries": 1,
+  "why": "company: no Basis of Allotment link found"
+ },
  "ARDEEINDUSTRIES": {
   "name": "Ardee Industries Limited",
   "site": "https://www.ardeeindustries.com",
@@ -220,6 +227,12 @@
   "siteOn": "2026-12-16",
   "siteTries": 1,
   "why": "company: refused (HTTP 403 from www.canararobeco.com)"
+ },
+ "CARLSBERG": {
+  "mufgOn": "2026-12-24",
+  "name": "Carlsberg India Limited",
+  "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11989/BasisOfAllotment.pdf",
+  "why": null
  },
  "CARRARO": {
   "name": "Carraro India Limited",

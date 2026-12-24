@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2026-12-24T06:16:04Z",
-  "finished": "2026-12-24T06:17:04Z",
+  "started": "2026-12-24T13:41:26Z",
+  "finished": "2026-12-24T13:50:07Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-24T06:16:04Z",
+   "at": "2026-12-24T13:41:35Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-24T06:16:47Z",
-   "note": "0 issue prices read"
+   "at": "2026-12-24T13:43:00Z",
+   "note": "1 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-24T06:16:47Z",
-   "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
+   "at": "2026-12-24T13:44:26Z",
+   "note": "1 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-24T06:16:51Z",
+   "at": "2026-12-24T13:44:57Z",
    "note": "3 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-24T06:16:51Z",
+   "at": "2026-12-24T13:48:47Z",
    "note": "35 IPOs with a grey market price (gmpwatch 8, ipogyani 17), 1 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-24T06:16:51Z",
+   "at": "2026-12-24T13:48:47Z",
    "note": "7 open or upcoming IPOs; missing here: none"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-24T06:16:52Z",
+   "at": "2026-12-24T13:48:48Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-24T06:16:55Z",
+   "at": "2026-12-24T13:48:51Z",
    "note": "4 IPOs on the page, 21 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-24T06:16:55Z",
-   "note": "1 documents read, 0 company sites searched"
+   "at": "2026-12-24T13:49:16Z",
+   "note": "1 documents read, 1 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-24T06:16:55Z",
+   "at": "2026-12-24T13:49:16Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2026-12-24T06:16:59Z",
+   "at": "2026-12-24T13:49:20Z",
    "note": "0 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-24T06:17:00Z",
-   "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
+   "at": "2026-12-24T13:49:30Z",
+   "note": "2 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2026-12-24T06:17:04Z",
-   "note": "daily closes of 16 IPOs listed in the last 30 days (BSE bhavcopy)"
+   "at": "2026-12-24T13:49:38Z",
+   "note": "daily closes of 18 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-24T06:17:04Z",
-   "note": "28 of 156 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
+   "at": "2026-12-24T13:50:07Z",
+   "note": "29 of 158 listed IPOs have a final subscription (+1 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-24T06:17:04Z",
-   "note": "28 past issues with official allotment data"
+   "at": "2026-12-24T13:50:07Z",
+   "note": "29 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-24T06:17:04Z",
+   "at": "2026-12-24T13:50:07Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -95,6 +95,7 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
+  "Issue price APPL Containers Limited: ₹819",
   "coverage: Krishna Buildspace | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
   "coverage: Maharaja Polyfab | SME | BSE | 2026-12-22 to 2026-12-24 | not in our records | IPOGyani",
   "coverage: Sagar Defence Engineering | MAINBOARD | BSE+NSE | 2026-12-22 to 2026-12-24 | in our records | IPOGyani",
@@ -103,9 +104,10 @@
   "coverage: Shriram Food Industry | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "Application counts from the Basis of Allotment (MUFG Intime): Travelstack Tech Limited",
-  "Basis of Allotment unreadable for Anjali LabTech Limited: HTTPError"
+  "Basis of Allotment unreadable for Anjali LabTech Limited: HTTPError",
+  "Final subscription from the Basis of Allotment (MUFG Intime): Carlsberg India Limited"
  ],
- "generated": "2026-12-24T06:17:04Z",
+ "generated": "2026-12-24T13:50:07Z",
  "counts": {
   "ipos": 32,
   "listings": 13,

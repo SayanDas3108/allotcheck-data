@@ -33,7 +33,12 @@
   "issuePrice": 425.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797919988560.pdf",
   "issuePriceUrl": null,
-  "listing": null,
+  "listing": {
+    "scripCode": "545083",
+    "symbol": "CARLINDIA",
+    "listedOn": "2026-12-24",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261224_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
@@ -183,5 +188,5 @@
     "boaSearches": 3
   },
   "notes": null,
-  "updated": "2026-12-24T06:16:55Z"
+  "updated": "2026-12-24T13:49:30Z"
 }

@@ -175,6 +175,34 @@
    },
    "url": "https://d28031d6ci9he.cloudfront.net/uploads/2025/09/BasisOfAllotment-BMW.pdf"
   },
+  "CARLSBERG": {
+   "applications": {
+    "QIB": 278,
+    "Retail": 5462922,
+    "Total": 5928614,
+    "bNII": 191773,
+    "sNII": 273543
+   },
+   "closeDate": "2026-12-21",
+   "issuePrice": 425.0,
+   "key": "CARLSBERG",
+   "listedOn": "2026-12-24",
+   "name": "Carlsberg India Limited",
+   "ratios": {},
+   "segment": "MAINBOARD",
+   "sizeCr": 3672.8,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 53.87,
+    "nii": 46.75,
+    "overall": 45.69,
+    "qib": 177.93,
+    "retail": 7.89,
+    "snii": 32.51
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11989/BasisOfAllotment.pdf"
+  },
   "CRYSTALCROPPROTECTION": {
    "applications": {
     "Employee": 9345,

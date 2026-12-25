@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2026-12-24T23:00:59Z",
-  "finished": "2026-12-24T23:05:31Z",
+  "started": "2026-12-25T05:41:47Z",
+  "finished": "2026-12-25T05:48:28Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-24T23:00:59Z",
+   "at": "2026-12-25T05:41:53Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-24T23:01:23Z",
+   "at": "2026-12-25T05:42:24Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-24T23:01:23Z",
+   "at": "2026-12-25T05:42:28Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-24T23:01:27Z",
-   "note": "3 views for open and upcoming IPOs"
+   "at": "2026-12-25T05:42:42Z",
+   "note": "0 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-24T23:04:49Z",
-   "note": "35 IPOs with a grey market price (gmpwatch 3, ipogyani 17), 1 with an unlisted price (unofficial)"
+   "at": "2026-12-25T05:45:34Z",
+   "note": "35 IPOs with a grey market price (gmpwatch 0, ipogyani 12), 1 with an unlisted price (unofficial); gmpwatch: no list (12265 characters, title \"One moment, please...\")"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-24T23:04:49Z",
-   "note": "3 open or upcoming IPOs; missing here: none"
+   "at": "2026-12-25T05:46:04Z",
+   "note": "3 open or upcoming IPOs; missing here: none; gmpwatch: no list in the page"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-24T23:04:50Z",
+   "at": "2026-12-25T05:46:06Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-24T23:04:53Z",
+   "at": "2026-12-25T05:46:08Z",
    "note": "4 IPOs on the page, 21 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-24T23:05:15Z",
-   "note": "2 documents read, 1 company sites searched"
+   "at": "2026-12-25T05:48:12Z",
+   "note": "2 documents read, 9 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-24T23:05:22Z",
+   "at": "2026-12-25T05:48:22Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2026-12-24T23:05:22Z",
+   "at": "2026-12-25T05:48:22Z",
    "note": "0 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-24T23:05:22Z",
+   "at": "2026-12-25T05:48:23Z",
    "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2026-12-24T23:05:31Z",
+   "at": "2026-12-25T05:48:28Z",
    "note": "daily closes of 18 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-24T23:05:31Z",
+   "at": "2026-12-25T05:48:28Z",
    "note": "29 of 158 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-24T23:05:31Z",
+   "at": "2026-12-25T05:48:28Z",
    "note": "30 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-24T23:05:31Z",
+   "at": "2026-12-25T05:48:28Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -95,10 +95,12 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
+  "ERROR: grey-market source gmpwatch gave 0 rows; its last good rows are kept with their own times",
+  "ERROR: list source gmpwatch gave 0 rows; its last good rows are kept",
   "coverage: Oswal Cables | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | in our records | IPOGyani",
   "coverage: Shriram Food Industry | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
-  "Application counts from the Basis of Allotment (MUFG Intime): Anjali LabTech Limited",
+  "Basis of Allotment at https://in.mpms.mufg.com/Initial_Offer/PDF/11989/BasisOfAllotment.pdf does not name Carlsberg India Limited: ignored",
   "Application counts from the Basis of Allotment (MUFG Intime): Travelstack Tech Limited"
  ],
  "pendingListings": {}

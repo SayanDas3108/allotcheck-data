@@ -183,8 +183,8 @@
     },
     "failedSince": null,
     "prefillVersion": 7,
-    "boaSearchedAt": "2026-12-24T05:47:59Z",
-    "boaSearches": 14,
+    "boaSearchedAt": "2026-12-25T05:46:30Z",
+    "boaSearches": 15,
     "present": [
       "financials",
       "strengths",
@@ -197,5 +197,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-24T23:05:15Z"
+  "updated": "2026-12-25T05:47:56Z"
 }

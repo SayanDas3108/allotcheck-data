@@ -2,6 +2,19 @@
  "date": "2026-12-25",
  "table": [
   {
+   "name": "Conceptia Technologies",
+   "segment": "SME",
+   "exchanges": [
+    "NSE"
+   ],
+   "openDate": "2026-12-28",
+   "closeDate": "2026-12-30",
+   "official": false,
+   "sites": [
+    "IPOGyani"
+   ]
+  },
+  {
    "name": "Oswal Cables",
    "segment": "MAINBOARD",
    "exchanges": [

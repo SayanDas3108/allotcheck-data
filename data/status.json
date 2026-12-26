@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2026-12-26T05:41:31Z",
-  "finished": "2026-12-26T05:46:15Z",
+  "started": "2026-12-26T06:02:46Z",
+  "finished": "2026-12-26T06:03:42Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-26T05:41:37Z",
+   "at": "2026-12-26T06:02:47Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-26T05:42:13Z",
+   "at": "2026-12-26T06:03:29Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-26T05:42:17Z",
+   "at": "2026-12-26T06:03:29Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-26T05:42:30Z",
+   "at": "2026-12-26T06:03:33Z",
    "note": "0 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-26T05:45:14Z",
+   "at": "2026-12-26T06:03:33Z",
    "note": "36 IPOs with a grey market price (gmpwatch 3, ipogyani 13), 1 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-26T05:45:14Z",
+   "at": "2026-12-26T06:03:33Z",
    "note": "4 open or upcoming IPOs; missing here: none"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-26T05:45:15Z",
+   "at": "2026-12-26T06:03:35Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-26T05:45:18Z",
+   "at": "2026-12-26T06:03:38Z",
    "note": "4 IPOs on the page, 21 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-26T05:46:01Z",
-   "note": "2 documents read, 9 company sites searched"
+   "at": "2026-12-26T06:03:38Z",
+   "note": "1 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-26T05:46:11Z",
+   "at": "2026-12-26T06:03:38Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2026-12-26T05:46:11Z",
+   "at": "2026-12-26T06:03:38Z",
    "note": "0 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-26T05:46:11Z",
+   "at": "2026-12-26T06:03:38Z",
    "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2026-12-26T05:46:15Z",
+   "at": "2026-12-26T06:03:42Z",
    "note": "daily closes of 18 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-26T05:46:15Z",
+   "at": "2026-12-26T06:03:42Z",
    "note": "29 of 158 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-26T05:46:15Z",
+   "at": "2026-12-26T06:03:42Z",
    "note": "30 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-26T05:46:15Z",
+   "at": "2026-12-26T06:03:42Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -99,7 +99,6 @@
   "coverage: Oswal Cables | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | in our records | IPOGyani",
   "coverage: Shriram Food Industry | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
-  "Basis of Allotment at https://in.mpms.mufg.com/Initial_Offer/PDF/11989/BasisOfAllotment.pdf does not name Carlsberg India Limited: ignored",
   "Application counts from the Basis of Allotment (MUFG Intime): Travelstack Tech Limited"
  ],
  "pendingListings": {}

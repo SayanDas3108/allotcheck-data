@@ -1,17 +1,5 @@
 [
  {
-  "slug": "krishna-buildspace",
-  "name": "Krishna Buildspace Limited",
-  "section": "strengths",
-  "reason": "heading length 5"
- },
- {
-  "slug": "sagar-defence-engineering",
-  "name": "Sagar Defence Engineering Limited",
-  "section": "strengths",
-  "reason": "fewer than 2 points"
- },
- {
   "slug": "shriram-food-industry",
   "name": "Shriram Food Industry",
   "section": "coverage",

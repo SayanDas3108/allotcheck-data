@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2026-12-27T05:54:45Z",
-  "finished": "2026-12-27T05:58:08Z",
+  "started": "2026-12-27T12:41:13Z",
+  "finished": "2026-12-27T12:43:34Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-27T05:54:45Z",
+   "at": "2026-12-27T12:41:18Z",
    "note": "24 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-27T05:55:11Z",
+   "at": "2026-12-27T12:41:43Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-27T05:55:11Z",
+   "at": "2026-12-27T12:41:47Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-27T05:55:15Z",
+   "at": "2026-12-27T12:42:01Z",
    "note": "0 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-27T05:57:55Z",
-   "note": "36 IPOs with a grey market price (gmpwatch 3, ipogyani 13), 1 with an unlisted price (unofficial)"
+   "at": "2026-12-27T12:42:48Z",
+   "note": "36 IPOs with a grey market price (gmpwatch 3, ipogyani 0), 0 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-27T05:57:55Z",
+   "at": "2026-12-27T12:43:22Z",
    "note": "4 open or upcoming IPOs; missing here: Shriram Food Industry, Transline Technologies"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-27T05:57:56Z",
+   "at": "2026-12-27T12:43:23Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-27T05:57:58Z",
+   "at": "2026-12-27T12:43:25Z",
    "note": "4 IPOs on the page, 21 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-27T05:57:58Z",
+   "at": "2026-12-27T12:43:25Z",
    "note": "1 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-27T05:58:05Z",
+   "at": "2026-12-27T12:43:31Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2026-12-27T05:58:05Z",
+   "at": "2026-12-27T12:43:32Z",
    "note": "0 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-27T05:58:06Z",
+   "at": "2026-12-27T12:43:32Z",
    "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2026-12-27T05:58:08Z",
+   "at": "2026-12-27T12:43:34Z",
    "note": "daily closes of 17 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-27T05:58:08Z",
+   "at": "2026-12-27T12:43:34Z",
    "note": "29 of 158 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-27T05:58:08Z",
+   "at": "2026-12-27T12:43:34Z",
    "note": "30 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-27T05:58:08Z",
+   "at": "2026-12-27T12:43:34Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -95,10 +95,16 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
-  "coverage: Conceptia Technologies | SME | NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
-  "coverage: Oswal Cables | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | in our records | IPOGyani",
-  "coverage: Shriram Food Industry | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
-  "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
+  "Grey-market page unreadable (ipogyani): HTTPError: 402 Client Error: Payment Required for url: https://ipogyani.com/ipo-gmp-today",
+  "Grey-market page unreadable (ipogyani): HTTPError: 402 Client Error: Payment Required for url: https://ipogyani.com/ipo-gmp-today",
+  "ERROR: grey-market source ipogyani gave 0 rows; its last good rows are kept with their own times",
+  "List page unreadable (ipogyani): HTTPError: 402 Client Error: Payment Required for url: https://ipogyani.com/ipo-gmp-today",
+  "List page unreadable (ipogyani): HTTPError: 402 Client Error: Payment Required for url: https://ipogyani.com/ipo-gmp-today",
+  "ERROR: list source ipogyani gave 0 rows; its last good rows are kept",
+  "coverage: Conceptia Technologies | SME | NSE | 2026-12-28 to 2026-12-30 | not in our records | ",
+  "coverage: Oswal Cables | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | in our records | ",
+  "coverage: Shriram Food Industry | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | ",
+  "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | ",
   "Application counts from the Basis of Allotment (MUFG Intime): Travelstack Tech Limited",
   "listing day not found yet: Anjali LabTech Limited (closed 2026-12-22) in BSE's bhavcopy files"
  ],

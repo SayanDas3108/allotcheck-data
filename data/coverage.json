@@ -10,7 +10,9 @@
    "openDate": "2026-12-28",
    "closeDate": "2026-12-30",
    "official": false,
-   "sites": []
+   "sites": [
+    "IPOGyani"
+   ]
   },
   {
    "name": "Oswal Cables",
@@ -22,7 +24,9 @@
    "openDate": "2026-12-28",
    "closeDate": "2026-12-30",
    "official": true,
-   "sites": []
+   "sites": [
+    "IPOGyani"
+   ]
   },
   {
    "name": "Shriram Food Industry",
@@ -34,7 +38,9 @@
    "openDate": "2026-12-28",
    "closeDate": "2026-12-30",
    "official": false,
-   "sites": []
+   "sites": [
+    "IPOGyani"
+   ]
   },
   {
    "name": "Transline Technologies",
@@ -46,7 +52,9 @@
    "openDate": "2026-12-28",
    "closeDate": "2026-12-30",
    "official": false,
-   "sites": []
+   "sites": [
+    "IPOGyani"
+   ]
   }
  ],
  "missing": [

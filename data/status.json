@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2026-12-28T13:41:22Z",
-  "finished": "2026-12-28T13:45:05Z",
+  "started": "2026-12-28T20:41:46Z",
+  "finished": "2026-12-28T20:46:13Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-28T13:41:28Z",
+   "at": "2026-12-28T20:41:51Z",
    "note": "23 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-28T13:42:10Z",
+   "at": "2026-12-28T20:42:23Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-28T13:42:14Z",
+   "at": "2026-12-28T20:42:27Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-28T13:42:27Z",
+   "at": "2026-12-28T20:42:40Z",
    "note": "0 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-28T13:44:48Z",
-   "note": "36 IPOs with a grey market price (gmpwatch 3, ipogyani 11), 1 with an unlisted price (unofficial)"
+   "at": "2026-12-28T20:45:24Z",
+   "note": "36 IPOs with a grey market price (gmpwatch 0, ipogyani 11), 1 with an unlisted price (unofficial); gmpwatch: no list (12251 characters, title \"One moment, please...\")"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-28T13:44:48Z",
-   "note": "4 open or upcoming IPOs; missing here: Shriram Food Industry, Transline Technologies"
+   "at": "2026-12-28T20:45:54Z",
+   "note": "4 open or upcoming IPOs; missing here: Shriram Food Industry, Transline Technologies; gmpwatch: no list in the page"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-28T13:44:50Z",
+   "at": "2026-12-28T20:45:55Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-28T13:44:52Z",
-   "note": "2 IPOs on the page, 21 known"
+   "at": "2026-12-28T20:45:58Z",
+   "note": "5 IPOs on the page, 24 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-28T13:44:52Z",
+   "at": "2026-12-28T20:45:58Z",
    "note": "1 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-28T13:45:00Z",
-   "note": "1 listings added from Basis of Allotment + BSE bhavcopy"
+   "at": "2026-12-28T20:45:58Z",
+   "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2026-12-28T13:45:00Z",
+   "at": "2026-12-28T20:46:02Z",
    "note": "0 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-28T13:45:01Z",
-   "note": "1 listing days added from BSE bhavcopy, 0 scrip codes"
+   "at": "2026-12-28T20:46:10Z",
+   "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2026-12-28T13:45:05Z",
+   "at": "2026-12-28T20:46:13Z",
    "note": "daily closes of 17 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-28T13:45:05Z",
+   "at": "2026-12-28T20:46:13Z",
    "note": "30 of 159 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-28T13:45:05Z",
+   "at": "2026-12-28T20:46:13Z",
    "note": "30 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-28T13:45:05Z",
+   "at": "2026-12-28T20:46:13Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -95,12 +95,14 @@
   "RHP read: TMC TRANSFORMERS (INDIA) LIMITED",
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
+  "ERROR: grey-market source gmpwatch gave 0 rows; its last good rows are kept with their own times",
+  "ERROR: list source gmpwatch gave 0 rows; its last good rows are kept",
   "coverage: Conceptia Technologies | SME | NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "coverage: Oswal Cables | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | in our records | IPOGyani",
   "coverage: Shriram Food Industry | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "Application counts from the Basis of Allotment (MUFG Intime): Travelstack Tech Limited",
-  "History: Anjali LabTech Limited listed 2026-12-28 at ₹805.4"
+  "Basis of Allotment unreadable for Supreet Chemicals Limited: HTTPError"
  ],
  "pendingListings": {}
 }

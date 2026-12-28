@@ -1,6 +1,17 @@
 {
  "results": [
   {
+   "name": "Anjali LabTech Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-28",
+   "issuePrice": 539.0,
+   "listingOpen": 805.4,
+   "predicted": 802.0,
+   "figureDate": "2026-12-27",
+   "errorPct": 0.42,
+   "right": true
+  },
+  {
    "name": "Carlsberg India Limited",
    "source": "ipogyani",
    "listedOn": "2026-12-24",

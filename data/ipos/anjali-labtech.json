@@ -87,7 +87,12 @@
   "issuePrice": 539.0,
   "prospectusUrl": null,
   "issuePriceUrl": "https://in.mpms.mufg.com/Initial_Offer/PDF/11991/BasisOfAllotment.pdf",
-  "listing": null,
+  "listing": {
+    "scripCode": "545086",
+    "symbol": "ANJALILAB",
+    "listedOn": "2026-12-28",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261228_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": null,
@@ -228,5 +233,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-28T06:48:45Z"
+  "updated": "2026-12-28T13:45:00Z"
 }

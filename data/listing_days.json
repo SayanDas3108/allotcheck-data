@@ -1,6 +1,21 @@
 {
  "listingDays": [
   {
+   "name": "Anjali LabTech Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-28",
+   "closeDate": "2026-12-22",
+   "issuePrice": 539.0,
+   "listingOpen": 805.4,
+   "dayHigh": 853.8,
+   "dayLow": 805.4,
+   "dayClose": 835.45,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261228_F_0000.CSV",
+    "issuePrice": "https://in.mpms.mufg.com/Initial_Offer/PDF/11991/BasisOfAllotment.pdf"
+   }
+  },
+  {
    "name": "APPL Containers Limited",
    "segment": "MAINBOARD",
    "listedOn": "2026-12-24",

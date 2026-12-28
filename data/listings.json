@@ -1,6 +1,25 @@
 {
  "listings": [
   {
+   "name": "Anjali LabTech Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-28",
+   "issuePrice": 539.0,
+   "listingOpen": 805.4,
+   "dayHigh": 853.8,
+   "dayLow": 805.4,
+   "overall": 76.58,
+   "retail": 26.76,
+   "qib": 239.94,
+   "nii": 126.03,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261228_F_0000.CSV",
+    "subscription": "https://in.mpms.mufg.com/Initial_Offer/PDF/11991/BasisOfAllotment.pdf",
+    "issuePrice": null,
+    "site": "anjalilabtech.com"
+   }
+  },
+  {
    "name": "Svatantra Microfin Limited",
    "segment": "MAINBOARD",
    "listedOn": "2026-12-23",

@@ -797,6 +797,38 @@
    },
    "url": "https://www.sudeeppharma.com/wp-content/uploads/2025/11/Basis-of-Allotment-Advertisement.pdf"
   },
+  "SUPREETCHEMICALS": {
+   "applications": {
+    "QIB": 72,
+    "Retail": 1633857,
+    "Total": 1764414,
+    "bNII": 58653,
+    "sNII": 71819
+   },
+   "closeDate": "2026-12-24",
+   "issuePrice": 142.0,
+   "key": "SUPREETCHEMICALS",
+   "lot": 105,
+   "name": "Supreet Chemicals Limited",
+   "ratios": {
+    "Retail": "7 : 117",
+    "bNII": "13 : 395",
+    "sNII": "2 : 147"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 400.0,
+   "sizeFrom": "prospectus",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 150.33,
+    "nii": 126.05,
+    "overall": 32.06,
+    "qib": 28.85,
+    "retail": 20.18,
+    "snii": 77.49
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11994/BasisOfAllotment.pdf"
+  },
   "SVATANTRAMICROFIN": {
    "applications": {
     "Employee": 3875,

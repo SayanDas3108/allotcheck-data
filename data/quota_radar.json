@@ -152,6 +152,15 @@
    "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798103759738.pdf",
    "quota": null,
    "parser": 2
+  },
+  "https://www.sebi.gov.in/filings/public-issues/dec-2026/battery-smart-limited-drhp_106505.html": {
+   "date": "2026-12-29",
+   "company": "Battery Smart Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/battery-smart-limited-drhp_106505.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798523345659.PDF",
+   "quota": null,
+   "parser": 2
   }
  },
  "backlog": []

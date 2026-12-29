@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2026-12-29T05:41:22Z",
-  "finished": "2026-12-29T05:46:23Z",
+  "started": "2026-12-29T07:17:35Z",
+  "finished": "2026-12-29T07:21:45Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-29T05:41:27Z",
+   "at": "2026-12-29T07:17:36Z",
    "note": "23 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-29T05:41:58Z",
+   "at": "2026-12-29T07:18:17Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-29T05:42:02Z",
+   "at": "2026-12-29T07:18:17Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-29T05:42:15Z",
+   "at": "2026-12-29T07:18:21Z",
    "note": "0 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-29T05:44:30Z",
+   "at": "2026-12-29T07:20:33Z",
    "note": "36 IPOs with a grey market price (gmpwatch 1, ipogyani 11), 1 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-29T05:44:30Z",
+   "at": "2026-12-29T07:20:33Z",
    "note": "4 open or upcoming IPOs; missing here: Shriram Food Industry, Transline Technologies"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-29T05:44:31Z",
+   "at": "2026-12-29T07:20:35Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-29T05:44:34Z",
+   "at": "2026-12-29T07:20:37Z",
    "note": "5 IPOs on the page, 24 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-29T05:45:19Z",
-   "note": "4 documents read, 11 company sites searched"
+   "at": "2026-12-29T07:20:37Z",
+   "note": "1 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-29T05:45:19Z",
+   "at": "2026-12-29T07:20:37Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2026-12-29T05:45:22Z",
+   "at": "2026-12-29T07:20:42Z",
    "note": "0 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-29T05:45:35Z",
+   "at": "2026-12-29T07:20:56Z",
    "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2026-12-29T05:46:23Z",
+   "at": "2026-12-29T07:21:45Z",
    "note": "daily closes of 17 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-29T05:46:23Z",
+   "at": "2026-12-29T07:21:45Z",
    "note": "30 of 159 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-29T05:46:23Z",
+   "at": "2026-12-29T07:21:45Z",
    "note": "30 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-29T05:46:23Z",
+   "at": "2026-12-29T07:21:45Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -99,15 +99,12 @@
   "coverage: Oswal Cables | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | in our records | IPOGyani",
   "coverage: Shriram Food Industry | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
   "coverage: Transline Technologies | MAINBOARD | BSE+NSE | 2026-12-28 to 2026-12-30 | not in our records | IPOGyani",
-  "Basis of Allotment at https://in.mpms.mufg.com/Initial_Offer/PDF/11989/BasisOfAllotment.pdf does not name Carlsberg India Limited: ignored",
-  "Basis of Allotment unreadable for Krishna Buildspace Limited: HTTPError: 404 Client Error: Not Found for url: https://in.mpms.mufg.com/Initial_Offer/PDF/11995/BasisOfAllotment.pdf",
-  "Basis of Allotment unreadable for Sagar Defence Engineering Limited: HTTPError: 404 Client Error: Not Found for url: https://in.mpms.mufg.com/Initial_Offer/PDF/11993/BasisOfAllotment.pdf",
   "Application counts from the Basis of Allotment (MUFG Intime): Travelstack Tech Limited",
   "Basis of Allotment unreadable for Supreet Chemicals Limited: HTTPError",
   "listing day not found yet: Krishna Buildspace Limited (closed 2026-12-24) in BSE's bhavcopy files",
   "listing day not found yet: Sagar Defence Engineering Limited (closed 2026-12-24) in BSE's bhavcopy files"
  ],
- "generated": "2026-12-29T05:46:23Z",
+ "generated": "2026-12-29T07:21:45Z",
  "counts": {
   "ipos": 32,
   "listings": 14,

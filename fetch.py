@@ -41,7 +41,7 @@ PREFILL_FIELDS = ("registrar", "registrarCode", "leadManagers", "exchanges", "fa
 RHP_BUDGET_S = 60 * 60
 MAX_DATES_PER_RUN = 30
 RADAR_BUDGET_S = 20 * 60
-PREFILL_VERSION = 7   # bump when an RHP parser is fixed: records read by an older version are read again
+PREFILL_VERSION = 8   # bump when an RHP parser is fixed: records read by an older version are read again
 MAX_PROSPECTUS_PER_RUN = 10
 MAX_BOA_PER_RUN = 12
 BOA_SEARCH_DAYS = 30
@@ -240,6 +240,8 @@ class Run:
                 continue
             if got.get("mandateEnd"):
                 rec.setdefault("issue", {})["mandateEnd"] = got["mandateEnd"]
+            if got.get("closeIndividual"):
+                rec.setdefault("issue", {}).update(closeInstitutional=got["closeInstitutional"], closeIndividual=got["closeIndividual"])
             for k in PREFILL_FIELDS:
                 if got.get(k) not in (None, [], {}, {"periods": []}):
                     rec[k] = got[k]

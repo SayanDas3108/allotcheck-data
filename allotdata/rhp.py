@@ -811,6 +811,14 @@ def extract_pages(pages):
     result["closeDate"] = parse_close_date(cover)
     result["openDate"] = parse_open_date(cover)
     result["mandateEnd"] = parse_mandate_end(cover)
+    # The bidding programme's closing times; the sentence may run over a page break.
+    for i, t in enumerate(pages):
+        if re.search(r"upload(?:ed)?\s+until", t, re.I):
+            times = parse_close_times(t + "\n" + (pages[i + 1] if i + 1 < len(pages) else ""))
+            if times:
+                result["closeInstitutional"], result["closeIndividual"] = times
+                result["closeTimesPage"] = i + 1
+                break
     result["registrarContact"] = parse_registrar_contact(cover, result["registrar"])
     result["reservation"] = parse_reservation(pages)
     result["warnings"].append("Pre-filled by a script: check every value against the RHP before publishing.")
@@ -898,6 +906,37 @@ def parse_open_date(cover: str):
     """'BID/ OFFER OPENS ON FRIDAY, DECEMBER 11, 2026' -> '2026-12-11', else None. The anchor investor date
     ("ANCHOR INVESTOR BID/OFFER PERIOD …") has no "OPENS ON", so it is never taken."""
     return _cover_date(cover, r"OPEN(?:S|ED)?")
+
+
+_CLOCK = r"(\d{1,2})\s*[:.]\s*(\d{2})\s*([ap])\.?\s*m\.?"
+_CLOSE_TIMES = re.compile(
+    r"uploaded\s+until\s*:?\s*(?:\(?[a-z]{1,3}[.)]\s*)?(?:until\s+)?" + _CLOCK + r"\s*(?:\(?IST\)?)?,?\s*(?:in\s+case\s+of|for)\s+(?:the\s+)?Bids\s+(?:by|from|of)?\s*"
+    r"([^.;]{5,220}?)[,;]?\s*and\s*;?\s*(?:\(?[a-z]{1,3}[.)]\s*)?(?:until\s+)?" + _CLOCK + r"\s*(?:\(?IST\)?)?\s*(?:or\s+such\s+(?:other\s+)?extended\s+time[^.;]{0,120}?)?,?\s*"
+    r"(?:in\s+case\s+of|for)\s+(?:the\s+)?Bids\s+(?:by|from|of)?\s*([^.;]{3,160})", re.I)
+
+
+def _hhmm(h: str, m: str, ap: str):
+    h, m = int(h), int(m)
+    if not (1 <= h <= 12 and 0 <= m < 60):
+        return None
+    return f"{h % 12 + (12 if ap.lower() == 'p' else 0):02d}:{m:02d}"
+
+
+def parse_close_times(text: str):
+    """The bidding programme's sentence: 'On the Bid/Offer Closing Date, the Bids shall be uploaded until: (i) 4.00 p.m. IST in
+    case of Bids by QIBs and Non-Institutional Bidders, and (ii) until 5.00 p.m. IST … in case of Bids by Retail Individual
+    Bidders' -> ('16:00', '17:00') = (institutional, individual). None when the document words it any other way."""
+    flat = re.sub(r"\s+", " ", text)
+    for m in _CLOSE_TIMES.finditer(flat):
+        first, second = m.group(4), m.group(8)
+        if not re.search(r"\bQIBs?\b|Qualified Institutional", first, re.I) or not re.search(r"Non[\s–-]*Institutional|\bN(?:IB|II)s?\b", first, re.I):
+            continue
+        if not re.search(r"\bR(?:IB|II)s?\b|Retail|Individual|UPI Bidders?", second, re.I):
+            continue
+        a, b = _hhmm(*m.group(1, 2, 3)), _hhmm(*m.group(5, 6, 7))
+        if a and b and "12:00" <= a <= b <= "20:00":
+            return a, b
+    return None
 
 
 def parse_mandate_end(cover: str):

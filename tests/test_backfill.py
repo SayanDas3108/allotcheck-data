@@ -87,6 +87,18 @@ class CoverDatesTest(unittest.TestCase):
         self.assertEqual(parse_mandate_end("UPI mandate end time and date shall be at 4.30 p.m. on the closing date"), "16:30")
         self.assertIsNone(parse_mandate_end(self.ATOMBERG))
 
+    PROGRAMME = ("On the Bid/Offer Closing Date, the Bids shall be uploaded until: (i) 4.00 p.m. IST in case of Bids by QIBs and "
+                 "Non-Institutional Bidders, and (ii) until 5.00 p.m. IST or such extended time as permitted by the Stock Exchanges, "
+                 "in case of Bids by Retail Individual Bidders.")
+
+    def test_closing_times(self):
+        from allotdata.rhp import extract_pages, parse_close_times
+        self.assertEqual(parse_close_times(self.PROGRAMME), ("16:00", "17:00"))
+        self.assertIsNone(parse_close_times("Bids shall be uploaded until 5.00 p.m. IST."))
+        cut = self.PROGRAMME.index("(ii)")
+        got = extract_pages(["cover", self.PROGRAMME[:cut], self.PROGRAMME[cut:]])       # over a page break
+        self.assertEqual((got["closeInstitutional"], got["closeIndividual"], got["closeTimesPage"]), ("16:00", "17:00", 2))
+
     def test_filing_page_with_upper_case_pdf(self):
         from allotdata import sebi
         html = "<iframe src='../../../web/?file=https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796628228140.PDF' width='100%'>"
@@ -116,13 +128,16 @@ class StoreDatesTest(unittest.TestCase):
     def test_dates_and_mandate_validated_and_published(self):
         from allotdata.store import Invalid, validate
         r = validate({"name": "X Limited", "openDate": "2026-12-04", "closeDate": "2026-12-08", "rhpDate": "2026-11-30",
-                      "issue": {"mandateEnd": "17:00"}})
+                      "issue": {"mandateEnd": "17:00", "closeInstitutional": "16:00", "closeIndividual": "17:00"}})
+        self.assertEqual((r["issue"]["closeInstitutional"], r["issue"]["closeIndividual"]), ("16:00", "17:00"))
         self.assertEqual((r["openDate"], r["closeDate"], r["rhpDate"], r["issue"]["mandateEnd"]),
                          ("2026-12-04", "2026-12-08", "2026-11-30", "17:00"))
         with self.assertRaises(Invalid):
             validate({"name": "X Limited", "openDate": "2026-12-09", "closeDate": "2026-12-08"})
         with self.assertRaises(Invalid):
             validate({"name": "X Limited", "issue": {"mandateEnd": "5 pm"}})
+        with self.assertRaises(Invalid):
+            validate({"name": "X Limited", "issue": {"closeIndividual": "5 pm"}})
 
 
 class PendingRhpsTest(unittest.TestCase):

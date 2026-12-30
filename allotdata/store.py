@@ -168,6 +168,12 @@ def validate(rec: dict) -> dict:
     if me and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", me):
         raise Invalid("issue.mandateEnd: HH:mm")
     out["issue"]["mandateEnd"] = me
+    # Closing times of the bidding programme (RHP): institutional + HNI, and individual bidders ("HH:mm", IST).
+    for k in ("closeInstitutional", "closeIndividual"):
+        ct = _str(iss.get(k), "issue." + k, 5)
+        if ct and not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", ct):
+            raise Invalid(f"issue.{k}: HH:mm")
+        out["issue"][k] = ct
     out["issuePrice"] = _num(rec.get("issuePrice"), "issuePrice", 0, 1e6)
     out["prospectusUrl"] = _official(rec.get("prospectusUrl"), "prospectusUrl")
     # Issue price from the registrar's Basis of Allotment, while SEBI hasn't listed the final Prospectus yet.
@@ -591,7 +597,7 @@ class Store:
                 if reason is not None and section in empty:
                     item[section] = empty[section]
             if res.get("issue") is not None:
-                item["issue"] = {k: v for k, v in item["issue"].items() if k in ("totalShares", "anchorShares", "mandateEnd")}
+                item["issue"] = {k: v for k, v in item["issue"].items() if k in ("totalShares", "anchorShares", "mandateEnd", "closeInstitutional", "closeIndividual")}
             if item.get("bse") and item["bse"].get("preAnchorShares") and not item["issue"].get("totalShares"):
                 item["issue"]["totalShares"] = item["bse"]["preAnchorShares"]
             item["nkey"] = nkey(r["name"])

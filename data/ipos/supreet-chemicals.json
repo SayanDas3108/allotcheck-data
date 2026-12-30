@@ -88,7 +88,12 @@
   "issuePrice": 142.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798526567609.pdf",
   "issuePriceUrl": null,
-  "listing": null,
+  "listing": {
+    "scripCode": "545092",
+    "symbol": "SUPREET",
+    "listedOn": "2026-12-30",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261230_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -232,5 +237,5 @@
     "boaSearches": 1
   },
   "notes": null,
-  "updated": "2026-12-30T06:50:11Z"
+  "updated": "2026-12-30T13:47:08Z"
 }

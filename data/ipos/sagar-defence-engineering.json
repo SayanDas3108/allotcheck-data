@@ -99,7 +99,12 @@
   "issuePrice": 98.0,
   "prospectusUrl": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798431278721.pdf",
   "issuePriceUrl": null,
-  "listing": null,
+  "listing": {
+    "scripCode": "545094",
+    "symbol": "SDE",
+    "listedOn": "2026-12-30",
+    "source": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261230_F_0000.CSV"
+  },
   "bse": null,
   "shareholderQuota": null,
   "preIpo": {
@@ -253,7 +258,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-30T06:50:06Z",
+    "prefilledAt": "2026-12-30T13:41:29Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -278,5 +283,5 @@
     "boaSearches": 3
   },
   "notes": null,
-  "updated": "2026-12-30T06:50:06Z"
+  "updated": "2026-12-30T13:47:05Z"
 }

@@ -1,6 +1,51 @@
 {
  "listingDays": [
   {
+   "name": "Krishna Buildspace Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-30",
+   "closeDate": "2026-12-24",
+   "issuePrice": 136.0,
+   "listingOpen": 140.0,
+   "dayHigh": 141.0,
+   "dayLow": 133.0,
+   "dayClose": 133.05,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261230_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798436238370.pdf"
+   }
+  },
+  {
+   "name": "Sagar Defence Engineering Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-30",
+   "closeDate": "2026-12-24",
+   "issuePrice": 98.0,
+   "listingOpen": 104.9,
+   "dayHigh": 105.0,
+   "dayLow": 94.79,
+   "dayClose": 97.11,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261230_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798431278721.pdf"
+   }
+  },
+  {
+   "name": "Supreet Chemicals Limited",
+   "segment": "MAINBOARD",
+   "listedOn": "2026-12-30",
+   "closeDate": "2026-12-24",
+   "issuePrice": 142.0,
+   "listingOpen": 155.0,
+   "dayHigh": 162.0,
+   "dayLow": 141.0,
+   "dayClose": 143.25,
+   "sources": {
+    "listing": "https://www.bseindia.com/download/BhavCopy/Equity/BhavCopy_BSE_CM_0_0_0_20261230_F_0000.CSV",
+    "issuePrice": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798526567609.pdf"
+   }
+  },
+  {
    "name": "Anjali LabTech Limited",
    "segment": "MAINBOARD",
    "listedOn": "2026-12-28",

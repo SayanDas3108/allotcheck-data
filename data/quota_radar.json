@@ -161,6 +161,24 @@
    "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798523345659.PDF",
    "quota": null,
    "parser": 2
+  },
+  "https://www.sebi.gov.in/filings/public-issues/dec-2026/straive-limited-drhp_106545.html": {
+   "date": "2026-12-30",
+   "company": "Straive Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/straive-limited-drhp_106545.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798633154568.pdf",
+   "quota": null,
+   "parser": 2
+  },
+  "https://www.sebi.gov.in/filings/public-issues/dec-2026/fareye-technologies-limited-drhp_106536.html": {
+   "date": "2026-12-28",
+   "company": "FarEye Technologies Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/fareye-technologies-limited-drhp_106536.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798622778397.pdf",
+   "quota": null,
+   "parser": 2
   }
  },
  "backlog": []

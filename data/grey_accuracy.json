@@ -1,6 +1,39 @@
 {
  "results": [
   {
+   "name": "Supreet Chemicals Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-30",
+   "issuePrice": 142.0,
+   "listingOpen": 155.0,
+   "predicted": 153.0,
+   "figureDate": "2026-12-29",
+   "errorPct": 1.29,
+   "right": true
+  },
+  {
+   "name": "Sagar Defence Engineering Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-30",
+   "issuePrice": 98.0,
+   "listingOpen": 104.9,
+   "predicted": 99.5,
+   "figureDate": "2026-12-29",
+   "errorPct": 5.15,
+   "right": true
+  },
+  {
+   "name": "Krishna Buildspace Limited",
+   "source": "ipogyani",
+   "listedOn": "2026-12-30",
+   "issuePrice": 136.0,
+   "listingOpen": 140.0,
+   "predicted": 139.0,
+   "figureDate": "2026-12-29",
+   "errorPct": 0.71,
+   "right": true
+  },
+  {
    "name": "Anjali LabTech Limited",
    "source": "ipogyani",
    "listedOn": "2026-12-28",

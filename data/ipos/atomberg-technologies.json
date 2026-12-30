@@ -23,7 +23,9 @@
     "totalCr": null,
     "anchorShares": null,
     "totalShares": 106650971.0,
-    "mandateEnd": "17:00"
+    "mandateEnd": "17:00",
+    "closeInstitutional": "16:00",
+    "closeIndividual": "17:00"
   },
   "applications": {
     "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
@@ -321,7 +323,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-22T18:47:28Z",
+    "prefilledAt": "2026-12-30T06:41:55Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -332,7 +334,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 7,
+    "prefillVersion": 8,
     "present": [
       "financials",
       "objects",
@@ -347,5 +349,5 @@
     "boaSearches": 1
   },
   "notes": "issue.totalShares 10,66,50,971 = BSE 'Issue Size – No. of Shares' read on 10 Dec 2026 before the anchor allocation (matches RHP fresh issue + OFS).",
-  "updated": "2026-12-30T02:41:30Z"
+  "updated": "2026-12-30T06:41:55Z"
 }

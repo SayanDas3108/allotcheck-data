@@ -22,7 +22,9 @@
     "totalCr": 550.0,
     "anchorShares": null,
     "totalShares": null,
-    "mandateEnd": "17:00"
+    "mandateEnd": "17:00",
+    "closeInstitutional": "16:00",
+    "closeIndividual": "17:00"
   },
   "applications": {
     "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
@@ -179,7 +181,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-30T02:42:00Z",
+    "prefilledAt": "2026-12-30T06:42:20Z",
     "checks": {
       "financials": "fewer than 2 periods",
       "objects": null,
@@ -189,7 +191,7 @@
       "risks": "fewer than 2 points",
       "shareholderQuota": null
     },
-    "prefillVersion": 7,
+    "prefillVersion": 8,
     "present": [
       "financials",
       "objects",
@@ -204,5 +206,5 @@
     "boaSearches": 5
   },
   "notes": null,
-  "updated": "2026-12-30T02:42:00Z"
+  "updated": "2026-12-30T06:42:20Z"
 }

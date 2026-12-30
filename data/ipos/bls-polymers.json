@@ -21,7 +21,9 @@
     "totalCr": null,
     "anchorShares": null,
     "totalShares": null,
-    "mandateEnd": "17:00"
+    "mandateEnd": "17:00",
+    "closeInstitutional": "16:00",
+    "closeIndividual": "17:00"
   },
   "applications": null,
   "boaSubscription": null,
@@ -157,7 +159,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-22T18:49:23Z",
+    "prefilledAt": "2026-12-30T06:43:37Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -168,7 +170,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 7,
+    "prefillVersion": 8,
     "present": [
       "financials",
       "objects",
@@ -182,5 +184,5 @@
     "boaSearches": 20
   },
   "notes": null,
-  "updated": "2026-12-30T02:44:48Z"
+  "updated": "2026-12-30T06:46:29Z"
 }

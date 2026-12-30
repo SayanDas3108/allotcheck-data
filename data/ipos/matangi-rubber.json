@@ -21,7 +21,9 @@
     "totalCr": null,
     "anchorShares": null,
     "totalShares": null,
-    "mandateEnd": "17:00"
+    "mandateEnd": "17:00",
+    "closeInstitutional": "16:00",
+    "closeIndividual": "17:00"
   },
   "applications": {
     "source": "Basis of Allotment (registrar to the issue), the company's website",
@@ -213,7 +215,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-22T18:48:35Z",
+    "prefilledAt": "2026-12-30T06:42:55Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -224,7 +226,7 @@
       "shareholderQuota": null
     },
     "failedSince": null,
-    "prefillVersion": 7,
+    "prefillVersion": 8,
     "boaSearchedAt": "2026-12-11T09:30:32Z",
     "boaSearches": 1,
     "present": [
@@ -239,5 +241,5 @@
     ]
   },
   "notes": null,
-  "updated": "2026-12-22T18:51:18Z"
+  "updated": "2026-12-30T06:42:55Z"
 }

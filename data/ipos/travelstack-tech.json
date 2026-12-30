@@ -29,7 +29,7 @@
     "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
     "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11979/BasisOfAllotment.pdf",
     "lot": null,
-    "asOf": "2026-12-29",
+    "asOf": "2026-12-30",
     "rows": [
       {
         "category": "Retail",
@@ -256,9 +256,9 @@
       "issue"
     ],
     "failedSince": null,
-    "boaSearchedAt": "2026-12-29T05:45:19Z",
-    "boaSearches": 8
+    "boaSearchedAt": "2026-12-30T02:48:58Z",
+    "boaSearches": 9
   },
   "notes": null,
-  "updated": "2026-12-29T20:07:27Z"
+  "updated": "2026-12-30T02:49:21Z"
 }

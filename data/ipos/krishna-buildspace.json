@@ -23,8 +23,63 @@
     "totalShares": null,
     "mandateEnd": "17:00"
   },
-  "applications": null,
-  "boaSubscription": null,
+  "applications": {
+    "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11995/BasisOfAllotment.pdf",
+    "lot": 110,
+    "asOf": "2026-12-30",
+    "rows": [
+      {
+        "category": "Retail",
+        "applied": 216253,
+        "valid": 210554,
+        "uniquePans": null,
+        "ratio": "19 : 127",
+        "reserved": 3465000
+      },
+      {
+        "category": "sNII",
+        "applied": 4442,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": "2 : 50",
+        "reserved": 495000
+      },
+      {
+        "category": "bNII",
+        "applied": 1060,
+        "valid": 1043,
+        "uniquePans": null,
+        "ratio": "45 : 73",
+        "reserved": 990000
+      },
+      {
+        "category": "QIB",
+        "applied": 13,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 1980000
+      },
+      {
+        "category": "Total",
+        "applied": 221772,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 9900000
+      }
+    ]
+  },
+  "boaSubscription": {
+    "overall": 4.94,
+    "qib": 1.9,
+    "nii": 10.05,
+    "snii": 14.27,
+    "bnii": 7.95,
+    "retail": 7.67,
+    "employee": null
+  },
   "openDate": "2026-12-22",
   "closeDate": "2026-12-24",
   "rhpDate": "2026-12-16",
@@ -204,7 +259,7 @@
   },
   "review": {
     "prefilled": "rhp",
-    "prefilledAt": "2026-12-29T20:04:16Z",
+    "prefilledAt": "2026-12-30T02:41:36Z",
     "checks": {
       "financials": null,
       "objects": null,
@@ -226,9 +281,9 @@
       "issue"
     ],
     "failedSince": "2026-12-16T11:27:16Z",
-    "boaSearchedAt": "2026-12-29T05:44:57Z",
-    "boaSearches": 2
+    "boaSearchedAt": "2026-12-30T02:47:49Z",
+    "boaSearches": 3
   },
   "notes": null,
-  "updated": "2026-12-29T20:07:27Z"
+  "updated": "2026-12-30T02:47:53Z"
 }

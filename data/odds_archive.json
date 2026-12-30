@@ -515,6 +515,38 @@
    },
    "url": "https://integrismedtech.com/wp-content/uploads/2026/12/Integris-Medtech-Limited_BOA-Ad.pdf"
   },
+  "KRISHNABUILDSPACE": {
+   "applications": {
+    "QIB": 13,
+    "Retail": 216253,
+    "Total": 221772,
+    "bNII": 1060,
+    "sNII": 4442
+   },
+   "closeDate": "2026-12-24",
+   "issuePrice": 136.0,
+   "key": "KRISHNABUILDSPACE",
+   "lot": 110,
+   "name": "Krishna Buildspace Limited",
+   "ratios": {
+    "Retail": "19 : 127",
+    "bNII": "45 : 73",
+    "sNII": "2 : 50"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 134.64,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 7.95,
+    "nii": 10.05,
+    "overall": 4.94,
+    "qib": 1.9,
+    "retail": 7.67,
+    "snii": 14.27
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11995/BasisOfAllotment.pdf"
+  },
   "KUSUMGAR": {
    "applications": {
     "Employee": 16951,
@@ -637,6 +669,39 @@
     "snii": 2.07
    },
    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11985/BasisOfAllotment.pdf"
+  },
+  "SAGARDEFENCEENGINEERING": {
+   "applications": {
+    "Employee": 3391,
+    "QIB": 40,
+    "Retail": 532657,
+    "Total": 560709,
+    "bNII": 4473,
+    "sNII": 20078
+   },
+   "closeDate": "2026-12-24",
+   "issuePrice": 98.0,
+   "key": "SAGARDEFENCEENGINEERING",
+   "lot": 153,
+   "name": "Sagar Defence Engineering Limited",
+   "ratios": {
+    "Retail": "37 : 82",
+    "bNII": "1 : 1",
+    "sNII": "197 : 476"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 3409.5,
+   "sizeFrom": "prospectus",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 1.43,
+    "nii": 1.83,
+    "overall": 1.49,
+    "qib": 1.47,
+    "retail": 3.02,
+    "snii": 2.65
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11993/BasisOfAllotment.pdf"
   },
   "SCHLOSSBANGALORE": {
    "applications": {

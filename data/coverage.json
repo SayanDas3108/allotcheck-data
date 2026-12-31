@@ -1,5 +1,19 @@
 {
  "date": "2026-12-31",
- "table": [],
+ "table": [
+  {
+   "name": "Nexa Defence",
+   "segment": "SME",
+   "exchanges": [
+    "NSE"
+   ],
+   "openDate": "2027-01-07",
+   "closeDate": "2027-01-11",
+   "official": false,
+   "sites": [
+    "IPOGyani"
+   ]
+  }
+ ],
  "missing": []
 }

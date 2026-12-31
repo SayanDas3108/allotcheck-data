@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2026-12-31T06:36:33Z",
-  "finished": "2026-12-31T06:40:08Z",
+  "started": "2026-12-31T13:41:36Z",
+  "finished": "2026-12-31T13:44:51Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2026-12-31T06:36:39Z",
+   "at": "2026-12-31T13:41:42Z",
    "note": "23 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2026-12-31T06:37:09Z",
+   "at": "2026-12-31T13:42:26Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2026-12-31T06:37:13Z",
+   "at": "2026-12-31T13:42:30Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2026-12-31T06:37:13Z",
+   "at": "2026-12-31T13:42:30Z",
    "note": "0 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2026-12-31T06:39:05Z",
-   "note": "37 IPOs with a grey market price (gmpwatch 1, ipogyani 9), 1 with an unlisted price (unofficial)"
+   "at": "2026-12-31T13:43:45Z",
+   "note": "37 IPOs with a grey market price (gmpwatch 1, ipogyani 5), 1 with an unlisted price (unofficial)"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2026-12-31T06:39:05Z",
+   "at": "2026-12-31T13:43:45Z",
    "note": "1 open or upcoming IPOs; missing here: none"
   },
   "rules": {
    "ok": true,
-   "at": "2026-12-31T06:39:06Z",
+   "at": "2026-12-31T13:43:46Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2026-12-31T06:39:09Z",
-   "note": "5 IPOs on the page, 24 known"
+   "at": "2026-12-31T13:43:49Z",
+   "note": "4 IPOs on the page, 24 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2026-12-31T06:39:09Z",
+   "at": "2026-12-31T13:43:49Z",
    "note": "1 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2026-12-31T06:39:09Z",
+   "at": "2026-12-31T13:43:49Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2026-12-31T06:39:09Z",
+   "at": "2026-12-31T13:43:49Z",
    "note": "0 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2026-12-31T06:39:09Z",
+   "at": "2026-12-31T13:43:49Z",
    "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2026-12-31T06:40:08Z",
+   "at": "2026-12-31T13:44:51Z",
    "note": "daily closes of 20 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2026-12-31T06:40:08Z",
+   "at": "2026-12-31T13:44:51Z",
    "note": "33 of 162 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2026-12-31T06:40:08Z",
+   "at": "2026-12-31T13:44:51Z",
    "note": "33 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2026-12-31T06:40:08Z",
+   "at": "2026-12-31T13:44:51Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -98,7 +98,7 @@
   "coverage: Nexa Defence | SME | NSE | 2027-01-07 to 2027-01-11 | not in our records | IPOGyani",
   "Application counts from the Basis of Allotment (MUFG Intime): Travelstack Tech Limited"
  ],
- "generated": "2026-12-31T06:40:08Z",
+ "generated": "2026-12-31T13:44:51Z",
  "counts": {
   "ipos": 32,
   "listings": 17,

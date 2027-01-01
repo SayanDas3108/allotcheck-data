@@ -179,6 +179,15 @@
    "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798622778397.pdf",
    "quota": null,
    "parser": 2
+  },
+  "https://www.sebi.gov.in/filings/public-issues/jan-2027/aggcon-equipments-limited-drhp_106613.html": {
+   "date": "2027-01-01",
+   "company": "Aggcon Equipments Limited",
+   "kind": "DRHP",
+   "url": "https://www.sebi.gov.in/filings/public-issues/jan-2027/aggcon-equipments-limited-drhp_106613.html",
+   "pdf": "https://www.sebi.gov.in/sebi_data/attachdocs/jan-2027/1798801117167.pdf",
+   "quota": null,
+   "parser": 2
   }
  },
  "backlog": []

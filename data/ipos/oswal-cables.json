@@ -25,8 +25,63 @@
     "closeInstitutional": "16:00",
     "closeIndividual": "17:00"
   },
-  "applications": null,
-  "boaSubscription": null,
+  "applications": {
+    "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11997/BasisOfAllotment.pdf",
+    "lot": 141,
+    "asOf": "2027-01-02",
+    "rows": [
+      {
+        "category": "Retail",
+        "applied": 472670,
+        "valid": 456774,
+        "uniquePans": null,
+        "ratio": "31 : 139",
+        "reserved": 14363261
+      },
+      {
+        "category": "sNII",
+        "applied": 14439,
+        "valid": 14166,
+        "uniquePans": null,
+        "ratio": "21 : 286",
+        "reserved": 2051895
+      },
+      {
+        "category": "bNII",
+        "applied": 6121,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 4103788
+      },
+      {
+        "category": "QIB",
+        "applied": 24,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 8207577
+      },
+      {
+        "category": "Total",
+        "applied": 493262,
+        "valid": null,
+        "uniquePans": null,
+        "ratio": null,
+        "reserved": 41037886
+      }
+    ]
+  },
+  "boaSubscription": {
+    "overall": 4.66,
+    "qib": 1.4388,
+    "nii": 14.72,
+    "snii": 14.3,
+    "bnii": 14.9246,
+    "retail": 5.2786,
+    "employee": null
+  },
   "openDate": "2026-12-28",
   "closeDate": "2026-12-30",
   "rhpDate": "2026-12-21",
@@ -176,8 +231,10 @@
     "absent": [
       "issue"
     ],
-    "failedSince": null
+    "failedSince": null,
+    "boaSearchedAt": "2027-01-02T02:44:16Z",
+    "boaSearches": 1
   },
   "notes": null,
-  "updated": "2027-01-01T20:00:20Z"
+  "updated": "2027-01-02T02:45:47Z"
 }

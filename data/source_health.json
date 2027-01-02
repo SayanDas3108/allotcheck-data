@@ -1,28 +1,28 @@
 {
  "grey:gmpwatch": {
-  "at": "2027-01-01T20:00:10Z",
+  "at": "2027-01-02T02:43:33Z",
   "lastGood": "2026-12-31T13:43:45Z",
   "note": "gmpwatch: no list (651332 characters, title \"IPO GMP Today, Latest Grey Market Premium - GMPWatch\")",
   "rows": 0,
-  "zeroRuns": 5
+  "zeroRuns": 6
  },
  "grey:ipogyani": {
-  "at": "2027-01-01T20:00:10Z",
-  "lastGood": "2027-01-01T20:00:10Z",
+  "at": "2027-01-02T02:43:33Z",
+  "lastGood": "2027-01-02T02:43:33Z",
   "note": "",
   "rows": 5,
   "zeroRuns": 0
  },
  "list:gmpwatch": {
-  "at": "2027-01-01T20:00:10Z",
-  "lastGood": "2027-01-01T20:00:10Z",
+  "at": "2027-01-02T02:43:33Z",
+  "lastGood": "2027-01-02T02:43:33Z",
   "note": "",
   "rows": 158,
   "zeroRuns": 0
  },
  "list:ipogyani": {
-  "at": "2027-01-01T20:00:10Z",
-  "lastGood": "2027-01-01T20:00:10Z",
+  "at": "2027-01-02T02:43:33Z",
+  "lastGood": "2027-01-02T02:43:33Z",
   "note": "",
   "rows": 5,
   "zeroRuns": 0

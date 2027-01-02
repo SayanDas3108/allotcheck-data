@@ -671,6 +671,37 @@
    },
    "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11985/BasisOfAllotment.pdf"
   },
+  "OSWALCABLES": {
+   "applications": {
+    "QIB": 24,
+    "Retail": 472670,
+    "Total": 493262,
+    "bNII": 6121,
+    "sNII": 14439
+   },
+   "closeDate": "2026-12-30",
+   "issuePrice": 106.0,
+   "key": "OSWALCABLES",
+   "lot": 141,
+   "name": "Oswal Cables Limited",
+   "ratios": {
+    "Retail": "31 : 139",
+    "sNII": "21 : 286"
+   },
+   "segment": "MAINBOARD",
+   "sizeCr": 435.0,
+   "sizeFrom": "boa",
+   "source": "Basis of Allotment (registrar to the issue), MUFG Intime",
+   "times": {
+    "bnii": 14.9246,
+    "nii": 14.72,
+    "overall": 4.66,
+    "qib": 1.4388,
+    "retail": 5.2786,
+    "snii": 14.3
+   },
+   "url": "https://in.mpms.mufg.com/Initial_Offer/PDF/11997/BasisOfAllotment.pdf"
+  },
   "SAGARDEFENCEENGINEERING": {
    "applications": {
     "Employee": 3391,

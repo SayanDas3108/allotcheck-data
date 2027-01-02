@@ -1,88 +1,88 @@
 {
  "run": {
-  "started": "2027-01-02T02:41:18Z",
-  "finished": "2027-01-02T02:46:49Z",
+  "started": "2027-01-02T06:35:39Z",
+  "finished": "2027-01-02T06:38:57Z",
   "ok": true
  },
  "sources": {
   "sebi": {
    "ok": true,
-   "at": "2027-01-02T02:41:23Z",
+   "at": "2027-01-02T06:35:44Z",
    "note": "23 filings read, 0 new IPOs"
   },
   "sebiProspectus": {
    "ok": true,
-   "at": "2027-01-02T02:41:49Z",
+   "at": "2027-01-02T06:36:15Z",
    "note": "0 issue prices read"
   },
   "sebi_drhp": {
    "ok": true,
-   "at": "2027-01-02T02:41:52Z",
+   "at": "2027-01-02T06:36:18Z",
    "note": "0 DRHPs read, 0 left, 3 issues with a shareholder quota"
   },
   "analystViews": {
    "ok": true,
-   "at": "2027-01-02T02:41:52Z",
+   "at": "2027-01-02T06:36:18Z",
    "note": "0 views for open and upcoming IPOs"
   },
   "greyMarket": {
    "ok": true,
-   "at": "2027-01-02T02:43:33Z",
+   "at": "2027-01-02T06:37:54Z",
    "note": "37 IPOs with a grey market price (gmpwatch 0, ipogyani 5), 1 with an unlisted price (unofficial); gmpwatch: no list (651332 characters, title \"IPO GMP Today, Latest Grey Market Premium - GMPWatch\")"
   },
   "ipoListFallback": {
    "ok": true,
-   "at": "2027-01-02T02:43:33Z",
+   "at": "2027-01-02T06:37:54Z",
    "note": "1 open or upcoming IPOs; missing here: none"
   },
   "rules": {
    "ok": true,
-   "at": "2027-01-02T02:43:34Z",
+   "at": "2027-01-02T06:37:55Z",
    "note": "16 of 16 rules read from their documents"
   },
   "mufg": {
    "ok": true,
-   "at": "2027-01-02T02:43:36Z",
+   "at": "2027-01-02T06:37:58Z",
    "note": "6 IPOs on the page, 26 known"
   },
   "basisOfAllotment": {
    "ok": true,
-   "at": "2027-01-02T02:45:50Z",
-   "note": "3 documents read, 10 company sites searched"
+   "at": "2027-01-02T06:37:58Z",
+   "note": "1 documents read, 0 company sites searched"
   },
   "history": {
    "ok": true,
-   "at": "2027-01-02T02:45:57Z",
+   "at": "2027-01-02T06:38:05Z",
    "note": "0 listings added from Basis of Allotment + BSE bhavcopy"
   },
   "issuePriceBoa": {
    "ok": true,
-   "at": "2027-01-02T02:45:57Z",
+   "at": "2027-01-02T06:38:05Z",
    "note": "0 issue prices read from Basis of Allotment documents"
   },
   "listing days": {
    "ok": true,
-   "at": "2027-01-02T02:45:57Z",
+   "at": "2027-01-02T06:38:05Z",
    "note": "0 listing days added from BSE bhavcopy, 0 scrip codes"
   },
   "closes": {
    "ok": true,
-   "at": "2027-01-02T02:46:49Z",
+   "at": "2027-01-02T06:38:57Z",
    "note": "daily closes of 20 IPOs listed in the last 30 days (BSE bhavcopy)"
   },
   "subscriptionHistory": {
    "ok": true,
-   "at": "2027-01-02T02:46:49Z",
+   "at": "2027-01-02T06:38:57Z",
    "note": "33 of 162 listed IPOs have a final subscription (+0 from MUFG, +0 from company sites)"
   },
   "odds": {
    "ok": true,
-   "at": "2027-01-02T02:46:49Z",
+   "at": "2027-01-02T06:38:57Z",
    "note": "34 past issues with official allotment data"
   },
   "bhavcopy": {
    "ok": true,
-   "at": "2027-01-02T02:46:49Z",
+   "at": "2027-01-02T06:38:57Z",
    "note": "0 listings added, 0 waiting"
   }
  },
@@ -96,15 +96,12 @@
   "RHP read: Monomark Engineering (India) Limited",
   "RHP read: Jio Platforms Limited",
   "ERROR: grey-market source gmpwatch gave 0 rows; its last good rows are kept with their own times",
-  "ERROR: source grey:gmpwatch gave nothing 6 runs in a row (last rows 2026-12-31T13:43:45Z)",
-  "ERROR: source grey:gmpwatch gave nothing 6 runs in a row (last rows 2026-12-31T13:43:45Z)",
+  "ERROR: source grey:gmpwatch gave nothing 7 runs in a row (last rows 2026-12-31T13:43:45Z)",
+  "ERROR: source grey:gmpwatch gave nothing 7 runs in a row (last rows 2026-12-31T13:43:45Z)",
   "coverage: Nexa Defence | SME | NSE | 2027-01-07 to 2027-01-11 | not in our records | IPOGyani",
-  "Basis of Allotment at https://in.mpms.mufg.com/Initial_Offer/PDF/11989/BasisOfAllotment.pdf does not name Carlsberg India Limited: ignored",
-  "mahanadicoal.in refused us: HTTP 403 from www.mahanadicoal.in",
-  "Application counts from the Basis of Allotment (MUFG Intime): Oswal Cables Limited",
   "Application counts from the Basis of Allotment (MUFG Intime): Travelstack Tech Limited"
  ],
- "generated": "2027-01-02T02:46:49Z",
+ "generated": "2027-01-02T06:38:57Z",
  "counts": {
   "ipos": 32,
   "listings": 17,
